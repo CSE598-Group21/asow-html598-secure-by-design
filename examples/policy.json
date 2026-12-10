@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "documents": [
+    {"bundleDocument": "counter.h598", "scripts": [
+      {"asset": "counter.js", "sha256":
+       "1505df2ecd07edc42d437d1df0b49de8f3c5d63f2436e8da832bdbd236ba4244"}
+    ]},
+    {"documentUrl": "https://comments.example/comment.h598", "formGrants": [
+      {"id": "save-comment", "form": "comment-form", "method": "POST",
+       "fields": ["comment"],
+       "url": "https://comments.example/comments", "credentials": "same-origin"}
+    ]}
+  ]
+}
