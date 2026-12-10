@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html><head><title>Styles and HTTP</title>
+<link rel="stylesheet" href="http://cdn.example/site.css?v=QUERY-SECRET">
+<style>body { color: red; }</style>
+</head><body>
+<p style="color: Red; background-color: rgb(0, 128, 255); font-size: 12pt; margin: 4px 8px; padding: 5px">Named and rgb colors</p>
+<p style="COLOR: rgb(10 20 30); text-align: Justify; font-weight: 700; display: none">Space rgb</p>
+<p style="color: #abc; background-color: rgb(300, 0, 0); color: transparent">Rejected colors</p>
+<p style="color: blue !important; color: green; font-style: ITALIC">Important wins</p>
+<p style="color: #112233; color: #445566">Later wins</p>
+<p>See <a href="http://plain.example/page?session=QUERY-SECRET">the plain HTTP page</a>.</p>
+<p><img src="http://plain.example/pic.png" alt="HTTP image alt"> <img src="http://plain.example/noalt.png"></p>
+<p><a href="mailto:someone@example.com">Mail link</a> <a href="https://192.168.1.1/admin">IP link</a></p>
+</body></html>

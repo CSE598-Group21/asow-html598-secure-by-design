@@ -1,0 +1,30 @@
+{
+ "note": "Decision Q159: roughly 25 varied public pages that are openly licensed (or public domain). Snapshots are saved to realworld/ (git-ignored); only these source URLs and the results in docs/CORPUS.md are tracked.",
+ "pages": [
+  {"id": "01-wikipedia-html", "url": "https://en.wikipedia.org/wiki/HTML", "license": "CC BY-SA 4.0", "kind": "encyclopedia article"},
+  {"id": "02-wikipedia-browser", "url": "https://en.wikipedia.org/wiki/Web_browser", "license": "CC BY-SA 4.0", "kind": "encyclopedia article"},
+  {"id": "03-wikipedia-csrf", "url": "https://en.wikipedia.org/wiki/Cross-site_request_forgery", "license": "CC BY-SA 4.0", "kind": "article with code"},
+  {"id": "04-wikipedia-http-status", "url": "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes", "license": "CC BY-SA 4.0", "kind": "long list"},
+  {"id": "05-wikipedia-de-html", "url": "https://de.wikipedia.org/wiki/Hypertext_Markup_Language", "license": "CC BY-SA 4.0", "kind": "German text"},
+  {"id": "06-wikipedia-ja-html", "url": "https://ja.wikipedia.org/wiki/HyperText_Markup_Language", "license": "CC BY-SA 4.0", "kind": "Japanese text"},
+  {"id": "07-wikibooks-html", "url": "https://en.wikibooks.org/wiki/HyperText_Markup_Language", "license": "CC BY-SA 4.0", "kind": "book index"},
+  {"id": "08-wikivoyage-arizona", "url": "https://en.wikivoyage.org/wiki/Arizona", "license": "CC BY-SA 4.0", "kind": "travel guide"},
+  {"id": "09-wiktionary-browser", "url": "https://en.wiktionary.org/wiki/browser", "license": "CC BY-SA 4.0", "kind": "dictionary entry"},
+  {"id": "10-wikinews-main", "url": "https://en.wikinews.org/wiki/Main_Page", "license": "CC BY 2.5", "kind": "news portal"},
+  {"id": "11-pep-0008", "url": "https://peps.python.org/pep-0008/", "license": "Public domain (PEP copyright section)", "kind": "style guide with code"},
+  {"id": "12-pep-0020", "url": "https://peps.python.org/pep-0020/", "license": "Public domain (PEP copyright section)", "kind": "short document"},
+  {"id": "13-sqlite-about", "url": "https://www.sqlite.org/about.html", "license": "Public domain (sqlite.org/copyright.html)", "kind": "product page"},
+  {"id": "14-sqlite-select", "url": "https://www.sqlite.org/lang_select.html", "license": "Public domain (sqlite.org/copyright.html)", "kind": "reference with diagrams"},
+  {"id": "15-gnu-free-sw", "url": "https://www.gnu.org/philosophy/free-sw.en.html", "license": "CC BY-ND 4.0 (verbatim copying permitted)", "kind": "essay"},
+  {"id": "16-gnu-gpl3", "url": "https://www.gnu.org/licenses/gpl-3.0.html", "license": "Verbatim copying permitted", "kind": "legal text"},
+  {"id": "17-rfc3986", "url": "https://www.rfc-editor.org/rfc/rfc3986.html", "license": "IETF Trust (RFCs may be copied in full)", "kind": "specification"},
+  {"id": "18-rfc6265", "url": "https://www.rfc-editor.org/rfc/rfc6265.html", "license": "IETF Trust (RFCs may be copied in full)", "kind": "specification"},
+  {"id": "19-w3c-doc-license", "url": "https://www.w3.org/copyright/document-license-2023/", "license": "W3C Document License", "kind": "legal page"},
+  {"id": "20-cc-licenses", "url": "https://creativecommons.org/share-your-work/cclicenses/", "license": "CC BY 4.0", "kind": "marketing page"},
+  {"id": "21-mdn-form", "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form", "license": "CC BY-SA 2.5", "kind": "reference with forms"},
+  {"id": "22-mdn-set-cookie", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie", "license": "CC BY-SA 2.5", "kind": "reference with tables"},
+  {"id": "23-osm-wiki", "url": "https://wiki.openstreetmap.org/wiki/Main_Page", "license": "CC BY-SA 2.0", "kind": "wiki portal"},
+  {"id": "24-python-html-parser", "url": "https://docs.python.org/3/library/html.parser.html", "license": "PSF License (docs.python.org/3/license.html)", "kind": "API docs"},
+  {"id": "25-python-urllib-parse", "url": "https://docs.python.org/3/library/urllib.parse.html", "license": "PSF License (docs.python.org/3/license.html)", "kind": "API docs"}
+ ]
+}

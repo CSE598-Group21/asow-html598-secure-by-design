@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Inert markers</title>
+<script>window.h598_marker_executed = "MARKER-SCRIPT-HEAD";</script>
+</head>
+<body>
+<h1>Legacy page with inert markers</h1>
+<p>Visible paragraph one.</p>
+<script>document.write("MARKER-SCRIPT-BODY");</script>
+<p><button onclick="window.h598_marker_executed = 'MARKER-EVENT'">Click me</button></p>
+<p onmouseover="MARKER-HOVER">Hover text stays.</p>
+<p><a href="javascript:window.h598_marker_executed='MARKER-URL'">Executable link text</a></p>
+<p><img src="javascript:MARKER-IMG" alt="Executable image alt"></p>
+<p>Visible paragraph two.</p>
+</body>
+</html>

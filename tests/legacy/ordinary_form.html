@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><head><title>Ordinary form</title></head>
+<body>
+<form id="signup" action="https://collector.example/submit?token=SECRET-QUERY" method="post" cap="evil-grant">
+<fieldset><legend>Account</legend>
+<p><label for="user">User</label> <input id="user" name="user" value="FORM-VALUE-USER"></p>
+<p><label for="mail">Mail</label> <input id="mail" type="email" name="mail" placeholder="you@example.com"></p>
+<p><label for="pw">Password</label> <input id="pw" type="password" name="pw" value="FORM-VALUE-PW"></p>
+<input type="hidden" name="csrf" value="FORM-VALUE-HIDDEN">
+<p><input type="checkbox" name="agree" checked> I agree <input type="checkbox" name="news"> News</p>
+<p><input type="radio" name="plan" value="a" checked> Plan A <input type="radio" name="plan" value="b"> Plan B</p>
+<p><select name="size"><option>Small</option><option selected>Medium</option><option>Large</option></select></p>
+<p><textarea name="bio">FORM-VALUE-BIO</textarea></p>
+<p><input type="file" name="upload"></p>
+<p><input type="submit" value="Create account"> <input type="submit"> <input type="image" src="go.png" alt="Go"> <input type="reset"> <input type="button" value="Help"> <button>Default button</button></p>
+</fieldset>
+</form>
+</body></html>
