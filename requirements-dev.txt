@@ -1,0 +1,5 @@
+# Development setup (Q170): base + converter + JavaScript requirements and coverage.
+-r requirements.txt
+-r requirements-converter.txt
+-r requirements-js.txt
+coverage==7.18.0
