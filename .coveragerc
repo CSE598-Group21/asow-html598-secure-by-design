@@ -1,0 +1,13 @@
+# Coverage configuration (Stage 9 step 3, Q170).
+# Run: coverage erase && coverage run -m unittest discover && coverage combine && coverage report -m
+[run]
+source =
+    html598
+    converter
+branch = True
+# patch = subprocess also sets parallel = True (coverage 7.18 docs), so
+# per-process data files must be combined before reporting.
+patch = subprocess
+
+[report]
+show_missing = True

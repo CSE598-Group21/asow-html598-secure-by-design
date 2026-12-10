@@ -1,1 +1,225 @@
-# asow-html598-secure-by-design
+# HTML 5.98: secure by design
+
+CSE 598 ASOW bonus project. HTML 5.98 is a small document language and browser
+in which pages can ask and the browser decides: a page shows content and
+requests actions, and an operator-installed policy decides which JavaScript
+runs and where forms may send data. The design is in
+[`docs/DESIGN.md`](docs/DESIGN.md) (v9.0); every decision made while building
+it is in [`docs/DECISIONS.md`](docs/DECISIONS.md).
+
+- `html598/`: strict parser, layout, Tk painter, URL canonicalizer, policy,
+  request broker, cookie jar, bundle reader, JavaScript bridge.
+- `converter/`: HTML 5.1 → HTML 5.98 converter with a JSON report.
+- `vendor/WBE_PIN`: the pinned [Web Browser Engineering](https://github.com/browserengineering/book)
+  commit whose Chapter 10 window and canvas (`lab8.Browser`) are the desktop base.
+- `examples/`: the counter page, script, and policy from the design.
+- `tests/`: the `unittest` suite, fixtures, and the traceability matrix.
+
+YES — I want my design and implementation shared with the rest of the class.
+
+## Setup
+
+Requirements: macOS or Linux, `git`, and [uv](https://docs.astral.sh/uv/).
+The pinned Python is 3.12.13 (`.python-version`); uv's build includes Tk.
+
+```sh
+uv python install 3.12.13
+uv venv --python 3.12.13 .venv
+source .venv/bin/activate
+uv pip install -r requirements-dev.txt
+sh tools/fetch_wbe.sh
+```
+
+`requirements-dev.txt` installs everything: the base requirements
+(`requirements.txt`: Pillow, idna, certifi), the optional converter parser
+(`requirements-converter.txt`: html5lib), the optional JavaScript engine
+(`requirements-js.txt`: DukPy 0.5.1), and coverage. For a minimal install use
+`uv pip install -r requirements.txt`; the converter then uses its
+standard-library parser and approved scripts need `--js-engine mock` (counter
+only) or DukPy.
+
+`tools/fetch_wbe.sh` clones the book repository into `vendor/wbe` (ignored by
+Git) at the SHA in `vendor/WBE_PIN`. If `vendor/wbe` already exists at another
+SHA, it reports the mismatch and stops without changing anything.
+
+Check that Tk works (a small demo window opens; close it to continue):
+
+```sh
+python -m tkinter  # opens a Tk window
+```
+
+## Running the browser
+
+```sh
+python -m html598 tests/pages/minimal.h598  # opens a Tk window
+python -m html598 --dump tests/pages/minimal.h598
+```
+
+The first command opens the page in the upstream Tk window: arrow keys and the
+mouse wheel scroll (Shift for horizontal), links and buttons respond to clicks,
+and a status bar shows browser messages. `--dump` prints the same drawing
+commands as JSON without opening a window.
+
+| Flag | Meaning |
+|---|---|
+| `TARGET` | A local `.h598` file, or an `https://` URL (needs `--network`). |
+| `--dump` | Print the settled drawing commands as JSON instead of opening a window. |
+| `--policy PATH` | Install a policy (§6). It is validated before any page opens; an invalid policy exits 2. |
+| `--bundle-root DIR` | The local bundle directory (default: the page's folder). Local paths and script assets must resolve inside it, symlinks included. |
+| `--network` | Enable live HTTPS to public IPv4 addresses (§9). Without it, no network request is sent. |
+| `--js-engine dukpy\|mock` | Engine for approved scripts (default `dukpy`). The mock runs only the approved counter. |
+| `--wbe-source DIR` | Use a different Web Browser Engineering `src` directory (default `vendor/wbe/src`). |
+
+Exit codes: 0 when the page loaded (including a page whose scripts were
+refused, which stays visible), 1 when the start page fails (parse error,
+denial, network failure), 2 when the policy fails to install.
+
+Browser messages use stable codes such as `E_UNKNOWN_TAG`, `E_LIMIT`, and
+`DENY_NO_GRANT`; the full list is in [`docs/DIAGNOSTICS.md`](docs/DIAGNOSTICS.md).
+
+## The counter example
+
+`examples/counter.js` is approved in `examples/policy.json` by its SHA-256
+digest. The browser checks the digest before running any script.
+
+```sh
+python -m html598 --policy examples/policy.json examples/counter.h598  # opens a Tk window
+python -m html598 --dump --policy examples/policy.json examples/counter.h598
+shasum -a 256 examples/counter.js
+```
+
+In the window, click **Add one**: the count goes from 0 to 1, then 2. The
+`--dump` output shows the settled page (count 0) and the line
+`<script> is displayed as text here.` as plain text. The digest printed by
+`shasum` matches `examples/policy.json`:
+`1505df2ecd07edc42d437d1df0b49de8f3c5d63f2436e8da832bdbd236ba4244`.
+
+To see the integrity check refuse a changed script (the page stays visible and
+the status bar shows `E_INTEGRITY`):
+
+```sh
+rm -rf /tmp/h598-demo && mkdir -p /tmp/h598-demo
+cp -R examples /tmp/h598-demo/tampered
+printf '// changed\n' >> /tmp/h598-demo/tampered/counter.js
+python -m html598 --dump --policy examples/policy.json /tmp/h598-demo/tampered/counter.h598
+```
+
+## The converter
+
+```sh
+python -m converter tests/legacy/ordinary_article.html -o /tmp/h598-demo/article.h598
+python -m html598 --dump /tmp/h598-demo/article.h598
+```
+
+`python -m converter IN -o OUT [--source-url URL] [--bundle-root DIR] [--parser auto|html5lib|stdlib] [--encoding LABEL] [--report PATH]`
+
+- Writes a validated `.h598` page and a JSON report (default
+  `OUT.report.json`) listing every change with a `C_*` code (see
+  [`docs/DIAGNOSTICS.md`](docs/DIAGNOSTICS.md)). The report never contains
+  script bodies, event-handler values, form values, or URL queries.
+- `--parser auto` uses html5lib when installed and the standard-library
+  parser otherwise; `--parser html5lib` without html5lib is an error.
+- Encoding: a BOM wins, then `--encoding`, then detection.
+- `--source-url` resolves relative references against the original URL;
+  otherwise local references resolve from the input file, must stay inside the
+  bundle (default: the output's folder), and are rewritten relative to the
+  output. `.html` links become `.h598` only when that page exists.
+- Input over 4 MiB: the converter converts a bounded input prefix (the first
+  4,194,304 bytes) and records the truncation in the report.
+- If the mapped page cannot be validated, the converter uses one
+  simplification pass, then a text-only page, and finally a fixed diagnostic
+  page. The report names the pass used.
+- Exit codes: 0 when the page and report are written (including fallback
+  pages), 1 for read or write errors, 2 for configuration errors (path
+  collisions between input, output, and report; unknown encoding; missing
+  html5lib).
+
+[`docs/CORPUS.md`](docs/CORPUS.md) records 25 openly licensed real-world
+pages converted with both parsers (`tools/fetch_corpus.py` saves the snapshots
+into the ignored `realworld/` folder; `tools/run_corpus.py` checks them).
+
+## Security demos
+
+Run these from the project folder after the setup above, in this order (the
+first row creates `/tmp/h598-demo`). Each command is headless.
+
+| Protection | Fixture | Command | Expected |
+|---|---|---|---|
+| Disallowed markup is a parser error | `tests/pages/unknown_element.h598` | `python -m html598 --dump tests/pages/unknown_element.h598` | exit 1; stderr `E_UNKNOWN_TAG` at line 3, column 3 |
+| Markup in text stays text | `tests/pages/literal_marker.h598` | `python -m html598 --dump tests/pages/literal_marker.h598` | exit 0; the text `<script>window.h598_marker_executed` is drawn as words, no element |
+| Hidden inputs are rejected | `tests/pages/hidden_input.h598` | `python -m html598 --dump tests/pages/hidden_input.h598` | exit 1; stderr `E_ATTR_VALUE` at line 5 |
+| Legacy active content is stripped | `tests/pages/legacy_inert_markers.html` | `python -m converter tests/pages/legacy_inert_markers.html -o /tmp/h598-demo/inert.h598` | exit 0; report has 2× `C_SCRIPT_REMOVED`, 2× `C_EVENT_ATTR_REMOVED`, 2× `C_URL_REMOVED` (executable); the output contains no `MARKER` |
+| Legacy HTTP references make no request | `tests/legacy/styles_http.html` | `python -m converter tests/legacy/styles_http.html -o /tmp/h598-demo/styles.h598` | exit 0; report has `C_URL_REMOVED` (http) and `C_COLOR_NORMALIZED`; link labels and alt text stay visible |
+| Form grants bind one form and its fields | `tests/pages/request_forms.h598` with `tests/pages/request_forms_policy.json` | `python -m unittest tests.test_broker.FormBinding tests.test_broker.FormResponses -v` | `OK`: one approved POST with the seeded cookie; `DENY_FORM_BINDING`, `DENY_NO_GRANT`, `DENY_FIELDS`, `DENY_REDIRECT` send nothing (simulated HTTPS, no sockets) |
+| A changed approved script never runs | `examples/counter.js` | `python -m html598 --dump --policy examples/policy.json /tmp/h598-demo/tampered/counter.h598` (after the tamper commands above) | exit 0; stderr `E_INTEGRITY`; the page shows count 0 |
+| An invalid policy stops the browser | inline | `printf '{"version": 2, "documents": []}' > /tmp/h598-demo/bad-policy.json` then `python -m html598 --dump --policy /tmp/h598-demo/bad-policy.json tests/pages/minimal.h598` | exit 2; stderr `E_POLICY_VALUE at $.version`; nothing printed on stdout |
+| No network without `--network` | — | `python -m html598 --dump https://example.org/` | exit 1; stderr `DENY_NETWORK_DISABLED` |
+
+With `--network`, the browser checks the media type of network documents. An
+HTML page gets a browser error with a conversion hint (this one makes a live
+HTTPS request):
+
+```sh
+python -m html598 --network --dump https://example.org/  # live network
+```
+
+Expected: exit 1, stderr `E_MEDIA_TYPE` with "Convert it with: python -m converter".
+
+## Tests
+
+```sh
+python -m unittest discover -v
+```
+
+The suite uses Python's `unittest`; with `requirements-dev.txt` installed it
+runs with no skips. Some tests open real Tk windows briefly. Broker tests use
+a recording transport that returns simulated HTTPS responses without opening
+sockets; the TLS tests use a local server and the test-only certificate in
+`tests/certs/` (its private key protects nothing).
+
+Coverage for `html598/` and `converter/` (subprocesses included):
+
+```sh
+coverage erase
+coverage run -m unittest discover
+coverage combine
+coverage report -m
+```
+
+Regenerate the derived documents:
+
+```sh
+python tools/gen_diagnostics.py           # docs/DIAGNOSTICS.md
+python tools/gen_traceability.py --stage 9   # tests/TRACEABILITY.md (runs the suite)
+python tools/benchmark.py                 # docs/BENCHMARK.md (transport timings are simulated)
+python tools/run_corpus.py                # docs/CORPUS.md (needs the saved realworld/ snapshots)
+```
+
+[`tests/TRACEABILITY.md`](tests/TRACEABILITY.md) maps each requirement to its
+tests. The final recorded run is in [`docs/FINAL_RUN.txt`](docs/FINAL_RUN.txt),
+coverage and every uncovered line in [`docs/COVERAGE.md`](docs/COVERAGE.md),
+and the benchmark in [`docs/BENCHMARK.md`](docs/BENCHMARK.md).
+
+## Known limitations
+
+- Form submissions run on the Tk thread: a slow server can pause the window
+  for up to the 5-second request deadline.
+- Approved scripts have no execution time limit (§12); a long callback stalls
+  the window.
+- DukPy re-installs its `call_python` function on every evaluation, so page
+  scripts can reach it; the browser allows only the three host functions and
+  one internal event function, enforced in Python and tested against DukPy
+  0.5.1.
+- No tabs, address bar, or history (the upstream chrome is not used).
+- `realworld/` snapshots are not part of the repository.
+
+## Not verified
+
+These have not been checked by a person, or need a live service:
+
+- The Tk window's appearance on the Mac, and trackpad scrolling.
+- The counter in the window by eye.
+- Live form POSTs and live image loading over HTTPS (one live GET reached the
+  media-type check).
+- Converted corpus pages viewed in the Tk window (checked headless only).
+- A run from a true clean clone of a committed repository.

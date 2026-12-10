@@ -1,0 +1,765 @@
+HTML 5.98 final test run
+Date (UTC): 2026-12-10 20:03:43
+Command: .venv/bin/python -m unittest discover -v
+Python: 3.12.13
+Tk: 9.0 9.0.3
+Platform: macOS-26.7.1-arm64-arm-64bit
+WBE checkout: 6935c28b488e861292a2d48d0047b20e4df59b6a (pin: 6935c28b488e861292a2d48d0047b20e4df59b6a)
+Packages: certifi==2026.11.20 coverage==7.18.0 dukpy==0.5.1 html5lib==1.1 idna==3.21 pillow==13.0.0 six==1.17.0 webencodings==0.6.1
+Note: some tests print ResourceWarning lines before their result; the result then appears on its own line as "ok".
+
+test_bundle_form_origin_null (tests.test_broker.BundleDocuments.test_bundle_form_origin_null) ... ok
+test_bundle_images (tests.test_broker.BundleDocuments.test_bundle_images) ... ok
+test_bundle_to_network (tests.test_broker.BundleDocuments.test_bundle_to_network) ... ok
+test_local_navigation_and_fragment (tests.test_broker.BundleDocuments.test_local_navigation_and_fragment) ... ok
+test_local_navigation_rules (tests.test_broker.BundleDocuments.test_local_navigation_rules) ... ok
+test_same_document_fragment (tests.test_broker.BundleDocuments.test_same_document_fragment) ... ok
+test_start_outside_bundle (tests.test_broker.BundleDocuments.test_start_outside_bundle) ... ok
+test_nested_controls_find_their_form (tests.test_broker.FormActivation.test_nested_controls_find_their_form) ... ok
+test_non_submit_activations_refused (tests.test_broker.FormActivation.test_non_submit_activations_refused) ... ok
+test_outside_a_form_is_inert (tests.test_broker.FormActivation.test_outside_a_form_is_inert) ... ok
+test_textarea_enter_does_not_submit (tests.test_broker.FormActivation.test_textarea_enter_does_not_submit) ... ok
+test_approved_post_with_seeded_cookie (tests.test_broker.FormBinding.test_approved_post_with_seeded_cookie) ... ok
+test_button_type_button_never_submits (tests.test_broker.FormBinding.test_button_type_button_never_submits) ... ok
+test_encoding_order_and_crlf (tests.test_broker.FormBinding.test_encoding_order_and_crlf) ... ok
+test_field_rules (tests.test_broker.FormBinding.test_field_rules) ... ok
+test_hand_built_cross_origin_credential_grant (tests.test_broker.FormBinding.test_hand_built_cross_origin_credential_grant) ... ok
+test_hidden_input_page_never_reaches_broker (tests.test_broker.FormBinding.test_hidden_input_page_never_reaches_broker) ... ok
+test_in_flight_activation_ignored (tests.test_broker.FormBinding.test_in_flight_activation_ignored) ... ok
+test_initial_value_never_sent (tests.test_broker.FormBinding.test_initial_value_never_sent) ... ok
+test_network_disabled (tests.test_broker.FormBinding.test_network_disabled) ... ok
+test_no_policy_no_submission (tests.test_broker.FormBinding.test_no_policy_no_submission) ... ok
+test_one_submission_per_activation (tests.test_broker.FormBinding.test_one_submission_per_activation) ... ok
+test_redirect (tests.test_broker.FormBinding.test_redirect) ... ok
+test_unknown_grant_and_missing_cap (tests.test_broker.FormBinding.test_unknown_grant_and_missing_cap) ... ok
+test_wrong_form (tests.test_broker.FormBinding.test_wrong_form) ... ok
+test_anonymous_response_jar_unchanged (tests.test_broker.FormResponses.test_anonymous_response_jar_unchanged) ... ok
+test_delivery_unconfirmed_no_retry (tests.test_broker.FormResponses.test_delivery_unconfirmed_no_retry) ... ok
+test_empty_jar_session_creation (tests.test_broker.FormResponses.test_empty_jar_session_creation) ... ok
+test_expired_cookie_not_sent (tests.test_broker.FormResponses.test_expired_cookie_not_sent) ... ok
+test_failed_response_jar_unchanged (tests.test_broker.FormResponses.test_failed_response_jar_unchanged) ... ok
+test_log_bounded_and_sanitized (tests.test_broker.FormResponses.test_log_bounded_and_sanitized) ... ok
+test_not_sent_on_early_transport_failure (tests.test_broker.FormResponses.test_not_sent_on_early_transport_failure) ... ok
+test_response_body_discarded (tests.test_broker.FormResponses.test_response_body_discarded) ... ok
+test_fallback_then_image (tests.test_broker.ImageWorker.test_fallback_then_image) ... ok
+test_queue_bounded (tests.test_broker.ImageWorker.test_queue_bounded) ... ok
+test_stale_results_discarded (tests.test_broker.ImageWorker.test_stale_results_discarded) ... ok
+test_declared_oversize_not_read (tests.test_broker.Images.test_declared_oversize_not_read) ... ok
+test_image_read_bounded (tests.test_broker.Images.test_image_read_bounded) ... ok
+test_image_redirect_and_status (tests.test_broker.Images.test_image_redirect_and_status) ... ok
+test_image_request_is_anonymous (tests.test_broker.Images.test_image_request_is_anonymous) ... ok
+test_network_disabled_images (tests.test_broker.Images.test_network_disabled_images) ... ok
+test_relative_image_resolves_against_document (tests.test_broker.Images.test_relative_image_resolves_against_document) ... ok
+test_media_types (tests.test_broker.Navigation.test_media_types) ... ok
+test_navigation_redirect_not_followed (tests.test_broker.Navigation.test_navigation_redirect_not_followed) ... ok
+test_navigation_status_and_size (tests.test_broker.Navigation.test_navigation_status_and_size) ... ok
+test_new_image_budget_per_navigation (tests.test_broker.Navigation.test_new_image_budget_per_navigation) ... ok
+test_parse_failure_stops_page_actions (tests.test_broker.Navigation.test_parse_failure_stops_page_actions) ... ok
+test_policy_reselected_per_navigation (tests.test_broker.Navigation.test_policy_reselected_per_navigation) ... ok
+test_text_h598_parsed_and_jar_unchanged (tests.test_broker.Navigation.test_text_h598_parsed_and_jar_unchanged) ... ok
+test_two_content_type_headers (tests.test_broker.Navigation.test_two_content_type_headers) ... ok
+test_missing_file (tests.test_bundle.Open.test_missing_file) ... ok
+test_new_directory_symlink_not_followed (tests.test_bundle.Open.test_new_directory_symlink_not_followed) ... ok
+test_new_symlink_not_followed (tests.test_bundle.Open.test_new_symlink_not_followed) ... ok
+test_read (tests.test_bundle.Open.test_read) ... ok
+test_read_bounded (tests.test_bundle.Open.test_read_bounded) ... ok
+test_regular_files_only (tests.test_bundle.Open.test_regular_files_only) ... ok
+test_root_fixed_at_startup (tests.test_bundle.Open.test_root_fixed_at_startup) ... ok
+test_bundle_root_itself_rejected (tests.test_bundle.Resolve.test_bundle_root_itself_rejected) ... ok
+test_document_extension (tests.test_bundle.Resolve.test_document_extension) ... ok
+test_escaping_root (tests.test_bundle.Resolve.test_escaping_root) ... ok
+test_in_bundle_symlink_resolved (tests.test_bundle.Resolve.test_in_bundle_symlink_resolved) ... ok
+test_rejected_forms (tests.test_bundle.Resolve.test_rejected_forms) ... ok
+test_relative_to_document_folder (tests.test_bundle.Resolve.test_relative_to_document_folder) ... ok
+test_symlink_escape (tests.test_bundle.Resolve.test_symlink_escape) ... ok
+test_dump_runs_scripts (tests.test_cli.Cli.test_dump_runs_scripts) ... ok
+test_dump_with_bundle_image (tests.test_cli.Cli.test_dump_with_bundle_image) ... ok
+test_help_lists_flags (tests.test_cli.Cli.test_help_lists_flags) ... ok
+test_https_start_needs_network (tests.test_cli.Cli.test_https_start_needs_network) ... ok
+test_parse_failure_exit_code (tests.test_cli.Cli.test_parse_failure_exit_code) ... ok
+test_start_outside_bundle (tests.test_cli.Cli.test_start_outside_bundle) ... ok
+test_unknown_engine (tests.test_cli.Cli.test_unknown_engine) ... ok
+test_inert_markers (tests.test_converter.ActiveContent.test_inert_markers) ... ok
+test_no_script_approval (tests.test_converter.ActiveContent.test_no_script_approval) ... ok
+test_report_privacy (tests.test_converter.ActiveContent.test_report_privacy) ... ok
+test_attributes (tests.test_converter.AttributesAndIds.test_attributes) ... ok
+test_ids (tests.test_converter.AttributesAndIds.test_ids) ... ok
+test_named_anchor_becomes_id (tests.test_converter.AttributesAndIds.test_named_anchor_becomes_id) ... ok
+test_references (tests.test_converter.AttributesAndIds.test_references) ... ok
+test_collisions (tests.test_converter.Cli.test_collisions) ... ok
+test_explicit_html5lib_missing (tests.test_converter.Cli.test_explicit_html5lib_missing) ... ok
+test_operational_failures (tests.test_converter.Cli.test_operational_failures) ... ok
+test_oversize_input_prefix_and_truncation_report (tests.test_converter.Cli.test_oversize_input_prefix_and_truncation_report) ... ok
+test_writes_page_and_report (tests.test_converter.Cli.test_writes_page_and_report) ... ok
+test_bom_wins (tests.test_converter.Encoding.test_bom_wins) ... ok
+test_detection (tests.test_converter.Encoding.test_detection) ... ok
+test_override_beats_detection (tests.test_converter.Encoding.test_override_beats_detection) ... ok
+test_stdlib_meta_prescan (tests.test_converter.Encoding.test_stdlib_meta_prescan) ... ok
+test_unknown_override_rejected (tests.test_converter.Encoding.test_unknown_override_rejected) ... ok
+test_diagnostic_page (tests.test_converter.Fallbacks.test_diagnostic_page) ... ok
+test_empty_input (tests.test_converter.Fallbacks.test_empty_input) ... ok
+test_simplification_pass (tests.test_converter.Fallbacks.test_simplification_pass) ... ok
+test_text_only_fallback (tests.test_converter.Fallbacks.test_text_only_fallback) ... ok
+test_control_mappings (tests.test_converter.Forms.test_control_mappings) ... ok
+test_controls_visible_and_values_kept (tests.test_converter.Forms.test_controls_visible_and_values_kept) ... ok
+test_form_destination_and_cap (tests.test_converter.Forms.test_form_destination_and_cap) ... ok
+test_hidden_input_removed (tests.test_converter.Forms.test_hidden_input_removed) ... ok
+test_auto_prefers_html5lib (tests.test_converter.Invariant.test_auto_prefers_html5lib) ... ok
+test_every_fixture_valid_and_renderable_with_both_parsers (tests.test_converter.Invariant.test_every_fixture_valid_and_renderable_with_both_parsers) ... ok
+test_explicit_html5lib_missing (tests.test_converter.Invariant.test_explicit_html5lib_missing) ... ok
+test_malformed_recovery (tests.test_converter.Invariant.test_malformed_recovery) ... ok
+test_stage1_interface (tests.test_converter.Invariant.test_stage1_interface) ... ok
+test_stdlib_fallback_reported (tests.test_converter.Invariant.test_stdlib_fallback_reported) ... ok
+test_utf8_output (tests.test_converter.Invariant.test_utf8_output) ... ok
+test_wrapper_text_survives (tests.test_converter.Invariant.test_wrapper_text_survives) ... ok
+test_byte_limit_truncation (tests.test_converter.Limits.test_byte_limit_truncation) ... ok
+test_depth (tests.test_converter.Limits.test_depth) ... ok
+test_input_limit (tests.test_converter.Limits.test_input_limit) ... ok
+test_large_title_truncated (tests.test_converter.Limits.test_large_title_truncated) ... ok
+test_node_limit_truncation (tests.test_converter.Limits.test_node_limit_truncation) ... ok
+test_default_bundle_root_is_output_folder (tests.test_converter.Links.test_default_bundle_root_is_output_folder) ... ok
+test_http_references_no_request (tests.test_converter.Links.test_http_references_no_request) ... ok
+test_https_kept_canonical (tests.test_converter.Links.test_https_kept_canonical) ... ok
+test_local_references (tests.test_converter.Links.test_local_references) ... ok
+test_source_url (tests.test_converter.Links.test_source_url) ... ok
+test_symlink_escape (tests.test_converter.Links.test_symlink_escape) ... ok
+test_without_paths_local_refs_relative_to_cwd (tests.test_converter.Links.test_without_paths_local_refs_relative_to_cwd) ... ok
+test_interactive_inside_button_unwrapped (tests.test_converter.Repair.test_interactive_inside_button_unwrapped) ... ok
+test_interactive_inside_link_unwrapped (tests.test_converter.Repair.test_interactive_inside_link_unwrapped) ... ok
+test_nested_form_unwrapped (tests.test_converter.Repair.test_nested_form_unwrapped) ... ok
+test_structural_wrapping (tests.test_converter.Repair.test_structural_wrapping) ... ok
+test_embed_placeholders (tests.test_converter.Structure.test_embed_placeholders) ... ok
+test_frames_replaced (tests.test_converter.Structure.test_frames_replaced) ... ok
+test_line_breaks_and_rules (tests.test_converter.Structure.test_line_breaks_and_rules) ... ok
+test_mappings (tests.test_converter.Structure.test_mappings) ... ok
+test_table_sections (tests.test_converter.Structure.test_table_sections) ... ok
+test_title_and_head (tests.test_converter.Structure.test_title_and_head) ... ok
+test_valid_containers (tests.test_converter.Structure.test_valid_containers) ... ok
+test_all_named_colors (tests.test_converter.Styles.test_all_named_colors) ... ok
+test_colors_and_declarations (tests.test_converter.Styles.test_colors_and_declarations) ... ok
+test_stylesheets (tests.test_converter.Styles.test_stylesheets) ... ok
+test_winner_selection (tests.test_converter.Styles.test_winner_selection) ... ok
+test_expire_before_cap (tests.test_cookies.Caps.test_expire_before_cap) ... ok
+test_header_cap (tests.test_cookies.Caps.test_header_cap) ... ok
+test_per_origin_cap (tests.test_cookies.Caps.test_per_origin_cap) ... ok
+test_session_cap (tests.test_cookies.Caps.test_session_cap) ... ok
+test_formats (tests.test_cookies.CookieDates.test_formats) ... ok
+test_invalid (tests.test_cookies.CookieDates.test_invalid) ... ok
+test_delete (tests.test_cookies.Expiry.test_delete) ... ok
+test_elapsed_expiry_removes (tests.test_cookies.Expiry.test_elapsed_expiry_removes) ... ok
+test_expires_used_when_max_age_invalid (tests.test_cookies.Expiry.test_expires_used_when_max_age_invalid) ... ok
+test_max_age_over_expires (tests.test_cookies.Expiry.test_max_age_over_expires) ... ok
+test_max_age_syntax (tests.test_cookies.Expiry.test_max_age_syntax) ... ok
+test_session_cookie_when_neither_valid (tests.test_cookies.Expiry.test_session_cookie_when_neither_valid) ... ok
+test_attributes_ignored (tests.test_cookies.Parsing.test_attributes_ignored) ... ok
+test_field_cap (tests.test_cookies.Parsing.test_field_cap) ... ok
+test_invalid_names_and_values_ignored (tests.test_cookies.Parsing.test_invalid_names_and_values_ignored) ... ok
+test_quoted_value (tests.test_cookies.Parsing.test_quoted_value) ... ok
+test_valid_cookie (tests.test_cookies.Parsing.test_valid_cookie) ... ok
+test_creation_order_and_replacement (tests.test_cookies.Scope.test_creation_order_and_replacement) ... ok
+test_exact_origin (tests.test_cookies.Scope.test_exact_origin) ... ok
+test_e_limit_exposures (tests.test_diagnostics.Exposures.test_e_limit_exposures) ... ok
+test_parser_codes_in_ui_and_cli (tests.test_diagnostics.Exposures.test_parser_codes_in_ui_and_cli) ... ok
+test_policy_codes_in_cli (tests.test_diagnostics.Exposures.test_policy_codes_in_cli) ... ok
+test_activation (tests.test_diagnostics.FormExposures.test_activation) ... ok
+test_credentials (tests.test_diagnostics.FormExposures.test_credentials) ... ok
+test_fields (tests.test_diagnostics.FormExposures.test_fields) ... ok
+test_form_binding (tests.test_diagnostics.FormExposures.test_form_binding) ... ok
+test_framing (tests.test_diagnostics.FormExposures.test_framing) ... ok
+test_in_flight (tests.test_diagnostics.FormExposures.test_in_flight) ... ok
+test_network_disabled (tests.test_diagnostics.FormExposures.test_network_disabled) ... ok
+test_no_grant (tests.test_diagnostics.FormExposures.test_no_grant) ... ok
+test_not_public (tests.test_diagnostics.FormExposures.test_not_public) ... ok
+test_redirect (tests.test_diagnostics.FormExposures.test_redirect) ... ok
+test_status (tests.test_diagnostics.FormExposures.test_status) ... ok
+test_timeout (tests.test_diagnostics.FormExposures.test_timeout) ... ok
+test_transport (tests.test_diagnostics.FormExposures.test_transport) ... ok
+test_deny_extension (tests.test_diagnostics.NavigationExposures.test_deny_extension) ... ok
+test_deny_path (tests.test_diagnostics.NavigationExposures.test_deny_path) ... ok
+test_e_url_start (tests.test_diagnostics.NavigationExposures.test_e_url_start) ... ok
+test_media_type (tests.test_diagnostics.NavigationExposures.test_media_type) ... ok
+test_network_disabled_cli (tests.test_diagnostics.NavigationExposures.test_network_disabled_cli) ... ok
+test_not_found (tests.test_diagnostics.NavigationExposures.test_not_found) ... ok
+test_entries_well_formed (tests.test_diagnostics.Registry.test_entries_well_formed) ... ok
+test_every_code_in_decision_log (tests.test_diagnostics.Registry.test_every_code_in_decision_log) ... ok
+test_every_exposure_has_a_check (tests.test_diagnostics.Registry.test_every_exposure_has_a_check) ... ok
+test_generated_doc_up_to_date (tests.test_diagnostics.Registry.test_generated_doc_up_to_date) ... ok
+test_registry_matches_source (tests.test_diagnostics.Registry.test_registry_matches_source) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/cookies.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/bundle.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/tree.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/controls.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/style.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/limits.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/painter.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/layout.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/policy.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/session.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/__init__.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/browser.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/parser.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/url.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/viewport.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/http.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/images.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/refs.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/wbe.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/ids.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/broker.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/script.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/__main__.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/schema.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/repair.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/serialize.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/legacy.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/mapper.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/__init__.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/css.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/__main__.py' mode='r' encoding='UTF-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_spec_codes_present (tests.test_diagnostics.Registry.test_spec_codes_present) ... ok
+test_every_converter_code_in_report (tests.test_diagnostics.ReportExposures.test_every_converter_code_in_report) ... ok
+test_callback (tests.test_diagnostics.ScriptExposures.test_callback) ... ok
+test_engine_unavailable (tests.test_diagnostics.ScriptExposures.test_engine_unavailable) ... ok
+test_engine_unsupported (tests.test_diagnostics.ScriptExposures.test_engine_unsupported) ... ok
+test_host_argument (tests.test_diagnostics.ScriptExposures.test_host_argument) ... ok
+test_host_target (tests.test_diagnostics.ScriptExposures.test_host_target) ... ok
+test_integrity (tests.test_diagnostics.ScriptExposures.test_integrity) ... ok
+test_password (tests.test_diagnostics.ScriptExposures.test_password) ... ok
+test_script (tests.test_diagnostics.ScriptExposures.test_script) ... ok
+test_deadline_across_reads (tests.test_http.Deadlines.test_deadline_across_reads) ... ok
+test_deadline_constant (tests.test_http.Deadlines.test_deadline_constant) ... ok
+test_101_rejected (tests.test_http.InterimResponses.test_101_rejected) ... ok
+test_cumulative_header_cap (tests.test_http.InterimResponses.test_cumulative_header_cap) ... ok
+test_interim_headers_not_acted_on (tests.test_http.InterimResponses.test_interim_headers_not_acted_on) ... ok
+test_interim_responses_then_200 (tests.test_http.InterimResponses.test_interim_responses_then_200) ... ok
+test_malformed_interim_rejected (tests.test_http.InterimResponses.test_malformed_interim_rejected) ... ok
+test_one_deadline_across_interim_responses (tests.test_http.InterimResponses.test_one_deadline_across_interim_responses) ... ok
+test_101_closes_connection (tests.test_http.LiveTransportChecks.test_101_closes_connection) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/traceback.py:241: ResourceWarning: unclosed <ssl.SSLSocket fd=44, family=2, type=1, proto=0, laddr=('127.0.0.1', 62907), raddr=('127.0.0.1', 62906)>
+  tb.tb_frame.clear()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_connection_refused_is_transport_error (tests.test_http.LiveTransportChecks.test_connection_refused_is_transport_error) ... ok
+test_default_context_verifies (tests.test_http.LiveTransportChecks.test_default_context_verifies) ... ok
+test_hostname_mismatch_rejected (tests.test_http.LiveTransportChecks.test_hostname_mismatch_rejected) ... ok
+test_non_public_address_denied (tests.test_http.LiveTransportChecks.test_non_public_address_denied) ... ok
+test_outstanding_dns_is_bounded (tests.test_http.LiveTransportChecks.test_outstanding_dns_is_bounded) ... ok
+test_slow_dns_times_out_and_is_discarded (tests.test_http.LiveTransportChecks.test_slow_dns_times_out_and_is_discarded) ... ok
+test_slow_drip_hits_overall_deadline (tests.test_http.LiveTransportChecks.test_slow_drip_hits_overall_deadline) ... ok
+test_tls_request_with_hostname_verification (tests.test_http.LiveTransportChecks.test_tls_request_with_hostname_verification) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_http.py:276: ResourceWarning: unclosed <ssl.SSLSocket fd=47, family=2, type=1, proto=0, laddr=('127.0.0.1', 62916), raddr=('127.0.0.1', 62915)>
+  r = self.transport().send(Request("GET", f"https://test.example:{s.port}/p", [], b"",
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_transport_reasons_are_browser_owned (tests.test_http.LiveTransportChecks.test_transport_reasons_are_browser_owned) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_http.py:369: ResourceWarning: unclosed <ssl.SSLSocket fd=47, family=2, type=1, proto=0, laddr=('127.0.0.1', 62920), raddr=('127.0.0.1', 62919)>
+  with self.assertRaises(HTTPError) as ctx:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_public_check (tests.test_http.PublicAddresses.test_public_check) ... ok
+test_request_bytes (tests.test_http.RequestFormat.test_request_bytes) ... ok
+test_body_limit (tests.test_http.ResponseFraming.test_body_limit) ... ok
+test_chunked (tests.test_http.ResponseFraming.test_chunked) ... ok
+test_content_encoding (tests.test_http.ResponseFraming.test_content_encoding) ... ok
+test_content_length (tests.test_http.ResponseFraming.test_content_length) ... ok
+test_header_cap (tests.test_http.ResponseFraming.test_header_cap) ... ok
+test_headers_only (tests.test_http.ResponseFraming.test_headers_only) ... ok
+test_malformed_framing (tests.test_http.ResponseFraming.test_malformed_framing) ... ok
+test_read_until_close (tests.test_http.ResponseFraming.test_read_until_close) ... ok
+test_fetch_limit (tests.test_images.BrokerInterface.test_fetch_limit) ... ok
+test_fetch_result_bytes_read (tests.test_images.BrokerInterface.test_fetch_result_bytes_read) ... ok
+test_key_failure_counts_as_attempt (tests.test_images.BrokerInterface.test_key_failure_counts_as_attempt) ... ok
+test_key_for (tests.test_images.BrokerInterface.test_key_for) ... ok
+test_pending_then_complete (tests.test_images.BrokerInterface.test_pending_then_complete) ... ok
+test_remaining_budget_bounds_limit (tests.test_images.BrokerInterface.test_remaining_budget_bounds_limit) ... ok
+test_decoded_pixel_budget (tests.test_images.Budget.test_decoded_pixel_budget) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py:2217: ResourceWarning: unclosed <ssl.SSLSocket fd=44, family=2, type=1, proto=0, laddr=('127.0.0.1', 62911), raddr=('127.0.0.1', 62910)>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py:2217: ResourceWarning: unclosed <ssl.SSLSocket fd=45, family=2, type=1, proto=0, laddr=('127.0.0.1', 62914), raddr=('127.0.0.1', 62913)>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_failures_count_toward_loads (tests.test_images.Budget.test_failures_count_toward_loads) ... ok
+test_load_count_at_and_over_limit (tests.test_images.Budget.test_load_count_at_and_over_limit) ... ok
+test_oversize_payload_bytes_count_toward_budget (tests.test_images.Budget.test_oversize_payload_bytes_count_toward_budget) ... ok
+test_payload_budget_at_and_over_limit (tests.test_images.Budget.test_payload_budget_at_and_over_limit) ... ok
+test_repeat_source_counts_once (tests.test_images.Budget.test_repeat_source_counts_once) ... ok
+test_unread_rejection_uses_no_bytes (tests.test_images.Budget.test_unread_rejection_uses_no_bytes) ... ok
+test_animated_gif_first_frame (tests.test_images.Decoder.test_animated_gif_first_frame) ... ok
+test_decompression_bomb_warning_is_an_error (tests.test_images.Decoder.test_decompression_bomb_warning_is_an_error) ... ok
+test_formats (tests.test_images.Decoder.test_formats) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/threading.py:1012: ResourceWarning: unclosed <ssl.SSLSocket fd=46, family=2, type=1, proto=0, laddr=('127.0.0.1', 62913)>
+  self._target(*self._args, **self._kwargs)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_header_checked_before_pixels_load (tests.test_images.Decoder.test_header_checked_before_pixels_load) ... ok
+test_missing_source (tests.test_images.Decoder.test_missing_source) ... ok
+test_payload_at_and_over_limit (tests.test_images.Decoder.test_payload_at_and_over_limit) ... ok
+test_pixel_limit (tests.test_images.Decoder.test_pixel_limit) ... ok
+test_side_limit (tests.test_images.Decoder.test_side_limit) ... ok
+test_display_pixel_cap (tests.test_images.DisplayBitmaps.test_display_pixel_cap) ... ok
+test_failed_source_has_no_bitmap (tests.test_images.DisplayBitmaps.test_failed_source_has_no_bitmap) ... ok
+test_final_bitmap_limits (tests.test_images.DisplayBitmaps.test_final_bitmap_limits) ... ok
+test_reuse_by_source_and_size (tests.test_images.DisplayBitmaps.test_reuse_by_source_and_size) ... ok
+test_units (tests.test_images.Limits.test_units) ... ok
+test_bundle_document_at_and_over (tests.test_limits.Boundaries.test_bundle_document_at_and_over) ... ok
+test_converter_depth_at_and_over (tests.test_limits.Boundaries.test_converter_depth_at_and_over) ... ok
+test_converter_output_at_and_over (tests.test_limits.Boundaries.test_converter_output_at_and_over) ... ok
+test_converter_title_at_and_over (tests.test_limits.Boundaries.test_converter_title_at_and_over) ... ok
+test_deadline_below (tests.test_limits.Boundaries.test_deadline_below) ... ok
+test_deadline_exactly (tests.test_limits.Boundaries.test_deadline_exactly) ... ok
+test_deadline_over (tests.test_limits.Boundaries.test_deadline_over) ... ok
+test_network_document_at_and_over (tests.test_limits.Boundaries.test_network_document_at_and_over) ... ok
+test_text_update_in_window (tests.test_limits.Boundaries.test_text_update_in_window) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/vendor/wbe/src/lab6.py:281: ResourceWarning: unclosed file <_io.TextIOWrapper name='browser6.css' mode='r' encoding='UTF-8'>
+  DEFAULT_STYLE_SHEET = CSSParser(open("browser6.css").read()).parse()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/vendor/wbe/src/lab8.py:83: ResourceWarning: unclosed file <_io.TextIOWrapper name='browser8.css' mode='r' encoding='UTF-8'>
+  DEFAULT_STYLE_SHEET = CSSParser(open("browser8.css").read()).parse()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_bundle_document_read_bounded (tests.test_limits.EarlyChecks.test_bundle_document_read_bounded) ... ok
+test_document_size_before_decoding (tests.test_limits.EarlyChecks.test_document_size_before_decoding) ... ok
+test_image_budget_before_fetching (tests.test_limits.EarlyChecks.test_image_budget_before_fetching) ... ok
+test_image_declared_length_before_body (tests.test_limits.EarlyChecks.test_image_declared_length_before_body) ... ok
+test_policy_size_before_parsing (tests.test_limits.EarlyChecks.test_policy_size_before_parsing) ... ok
+test_script_size_before_hashing (tests.test_limits.EarlyChecks.test_script_size_before_hashing) ... ok
+test_matrix_references_exist (tests.test_limits.Matrix.test_matrix_references_exist) ... ok
+test_converter (tests.test_limits.SharedSource.test_converter) ... ok
+test_cookies (tests.test_limits.SharedSource.test_cookies) ... ok
+test_host_api (tests.test_limits.SharedSource.test_host_api) ... ok
+test_http (tests.test_limits.SharedSource.test_http) ... ok
+test_images (tests.test_limits.SharedSource.test_images) ... ok
+test_parser (tests.test_limits.SharedSource.test_parser) ... ok
+test_policy_and_log_and_worker (tests.test_limits.SharedSource.test_policy_and_log_and_worker) ... ok
+test_request_deadline_and_dns_slots (tests.test_limits.SharedSource.test_request_deadline_and_dns_slots) ... ok
+test_scripts (tests.test_limits.SharedSource.test_scripts) ... ok
+test_session_bundle_read_and_navigation_body (tests.test_limits.SharedSource.test_session_bundle_read_and_navigation_body) ... ok
+test_approved_non_spec_values (tests.test_limits.Values.test_approved_non_spec_values) ... ok
+test_components_import_the_shared_module (tests.test_limits.Values.test_components_import_the_shared_module) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/parser.py' mode='r' encoding='UTF-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/script.py' mode='r' encoding='UTF-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/images.py' mode='r' encoding='UTF-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/http.py' mode='r' encoding='UTF-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/cookies.py' mode='r' encoding='UTF-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/broker.py' mode='r' encoding='UTF-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/policy.py' mode='r' encoding='UTF-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/session.py' mode='r' encoding='UTF-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/__init__.py' mode='r' encoding='UTF-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/__main__.py' mode='r' encoding='UTF-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/serialize.py' mode='r' encoding='UTF-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/repair.py' mode='r' encoding='UTF-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_section_10_values (tests.test_limits.Values.test_section_10_values) ... ok
+test_button_types (tests.test_parser.Attributes.test_button_types) ... ok
+test_cap_syntax_and_uniqueness (tests.test_parser.Attributes.test_cap_syntax_and_uniqueness) ... ok
+test_class_accepts_any_text (tests.test_parser.Attributes.test_class_accepts_any_text) ... ok
+test_duplicate_attribute_rejected (tests.test_parser.Attributes.test_duplicate_attribute_rejected) ... ok
+test_duplicate_id_rejected (tests.test_parser.Attributes.test_duplicate_id_rejected) ... ok
+test_element_specific_attributes_only_where_listed (tests.test_parser.Attributes.test_element_specific_attributes_only_where_listed) ... ok
+test_event_handler_attributes_rejected (tests.test_parser.Attributes.test_event_handler_attributes_rejected) ... ok
+test_hidden_input_fixture (tests.test_parser.Attributes.test_hidden_input_fixture) ... ok
+test_id_syntax (tests.test_parser.Attributes.test_id_syntax) ... ok
+test_image_dimensions (tests.test_parser.Attributes.test_image_dimensions) ... ok
+test_input_types (tests.test_parser.Attributes.test_input_types) ... ok
+test_name_syntax (tests.test_parser.Attributes.test_name_syntax) ... ok
+test_shared_attributes_on_every_non_root_element (tests.test_parser.Attributes.test_shared_attributes_on_every_non_root_element) ... ok
+test_bare_ampersand_rejected (tests.test_parser.CharacterReferences.test_bare_ampersand_rejected) ... ok
+test_decoded_once (tests.test_parser.CharacterReferences.test_decoded_once) ... ok
+test_decoded_text_is_not_markup (tests.test_parser.CharacterReferences.test_decoded_text_is_not_markup) ... ok
+test_other_references_rejected (tests.test_parser.CharacterReferences.test_other_references_rejected) ... ok
+test_raw_less_than_in_attribute_rejected (tests.test_parser.CharacterReferences.test_raw_less_than_in_attribute_rejected) ... ok
+test_three_references_in_attributes (tests.test_parser.CharacterReferences.test_three_references_in_attributes) ... ok
+test_three_references_in_text (tests.test_parser.CharacterReferences.test_three_references_in_text) ... ok
+test_every_allowed_element_parses (tests.test_parser.Elements.test_every_allowed_element_parses) ... ok
+test_non_void_elements_must_not_self_close (tests.test_parser.Elements.test_non_void_elements_must_not_self_close) ... ok
+test_unknown_element_fixture (tests.test_parser.Elements.test_unknown_element_fixture) ... ok
+test_unknown_elements_rejected (tests.test_parser.Elements.test_unknown_elements_rejected) ... ok
+test_void_elements_must_self_close (tests.test_parser.Elements.test_void_elements_must_self_close) ... ok
+test_bom_rejected (tests.test_parser.Encoding.test_bom_rejected) ... ok
+test_crlf_becomes_lf (tests.test_parser.Encoding.test_crlf_becomes_lf) ... ok
+test_invalid_utf8_rejected (tests.test_parser.Encoding.test_invalid_utf8_rejected) ... ok
+test_lone_cr_becomes_lf (tests.test_parser.Encoding.test_lone_cr_becomes_lf) ... ok
+test_utf8_text_accepted (tests.test_parser.Encoding.test_utf8_text_accepted) ... ok
+test_attribute_quoting (tests.test_parser.Grammar.test_attribute_quoting) ... ok
+test_comments_doctype_rejected (tests.test_parser.Grammar.test_comments_doctype_rejected) ... ok
+test_end_tag_must_match (tests.test_parser.Grammar.test_end_tag_must_match) ... ok
+test_tag_whitespace (tests.test_parser.Grammar.test_tag_whitespace) ... ok
+test_uppercase_attribute_rejected (tests.test_parser.Grammar.test_uppercase_attribute_rejected) ... ok
+test_uppercase_tag_rejected (tests.test_parser.Grammar.test_uppercase_tag_rejected) ... ok
+test_attribute_count_at_and_over_limit (tests.test_parser.Limits.test_attribute_count_at_and_over_limit) ... ok
+test_depth_at_and_over_limit (tests.test_parser.Limits.test_depth_at_and_over_limit) ... ok
+test_discarded_formatting_whitespace_does_not_count (tests.test_parser.Limits.test_discarded_formatting_whitespace_does_not_count) ... ok
+test_document_size_at_limit (tests.test_parser.Limits.test_document_size_at_limit) ... ok
+test_document_size_over_limit (tests.test_parser.Limits.test_document_size_over_limit) ... ok
+test_node_count_at_and_over_limit (tests.test_parser.Limits.test_node_count_at_and_over_limit) ... ok
+test_retained_whitespace_counts (tests.test_parser.Limits.test_retained_whitespace_counts) ... ok
+test_text_does_not_add_depth (tests.test_parser.Limits.test_text_does_not_add_depth) ... ok
+test_allowed_href_forms (tests.test_parser.Links.test_allowed_href_forms) ... ok
+test_https_links_use_canonicalizer (tests.test_parser.Links.test_https_links_use_canonicalizer) ... ok
+test_image_sources (tests.test_parser.Links.test_image_sources) ... ok
+test_rejected_href_forms (tests.test_parser.Links.test_rejected_href_forms) ... ok
+test_scheme_checked_after_entity_decoding (tests.test_parser.Links.test_scheme_checked_after_entity_decoding) ... ok
+test_blockquote_takes_flow_content (tests.test_parser.Nesting.test_blockquote_takes_flow_content) ... ok
+test_blocks_inside_inline_only_elements (tests.test_parser.Nesting.test_blocks_inside_inline_only_elements) ... ok
+test_flow_containers (tests.test_parser.Nesting.test_flow_containers) ... ok
+test_formatting_whitespace_is_discarded (tests.test_parser.Nesting.test_formatting_whitespace_is_discarded) ... ok
+test_forms_cannot_nest (tests.test_parser.Nesting.test_forms_cannot_nest) ... ok
+test_inline_content_inside_paragraph (tests.test_parser.Nesting.test_inline_content_inside_paragraph) ... ok
+test_interactive_descendants (tests.test_parser.Nesting.test_interactive_descendants) ... ok
+test_label_cannot_contain_controls (tests.test_parser.Nesting.test_label_cannot_contain_controls) ... ok
+test_pre_takes_inline_content (tests.test_parser.Nesting.test_pre_takes_inline_content) ... ok
+test_structural_rules (tests.test_parser.Nesting.test_structural_rules) ... ok
+test_textarea_text_only (tests.test_parser.Nesting.test_textarea_text_only) ... ok
+test_forward_references_resolved_after_parse (tests.test_parser.References.test_forward_references_resolved_after_parse) ... ok
+test_label_for_target_must_be_a_control (tests.test_parser.References.test_label_for_target_must_be_a_control) ... ok
+test_missing_fragment_target (tests.test_parser.References.test_missing_fragment_target) ... ok
+test_missing_label_target (tests.test_parser.References.test_missing_label_target) ... ok
+test_other_document_fragment_not_checked_now (tests.test_parser.References.test_other_document_fragment_not_checked_now) ... ok
+test_nested_root_rejected (tests.test_parser.Root.test_nested_root_rejected) ... ok
+test_root_must_not_self_close (tests.test_parser.Root.test_root_must_not_self_close) ... ok
+test_root_with_title (tests.test_parser.Root.test_root_with_title) ... ok
+test_shared_attributes_not_allowed_on_root (tests.test_parser.Root.test_shared_attributes_not_allowed_on_root) ... ok
+test_unsupported_version (tests.test_parser.Root.test_unsupported_version) ... ok
+test_version_required (tests.test_parser.Root.test_version_required) ... ok
+test_colors (tests.test_parser.Styles.test_colors) ... ok
+test_duplicate_property_rejected (tests.test_parser.Styles.test_duplicate_property_rejected) ... ok
+test_each_property_accepted (tests.test_parser.Styles.test_each_property_accepted) ... ok
+test_keyword_values (tests.test_parser.Styles.test_keyword_values) ... ok
+test_lengths (tests.test_parser.Styles.test_lengths) ... ok
+test_malformed_declarations_rejected (tests.test_parser.Styles.test_malformed_declarations_rejected) ... ok
+test_spacing_and_empty_style (tests.test_parser.Styles.test_spacing_and_empty_style) ... ok
+test_trailing_semicolon_optional (tests.test_parser.Styles.test_trailing_semicolon_optional) ... ok
+test_unknown_properties_rejected (tests.test_parser.Styles.test_unknown_properties_rejected) ... ok
+test_ids_indexed (tests.test_parser.Tree.test_ids_indexed) ... ok
+test_asset_path_rules (tests.test_policy.BundlePaths.test_asset_path_rules) ... ok
+test_asset_relative_to_document_folder (tests.test_policy.BundlePaths.test_asset_relative_to_document_folder) ... ok
+test_bundle_document_normalized (tests.test_policy.BundlePaths.test_bundle_document_normalized) ... ok
+test_bundle_document_path_rules (tests.test_policy.BundlePaths.test_bundle_document_path_rules) ... ok
+test_bundle_root (tests.test_policy.BundlePaths.test_bundle_root) ... ok
+test_missing_files_inside_bundle_allowed (tests.test_policy.BundlePaths.test_missing_files_inside_bundle_allowed) ... ok
+test_symlink_inside_bundle_allowed (tests.test_policy.BundlePaths.test_symlink_inside_bundle_allowed) ... ok
+test_symlink_resolving_to_non_h598_rejected (tests.test_policy.BundlePaths.test_symlink_resolving_to_non_h598_rejected) ... ok
+test_symlinks_escaping_root (tests.test_policy.BundlePaths.test_symlinks_escaping_root) ... ok
+test_invalid_policy_stops_before_page (tests.test_policy.Cli.test_invalid_policy_stops_before_page) ... ok
+test_valid_policy_and_default_bundle_root (tests.test_policy.Cli.test_valid_policy_and_default_bundle_root) ... ok
+test_bundle_document_credentials (tests.test_policy.Credentials.test_bundle_document_credentials) ... ok
+test_cross_origin_credentials_rejected (tests.test_policy.Credentials.test_cross_origin_credentials_rejected) ... ok
+test_cross_origin_omit_allowed (tests.test_policy.Credentials.test_cross_origin_omit_allowed) ... ok
+test_same_origin_with_equivalent_spelling (tests.test_policy.Credentials.test_same_origin_with_equivalent_spelling) ... ok
+test_duplicate_bundle_documents (tests.test_policy.Duplicates.test_duplicate_bundle_documents) ... ok
+test_duplicate_grant_ids_across_documents (tests.test_policy.Duplicates.test_duplicate_grant_ids_across_documents) ... ok
+test_duplicate_network_documents (tests.test_policy.Duplicates.test_duplicate_network_documents) ... ok
+test_same_form_twice (tests.test_policy.Duplicates.test_same_form_twice) ... ok
+test_symlink_alias_is_duplicate (tests.test_policy.Duplicates.test_symlink_alias_is_duplicate) ... ok
+test_excessive_nesting (tests.test_policy.JsonAndLimits.test_excessive_nesting) ... ok
+test_json_errors (tests.test_policy.JsonAndLimits.test_json_errors) ... ok
+test_size_at_and_over_limit (tests.test_policy.JsonAndLimits.test_size_at_and_over_limit) ... ok
+test_syntax_error_location (tests.test_policy.JsonAndLimits.test_syntax_error_location) ... ok
+test_duplicate_keys (tests.test_policy.Keys.test_duplicate_keys) ... ok
+test_exactly_one_identity (tests.test_policy.Keys.test_exactly_one_identity) ... ok
+test_missing_keys (tests.test_policy.Keys.test_missing_keys) ... ok
+test_scripts_on_network_document_rejected (tests.test_policy.Keys.test_scripts_on_network_document_rejected) ... ok
+test_unknown_keys (tests.test_policy.Keys.test_unknown_keys) ... ok
+test_load_policy_from_file (tests.test_policy.Reporting.test_load_policy_from_file) ... ok
+test_message_contains_code_path_reason (tests.test_policy.Reporting.test_message_contains_code_path_reason) ... ok
+test_empty_documents (tests.test_policy.SpecExample.test_empty_documents) ... ok
+test_lookup_uses_canonical_identity (tests.test_policy.SpecExample.test_lookup_uses_canonical_identity) ... ok
+test_spec_example_installs (tests.test_policy.SpecExample.test_spec_example_installs) ... ok
+test_credentials (tests.test_policy.Values.test_credentials) ... ok
+test_fields (tests.test_policy.Values.test_fields) ... ok
+test_id_and_form_syntax (tests.test_policy.Values.test_id_and_form_syntax) ... ok
+test_method (tests.test_policy.Values.test_method) ... ok
+test_sha256 (tests.test_policy.Values.test_sha256) ... ok
+test_types (tests.test_policy.Values.test_types) ... ok
+test_url_canonicalized_and_fragment_stripped (tests.test_policy.Values.test_url_canonicalized_and_fragment_stripped) ... ok
+test_urls (tests.test_policy.Values.test_urls) ... ok
+test_version (tests.test_policy.Values.test_version) ... ok
+test_defaults (tests.test_render.BaseText.test_defaults) ... ok
+test_element_defaults (tests.test_render.BaseText.test_element_defaults) ... ok
+test_line_height (tests.test_render.BaseText.test_line_height) ... ok
+test_link_color_and_underline (tests.test_render.BaseText.test_link_color_and_underline) ... ok
+test_blockquote_indent (tests.test_render.BlockquoteAndRule.test_blockquote_indent) ... ok
+test_hr (tests.test_render.BlockquoteAndRule.test_hr) ... ok
+test_button (tests.test_render.Controls.test_button) ... ok
+test_capped_form_fields_start_empty (tests.test_render.Controls.test_capped_form_fields_start_empty) ... ok
+test_label_text (tests.test_render.Controls.test_label_text) ... ok
+test_password_not_in_dump (tests.test_render.Controls.test_password_not_in_dump) ... ok
+test_private_control_state (tests.test_render.Controls.test_private_control_state) ... ok
+test_text_input (tests.test_render.Controls.test_text_input) ... ok
+test_textarea (tests.test_render.Controls.test_textarea) ... ok
+test_demo_page_lays_out (tests.test_render.DemoPage.test_demo_page_lays_out) ... ok
+test_dump_kinds (tests.test_render.Dump.test_dump_kinds) ... ok
+test_heading_sizes_and_weight (tests.test_render.Headings.test_heading_sizes_and_weight) ... ok
+test_label_hits (tests.test_render.HitRegions.test_label_hits) ... ok
+test_link_hits (tests.test_render.HitRegions.test_link_hits) ... ok
+test_link_hits_per_line_and_images (tests.test_render.HitRegions.test_link_hits_per_line_and_images) ... ok
+test_positions (tests.test_render.HitRegions.test_positions) ... ok
+test_explicit_size (tests.test_render.Images.test_explicit_size) ... ok
+test_fallback_placeholder_without_alt (tests.test_render.Images.test_fallback_placeholder_without_alt) ... ok
+test_fallback_sized_by_attributes (tests.test_render.Images.test_fallback_sized_by_attributes) ... ok
+test_fallback_with_alt (tests.test_render.Images.test_fallback_with_alt) ... ok
+test_inline_flow_and_line_height (tests.test_render.Images.test_inline_flow_and_line_height) ... ok
+test_intrinsic_size_and_shrink_to_fit (tests.test_render.Images.test_intrinsic_size_and_shrink_to_fit) ... ok
+test_one_dimension_keeps_aspect (tests.test_render.Images.test_one_dimension_keeps_aspect) ... ok
+test_indent_and_marker_position (tests.test_render.Lists.test_indent_and_marker_position) ... ok
+test_marker_right_aligned (tests.test_render.Lists.test_marker_right_aligned) ... ok
+test_ol_numbers_restart (tests.test_render.Lists.test_ol_numbers_restart) ... ok
+test_ul_markers_by_depth (tests.test_render.Lists.test_ul_markers_by_depth) ... ok
+test_word_broken_at_line_width (tests.test_render.LongWords.test_word_broken_at_line_width) ... ok
+test_word_broken_in_table_cell (tests.test_render.LongWords.test_word_broken_in_table_cell) ... ok
+test_block_box (tests.test_render.StyleApplication.test_block_box) ... ok
+test_inherited_properties (tests.test_render.StyleApplication.test_inherited_properties) ... ok
+test_inline_background_per_line (tests.test_render.StyleApplication.test_inline_background_per_line) ... ok
+test_inline_box (tests.test_render.StyleApplication.test_inline_box) ... ok
+test_non_inherited_properties (tests.test_render.StyleApplication.test_non_inherited_properties) ... ok
+test_style_font_size_changes_line_height (tests.test_render.StyleApplication.test_style_font_size_changes_line_height) ... ok
+test_text_align (tests.test_render.StyleApplication.test_text_align) ... ok
+test_borders (tests.test_render.Tables.test_borders) ... ok
+test_equal_columns (tests.test_render.Tables.test_equal_columns) ... ok
+test_short_rows_and_row_height (tests.test_render.Tables.test_short_rows_and_row_height) ... ok
+test_table_grows_for_controls (tests.test_render.Tables.test_table_grows_for_controls) ... ok
+test_table_grows_for_pre (tests.test_render.Tables.test_table_grows_for_pre) ... ok
+test_th_bold_centered (tests.test_render.Tables.test_th_bold_centered) ... ok
+test_larger_margin_wins (tests.test_render.VerticalSpacing.test_larger_margin_wins) ... ok
+test_margin_elements (tests.test_render.VerticalSpacing.test_margin_elements) ... ok
+test_paragraph_margins_collapse (tests.test_render.VerticalSpacing.test_paragraph_margins_collapse) ... ok
+test_clamp (tests.test_render.Viewport.test_clamp) ... ok
+test_page_bounds (tests.test_render.Viewport.test_page_bounds) ... ok
+test_collapse (tests.test_render.Whitespace.test_collapse) ... ok
+test_pre_preserves (tests.test_render.Whitespace.test_pre_preserves) ... ok
+test_pre_unwrapped (tests.test_render.Whitespace.test_pre_unwrapped) ... ok
+test_counter_updates_with_each_engine (tests.test_script.Counter.test_counter_updates_with_each_engine) ... ok
+test_missing_counter (tests.test_script.Counter.test_missing_counter) ... ok
+test_mock_refuses_reapproved_changes (tests.test_script.Counter.test_mock_refuses_reapproved_changes) ... ok
+test_mock_requires_exactly_the_counter (tests.test_script.Counter.test_mock_requires_exactly_the_counter) ... ok
+test_modified_counter_integrity_error (tests.test_script.Counter.test_modified_counter_integrity_error) ... ok
+test_engine_default_callables_blocked (tests.test_script.DukPyRestrictions.test_engine_default_callables_blocked) ... ok
+test_engine_is_real_dukpy (tests.test_script.DukPyRestrictions.test_engine_is_real_dukpy) ... ok
+test_environment_not_exposed (tests.test_script.DukPyRestrictions.test_environment_not_exposed) ... ok
+test_forged_dispatch_runs_nothing (tests.test_script.DukPyRestrictions.test_forged_dispatch_runs_nothing) ... ok
+test_no_module_loading_or_logging (tests.test_script.DukPyRestrictions.test_no_module_loading_or_logging) ... ok
+test_token_from_old_page_rejected (tests.test_script.DukPyRestrictions.test_token_from_old_page_rejected) ... ok
+test_ui_frozen (tests.test_script.DukPyRestrictions.test_ui_frozen) ... ok
+test_allowlist_not_established_keeps_page_static (tests.test_script.EngineSelection.test_allowlist_not_established_keeps_page_static) ... ok
+test_dukpy_unavailable (tests.test_script.EngineSelection.test_dukpy_unavailable) ... ok
+test_unknown_engine_rejected (tests.test_script.EngineSelection.test_unknown_engine_rejected) ... ok
+test_callback_exception_is_browser_error (tests.test_script.Errors.test_callback_exception_is_browser_error) ... ok
+test_event_keeps_updates_runs_rest_one_redraw (tests.test_script.Errors.test_event_keeps_updates_runs_rest_one_redraw) ... ok
+test_multiple_updates_single_repaint (tests.test_script.Errors.test_multiple_updates_single_repaint) ... ok
+test_no_change_no_repaint (tests.test_script.Errors.test_no_change_no_repaint) ... ok
+test_shared_global_scope_in_order (tests.test_script.Errors.test_shared_global_scope_in_order) ... ok
+test_startup_failure_discards_changes (tests.test_script.Errors.test_startup_failure_discards_changes) ... ok
+test_startup_single_relayout (tests.test_script.Errors.test_startup_single_relayout) ... ok
+test_unexpected_host_error_is_browser_owned (tests.test_script.Errors.test_unexpected_host_error_is_browser_owned) ... ok
+test_counter_digest_matches_policy (tests.test_script.Examples.test_counter_digest_matches_policy) ... ok
+test_counter_page (tests.test_script.Examples.test_counter_page) ... ok
+test_mock_reference_digest (tests.test_script.Examples.test_mock_reference_digest) ... ok
+test_callbacks_in_order_without_arguments (tests.test_script.HostApi.test_callbacks_in_order_without_arguments) ... ok
+test_get_value (tests.test_script.HostApi.test_get_value) ... ok
+test_input_event_reads_user_value (tests.test_script.HostApi.test_input_event_reads_user_value) ... ok
+test_node_limit (tests.test_script.HostApi.test_node_limit) ... ok
+test_on_targets (tests.test_script.HostApi.test_on_targets) ... ok
+test_set_text_arguments (tests.test_script.HostApi.test_set_text_arguments) ... ok
+test_set_text_marker_is_plain_text (tests.test_script.HostApi.test_set_text_marker_is_plain_text) ... ok
+test_set_text_targets (tests.test_script.HostApi.test_set_text_targets) ... ok
+test_text_update_limit (tests.test_script.HostApi.test_text_update_limit) ... ok
+test_unsupported_operation_leaves_tree_unchanged (tests.test_script.HostApi.test_unsupported_operation_leaves_tree_unchanged) ... ok
+test_encoding (tests.test_script.Integrity.test_encoding) ... ok
+test_full_list_verified_before_any_runs (tests.test_script.Integrity.test_full_list_verified_before_any_runs) ... ok
+test_per_script_limit (tests.test_script.Integrity.test_per_script_limit) ... ok
+test_policy_free_page_runs_nothing (tests.test_script.Integrity.test_policy_free_page_runs_nothing) ... ok
+test_same_in_memory_contents (tests.test_script.Integrity.test_same_in_memory_contents) ... ok
+test_total_limit (tests.test_script.Integrity.test_total_limit) ... ok
+test_benchmark_report (tests.test_setup_files.Benchmark.test_benchmark_report) ... ok
+test_all_pins_exact (tests.test_setup_files.DevSetup.test_all_pins_exact) ... ok
+test_python_version_file (tests.test_setup_files.DevSetup.test_python_version_file) ... ok
+test_requirements_dev (tests.test_setup_files.DevSetup.test_requirements_dev) ... ok
+test_existing_checkout_at_pin (tests.test_setup_files.FetchWbe.test_existing_checkout_at_pin) ... ok
+test_ignore_rules (tests.test_setup_files.FetchWbe.test_ignore_rules) ... ok
+test_non_git_folder_left_alone (tests.test_setup_files.FetchWbe.test_non_git_folder_left_alone) ... ok
+test_pin_file (tests.test_setup_files.FetchWbe.test_pin_file) ... ok
+test_wrong_sha_stops_without_changes (tests.test_setup_files.FetchWbe.test_wrong_sha_stops_without_changes) ... ok
+test_acceptance_checklist (tests.test_setup_files.Traceability.test_acceptance_checklist) ... ok
+test_every_test_mapped_once (tests.test_setup_files.Traceability.test_every_test_mapped_once) ... ok
+test_manual_checks_not_verified (tests.test_setup_files.Traceability.test_manual_checks_not_verified) ... ok
+test_rows_cite_spec_or_decision (tests.test_setup_files.Traceability.test_rows_cite_spec_or_decision) ... ok
+test_single_limits_section (tests.test_setup_files.Traceability.test_single_limits_section) ... ok
+test_converter_cli_writes_parseable_page (tests.test_stage1_pipeline.LegacyPageConvertsAndDisplays.test_converter_cli_writes_parseable_page) ... ok
+test_legacy_heading_and_paragraph_displayed (tests.test_stage1_pipeline.LegacyPageConvertsAndDisplays.test_legacy_heading_and_paragraph_displayed) ... ok
+test_content_outside_root_rejected (tests.test_stage1_pipeline.MinimalNativePage.test_content_outside_root_rejected) ... ok
+test_dump_cli_prints_layout_commands (tests.test_stage1_pipeline.MinimalNativePage.test_dump_cli_prints_layout_commands) ... ok
+test_entities_decoded_once (tests.test_stage1_pipeline.MinimalNativePage.test_entities_decoded_once) ... ok
+test_minimal_page_headless_layout (tests.test_stage1_pipeline.MinimalNativePage.test_minimal_page_headless_layout) ... ok
+test_minimal_page_parses (tests.test_stage1_pipeline.MinimalNativePage.test_minimal_page_parses) ... ok
+test_mismatched_end_tag_rejected (tests.test_stage1_pipeline.MinimalNativePage.test_mismatched_end_tag_rejected) ... ok
+test_parse_error_has_location_and_reason (tests.test_stage1_pipeline.MinimalNativePage.test_parse_error_has_location_and_reason) ... ok
+test_unclosed_element_rejected (tests.test_stage1_pipeline.MinimalNativePage.test_unclosed_element_rejected) ... ok
+test_painter_applies_scroll_offset (tests.test_stage1_pipeline.TkPainterUsesSameCommands.test_painter_applies_scroll_offset) ... ok
+test_painter_calls_map_one_to_one (tests.test_stage1_pipeline.TkPainterUsesSameCommands.test_painter_calls_map_one_to_one) ... ok
+test_upstream_window_canvas_shows_layout_commands (tests.test_stage1_tk_window.RealTkWindow.test_upstream_window_canvas_shows_layout_commands) ... ok
+test_chapter10_imports_browser_from_lab8 (tests.test_stage1_upstream.PinnedUpstream.test_chapter10_imports_browser_from_lab8) ... ok
+test_checkout_is_at_recorded_pin (tests.test_stage1_upstream.PinnedUpstream.test_checkout_is_at_recorded_pin) ... ok
+test_upstream_browser_loads_without_dukpy (tests.test_stage1_upstream.PinnedUpstream.test_upstream_browser_loads_without_dukpy) ... ok
+test_wbe_source_override (tests.test_stage1_upstream.PinnedUpstream.test_wbe_source_override) ... ok
+test_click_submit_sends_typed_value (tests.test_tk_broker.FormsInWindow.test_click_submit_sends_typed_value) ... ok
+test_denied_form_status (tests.test_tk_broker.FormsInWindow.test_denied_form_status) ... ok
+test_enter_key (tests.test_tk_broker.FormsInWindow.test_enter_key) ... ok
+test_label_focuses_control (tests.test_tk_broker.FormsInWindow.test_label_focuses_control) ... ok
+test_type_button_does_not_submit (tests.test_tk_broker.FormsInWindow.test_type_button_does_not_submit) ... ok
+test_network_image_arrives_later (tests.test_tk_broker.ImagesInWindow.test_network_image_arrives_later) ... ok
+test_click_link_navigates (tests.test_tk_broker.LinksInWindow.test_click_link_navigates) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/layout.py:338: ResourceWarning: unclosed file <_io.FileIO name='/dev/null' mode='wb' closefd=True>
+  def _text_item(self, text, style):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_error_page_shown_with_status (tests.test_tk_broker.LinksInWindow.test_error_page_shown_with_status) ... ok
+test_fragment_link_scrolls (tests.test_tk_broker.LinksInWindow.test_fragment_link_scrolls) ... ok
+test_controls (tests.test_tk_render.TkPainter.test_controls) ... <string>:2: ResourceWarning: unclosed file <_io.FileIO name='/dev/null' mode='wb' closefd=True>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_image_painted_with_photoimage (tests.test_tk_render.TkPainter.test_image_painted_with_photoimage) ... ok
+test_input_survives_redraw (tests.test_tk_render.TkPainter.test_input_survives_redraw) ... ok
+test_mouse_wheel (tests.test_tk_render.TkPainter.test_mouse_wheel) ... ok
+test_one_canvas_item_per_command (tests.test_tk_render.TkPainter.test_one_canvas_item_per_command) ... ok
+test_painted_positions_follow_scroll (tests.test_tk_render.TkPainter.test_painted_positions_follow_scroll) ... ok
+test_password_placeholder_is_not_masked (tests.test_tk_render.TkPainter.test_password_placeholder_is_not_masked) ... ok
+test_placeholders_display_only (tests.test_tk_render.TkPainter.test_placeholders_display_only) ... ok
+test_scrolling_clamped (tests.test_tk_render.TkPainter.test_scrolling_clamped) ... ok
+test_short_page_does_not_scroll (tests.test_tk_render.TkPainter.test_short_page_does_not_scroll) ... ok
+test_window_title (tests.test_tk_render.TkPainter.test_window_title) ... <frozen posixpath>:83: ResourceWarning: unclosed file <_io.TextIOWrapper name='/dev/null' mode='w' encoding='UTF-8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_counter_click (tests.test_tk_script.CounterWindow.test_counter_click) ... ok
+test_tampered_counter_status (tests.test_tk_script.CounterWindow.test_tampered_counter_status) ... ok
+test_initial_values_and_placeholders_fire_nothing (tests.test_tk_script.InputEvents.test_initial_values_and_placeholders_fire_nothing) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/tkinter/__init__.py:1589: ResourceWarning: unclosed file <_io.FileIO name='/dev/null' mode='wb' closefd=True>
+  def _register(self, func, subst=None, needcleanup=1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_key_without_change_fires_nothing (tests.test_tk_script.InputEvents.test_key_without_change_fires_nothing) ... ok
+test_keyboard_edit (tests.test_tk_script.InputEvents.test_keyboard_edit) ... ok
+test_mouse_paste_entry_and_textarea (tests.test_tk_script.InputEvents.test_mouse_paste_entry_and_textarea) ... ok
+test_callback_error_in_status_bar (tests.test_tk_script.Repaint.test_callback_error_in_status_bar) ... ok
+test_input_event (tests.test_tk_script.Repaint.test_input_event) ... ok
+test_single_redraw_per_event (tests.test_tk_script.Repaint.test_single_redraw_per_event) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/layout.py:442: ResourceWarning: unclosed file <_io.FileIO name='/dev/null' mode='wb' closefd=True>
+  def block_children(self, node, style, x, y, width, list_depth):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_cli_dump_matches_window_for_counter (tests.test_tk_script.SettledParity.test_cli_dump_matches_window_for_counter) ... ok
+test_network_image_settled_parity (tests.test_tk_script.SettledParity.test_network_image_settled_parity) ... ok
+test_default_port_omitted (tests.test_url.Accepts.test_default_port_omitted) ... ok
+test_different_path_or_query_differs (tests.test_url.Accepts.test_different_path_or_query_differs) ... ok
+test_dot_segments (tests.test_url.Accepts.test_dot_segments) ... ok
+test_empty_path (tests.test_url.Accepts.test_empty_path) ... ok
+test_empty_query_preserved (tests.test_url.Accepts.test_empty_query_preserved) ... ok
+test_equivalent_forms_match (tests.test_url.Accepts.test_equivalent_forms_match) ... ok
+test_fragment_removed (tests.test_url.Accepts.test_fragment_removed) ... ok
+test_idna_labels (tests.test_url.Accepts.test_idna_labels) ... ok
+test_length_limits (tests.test_url.Accepts.test_length_limits) ... ok
+test_lowercase_scheme_and_host (tests.test_url.Accepts.test_lowercase_scheme_and_host) ... ok
+test_origin (tests.test_url.Accepts.test_origin) ... ok
+test_path_escapes (tests.test_url.Accepts.test_path_escapes) ... ok
+test_query_exact (tests.test_url.Accepts.test_query_exact) ... ok
+test_backslashes (tests.test_url.Rejects.test_backslashes) ... ok
+test_characters_outside_rfc3986 (tests.test_url.Rejects.test_characters_outside_rfc3986) ... ok
+test_encoded_path_separators (tests.test_url.Rejects.test_encoded_path_separators) ... ok
+test_host_rules (tests.test_url.Rejects.test_host_rules) ... ok
+test_invalid_idna (tests.test_url.Rejects.test_invalid_idna) ... ok
+test_invalid_ports (tests.test_url.Rejects.test_invalid_ports) ... ok
+test_ip_literals (tests.test_url.Rejects.test_ip_literals) ... ok
+test_malformed_percent_escapes (tests.test_url.Rejects.test_malformed_percent_escapes) ... ok
+test_non_ascii_anywhere (tests.test_url.Rejects.test_non_ascii_anywhere) ... ok
+test_only_https (tests.test_url.Rejects.test_only_https) ... ok
+test_query_separators_allowed (tests.test_url.Rejects.test_query_separators_allowed) ... ok
+test_raw_unicode_host (tests.test_url.Rejects.test_raw_unicode_host) ... ok
+test_spaces_and_controls (tests.test_url.Rejects.test_spaces_and_controls) ... ok
+test_trailing_dot (tests.test_url.Rejects.test_trailing_dot) ... ok
+test_user_information (tests.test_url.Rejects.test_user_information) ... ok
+test_reference_validated_before_resolution (tests.test_url.Resolution.test_reference_validated_before_resolution) ... ok
+test_relative_references (tests.test_url.Resolution.test_relative_references) ... ok
+test_relative_without_base_rejected (tests.test_url.Resolution.test_relative_without_base_rejected) ... ok
+test_resolved_url_validated (tests.test_url.Resolution.test_resolved_url_validated) ... ok
+
+----------------------------------------------------------------------
+Ran 584 tests in 15.073s
+
+OK
