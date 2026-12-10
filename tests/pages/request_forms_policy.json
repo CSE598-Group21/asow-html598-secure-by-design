@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "documents": [
+    {"documentUrl": "https://comments.example/request_forms.h598", "formGrants": [
+      {"id": "save-comment", "form": "comment-form", "method": "POST", "fields": ["comment"],
+       "url": "https://comments.example/comments", "credentials": "same-origin"},
+      {"id": "wrong-form-grant", "form": "absent-form", "method": "POST", "fields": ["comment"],
+       "url": "https://comments.example/comments", "credentials": "same-origin"},
+      {"id": "extra-grant", "form": "extra-form", "method": "POST", "fields": ["comment"],
+       "url": "https://comments.example/comments", "credentials": "same-origin"},
+      {"id": "missing-grant", "form": "missing-form", "method": "POST", "fields": ["comment", "title"],
+       "url": "https://comments.example/comments", "credentials": "same-origin"},
+      {"id": "unnamed-grant", "form": "unnamed-form", "method": "POST", "fields": ["comment"],
+       "url": "https://comments.example/comments", "credentials": "same-origin"},
+      {"id": "dup-grant", "form": "dup-form", "method": "POST", "fields": ["comment"],
+       "url": "https://comments.example/comments", "credentials": "same-origin"},
+      {"id": "note-grant", "form": "note-form", "method": "POST", "fields": ["title", "note"],
+       "url": "https://comments.example/notes?v=1", "credentials": "same-origin"},
+      {"id": "anon-grant", "form": "anon-form", "method": "POST", "fields": ["comment"],
+       "url": "https://collector.example/collect", "credentials": "omit"}
+    ]}
+  ]
+}

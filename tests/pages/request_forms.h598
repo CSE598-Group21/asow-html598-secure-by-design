@@ -1,0 +1,44 @@
+<h598 version="5.98" title="Request forms">
+  <h1>Comments</h1>
+  <form id="comment-form" cap="save-comment">
+    <label for="comment">Comment</label> <input id="comment" name="comment" value="ignored seed" />
+    <button id="send" type="submit">Send</button> <button id="plain" type="button">Not a submit</button>
+  </form>
+  <form id="other-form" cap="wrong-form-grant">
+    <input id="other-comment" name="comment" />
+    <button id="send-other" type="submit">Send</button>
+  </form>
+  <form id="unknown-form" cap="no-such-grant">
+    <input id="unknown-comment" name="comment" />
+    <button id="send-unknown" type="submit">Send</button>
+  </form>
+  <form id="extra-form" cap="extra-grant">
+    <input id="extra-comment" name="comment" /> <input id="extra-field" name="extra" />
+    <button id="send-extra" type="submit">Send</button>
+  </form>
+  <form id="missing-form" cap="missing-grant">
+    <input id="missing-comment" name="comment" />
+    <button id="send-missing" type="submit">Send</button>
+  </form>
+  <form id="unnamed-form" cap="unnamed-grant">
+    <input id="unnamed-comment" name="comment" /> <input id="unnamed-field" />
+    <button id="send-unnamed" type="submit">Send</button>
+  </form>
+  <form id="dup-form" cap="dup-grant">
+    <input id="dup-one" name="comment" /> <textarea id="dup-two" name="comment"></textarea>
+    <button id="send-dup" type="submit">Send</button>
+  </form>
+  <form id="note-form" cap="note-grant">
+    <textarea id="note" name="note"></textarea> <input id="note-title" name="title" />
+    <button id="send-note" type="submit">Send</button>
+  </form>
+  <form id="anon-form" cap="anon-grant">
+    <input id="anon-comment" name="comment" />
+    <button id="send-anon" type="submit">Send</button>
+  </form>
+  <form id="nocap-form">
+    <input id="nocap-comment" name="comment" />
+    <button id="send-nocap" type="submit">Send</button>
+  </form>
+  <p><a id="next" href="next.h598">Next page</a> <img id="pic" src="pics/a.png" alt="A picture" /></p>
+</h598>
