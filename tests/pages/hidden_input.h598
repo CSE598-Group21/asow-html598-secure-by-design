@@ -1,0 +1,8 @@
+<h598 version="5.98" title="Hidden input">
+  <form id="comment-form" cap="save-comment">
+    <label for="comment">Comment</label>
+    <input id="comment" name="comment" />
+    <input name="csrf" type="hidden" value="attacker-chosen" />
+    <button type="submit">Submit</button>
+  </form>
+</h598>
