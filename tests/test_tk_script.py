@@ -79,6 +79,26 @@ class Base(unittest.TestCase):
         b.window.update()
 
 
+class LabelForButton(Base):
+    # Q183 (HTML 5.98 rule): a real click on a label whose for names a
+    # button performs that button's click action. For an ordinary button
+    # that fires its approved click callbacks, once per label click.
+    def test_label_click_fires_button_callback(self):
+        page = ('<h598 version="5.98"><p id="v">0</p>'
+                '<p><label for="go">Click the label</label> <button id="go" type="button">Go</button></p></h598>')
+        script = ('var n = 0; ui.on("go", "click", function () { n += 1; '
+                  'ui.setText("v", String(n)); });\n')
+        b = self.bundle(page, [("a.js", script)])
+        self.assertIn("0", canvas_texts(b))
+        (hit,) = b.page.labels
+        self.assertEqual(hit.href, "go")
+        for expected in ("1", "2"):
+            b.handle_click(Event(b.canvas, hit.x + 1 - b.scroll_x, hit.y + 1 - b.scroll))
+            b.window.update()
+            self.assertIn(expected, canvas_texts(b))
+        self.assertEqual(b.status_bar.cget("text"), "")
+
+
 class CounterWindow(Base):
     # §14 scenario 5 in the window: clicking "Add one" shows 1, then 2.
     def test_counter_click(self):

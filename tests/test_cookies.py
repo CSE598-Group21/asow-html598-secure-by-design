@@ -81,6 +81,41 @@ class Expiry(Base):
         self.clock.t += 61
         self.assertIsNone(self.header())
 
+    # Review finding (R9-20), RFC 6265bis "cap at 400 days": a Max-Age of any
+    # length is bounded before the expiry is computed, so a 4,000-digit
+    # value in a field that fits the 4 KiB cap stores a capped cookie
+    # instead of raising OverflowError; a long negative value deletes.
+    def test_huge_max_age_capped(self):
+        cap = limits.COOKIE_MAX_AGE_SECONDS
+        self.assertEqual(cap, 400 * 24 * 3600)
+        field = "sid=1; Max-Age=" + "9" * 4000
+        self.assertLessEqual(len(field), limits.COOKIE_FIELD_BYTES)
+        self.store(field)
+        self.assertEqual(self.header(), "sid=1")
+        (cookie,) = self.jar.cookies(A)
+        self.assertEqual(cookie.expires, self.clock.t + cap)
+        self.store("sid=1; Max-Age=-" + "9" * 4000)
+        self.assertIsNone(self.header())
+
+    # R9-20: the digit bound comes before int(), so a Max-Age longer than
+    # int()'s 4,300-digit limit is capped too (the field cap is raised here
+    # only to let such a value through).
+    def test_max_age_digit_bound_before_int(self):
+        from unittest import mock
+        field = "sid=1; Max-Age=" + "9" * 5000
+        self.assertGreater(len(field), limits.COOKIE_FIELD_BYTES)     # over the default cap
+        with mock.patch.object(limits, "COOKIE_FIELD_BYTES", 8192):
+            self.assertLessEqual(len(field), limits.COOKIE_FIELD_BYTES)   # so it reaches the guard
+            self.store(field)
+        (cookie,) = self.jar.cookies(A)
+        self.assertEqual(cookie.expires, self.clock.t + limits.COOKIE_MAX_AGE_SECONDS)
+
+    def test_max_age_at_and_over_cap(self):
+        cap = limits.COOKIE_MAX_AGE_SECONDS
+        self.store(f"a=1; Max-Age={cap}", f"b=1; Max-Age={cap + 1}")
+        self.assertEqual([c.expires for c in self.jar.cookies(A)],
+                         [self.clock.t + cap, self.clock.t + cap])
+
     def test_expires_used_when_max_age_invalid(self):
         self.store("a=1; Max-Age=abc; Expires=Sat, 28 Nov 2026 12:00:30 GMT")
         self.assertEqual(self.header(), "a=1")

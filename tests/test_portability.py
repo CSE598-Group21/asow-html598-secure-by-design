@@ -255,6 +255,23 @@ class GitRepoCleanup(unittest.TestCase):
         self.assertFalse(os.path.exists(repo))
 
 
+class ReadmeExamples(unittest.TestCase):
+    # Review finding (R9-20): every README code block that uses demo-out/
+    # creates it first with tools/demo_setup.py, so each example works on
+    # its own in a fresh checkout.
+    def test_demo_out_blocks_are_self_contained(self):
+        import re
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            text = f.read()
+        blocks = re.findall(r"```(?:sh|powershell)?\n(.*?)```", text, re.S)
+        using = [b for b in blocks if "demo-out/" in b]
+        self.assertTrue(using)
+        for block in using:
+            with self.subTest(block=block.splitlines()[0]):
+                first = [line for line in block.splitlines() if line.strip()][0]
+                self.assertTrue(first.startswith("python tools/demo_setup.py"), block)
+
+
 class TkSmoke(unittest.TestCase):
     # Q182: tools/tk_smoke.py opens the counter page in the real Tk window,
     # clicks "Add one" and sees the count change, on every OS.

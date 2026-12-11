@@ -1,7 +1,7 @@
 # Traceability matrix
 
 Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
-(`.venv/bin/python -m unittest discover -v`, Stage 9: 625 tests, OK).
+(`.venv/bin/python -m unittest discover -v`, Stage 9: 634 tests, OK).
 
 | Spec § | Requirement (quoted) | Test | Status |
 |--------|----------------------|------|--------|
@@ -333,7 +333,10 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | Q30, §8 | Q30: validate both cookie names and values. §8 "ignores Domain and Path" | test_cookies.Parsing.test_attributes_ignored | PASS |
 | Q121 | Q121: Set-Cookie capped at 4 KiB per field. | test_cookies.Parsing.test_field_cap | PASS |
 | §8 | §8 "honors a valid Max-Age ahead of a valid Expires" | test_cookies.Expiry.test_max_age_over_expires | PASS |
-| §8 | §8 "honors a valid Max-Age ahead of a valid Expires" | test_cookies.Expiry.test_expires_used_when_max_age_invalid | PASS |
+| R9-2 | Review finding (R9-20), RFC 6265bis "cap at 400 days": a Max-Age of any length is bounded before the expiry is computed, so a 4,000-digit value in a field that fits the 4 KiB cap stores a capped cookie instead of raising OverflowError; a long negative value deletes. | test_cookies.Expiry.test_huge_max_age_capped | PASS |
+| R9-2 | R9-20: the digit bound comes before int(), so a Max-Age longer than int()'s 4,300-digit limit is capped too (the field cap is raised here only to let such a value through). | test_cookies.Expiry.test_max_age_digit_bound_before_int | PASS |
+| R9-2 | R9-20: the digit bound comes before int(), so a Max-Age longer than int()'s 4,300-digit limit is capped too (the field cap is raised here only to let such a value through). | test_cookies.Expiry.test_max_age_at_and_over_cap | PASS |
+| R9-2 | R9-20: the digit bound comes before int(), so a Max-Age longer than int()'s 4,300-digit limit is capped too (the field cap is raised here only to let such a value through). | test_cookies.Expiry.test_expires_used_when_max_age_invalid | PASS |
 | §8 | §8 "keeps a cookie for the browser session when neither is valid" | test_cookies.Expiry.test_session_cookie_when_neither_valid | PASS |
 | Q30 | Q30: Max-Age <= 0 deletes; a past Expires deletes. | test_cookies.Expiry.test_delete | PASS |
 | §8 | §8 "An elapsed expiry removes the cookie." | test_cookies.Expiry.test_elapsed_expiry_removes | PASS |
@@ -386,7 +389,8 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | Q31, §14 | §14 scenario 2: "A redirect sends no follow-up and leaves the jar unchanged." Q31 | test_broker.FormBinding.test_network_disabled | PASS |
 | §14 | §14 scenario 2: "Hidden inputs ... fail parsing" and nothing reaches the transport. | test_broker.FormBinding.test_hidden_input_page_never_reaches_broker | PASS |
 | §14 | §14 scenario 3: "With an empty jar, an approved same-origin form success can store a cookie for that origin. The browser shows status and retains the current page. A later approved same-origin POST uses the cookie." | test_broker.FormResponses.test_empty_jar_session_creation | PASS |
-| §14, §8 | §14 scenario 3: "With an empty jar, an approved same-origin form success can store a cookie for that origin. The browser shows status and retains the current page. A later approved same-origin POST uses the cookie." §8 "The response body is discarded." | test_broker.FormResponses.test_response_body_discarded | PASS |
+| R9-2 | Review finding (R9-20), full broker path: an approved form whose 2xx response sets a cookie with a 4,000-digit Max-Age completes normally; the cookie is stored with the capped expiry and the status is OK. | test_broker.FormResponses.test_huge_max_age_in_form_response | PASS |
+| R9-2, §8 | Review finding (R9-20), full broker path: an approved form whose 2xx response sets a cookie with a 4,000-digit Max-Age completes normally; the cookie is stored with the capped expiry and the status is OK. §8 "The response body is discarded." | test_broker.FormResponses.test_response_body_discarded | PASS |
 | §14 | §14 scenario 3: "Anonymous and failed responses leave the jar unchanged." | test_broker.FormResponses.test_failed_response_jar_unchanged | PASS |
 | §14 | §14 scenario 3: "Anonymous and failed responses leave the jar unchanged." | test_broker.FormResponses.test_anonymous_response_jar_unchanged | PASS |
 | §14 | §14 scenario 3: "Cookies expire as specified" (integration with sends) | test_broker.FormResponses.test_expired_cookie_not_sent | PASS |
@@ -425,6 +429,9 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | Q124, §10 | Q124 changed: one bounded worker queue (32 = §10 distinct image loads). | test_broker.ImageWorker.test_queue_bounded | PASS |
 | Q120, §8 | §8 "A real click ... authorizes just one submission"; values from the browser-controlled field; status shown; page kept (Q120). | test_tk_broker.FormsInWindow.test_click_submit_sends_typed_value | PASS |
 | Q120, §8 | §8 "A real click ... authorizes just one submission"; values from the browser-controlled field; status shown; page kept (Q120). | test_tk_broker.FormsInWindow.test_denied_form_status | PASS |
+| Q120, §8 | §8 "A real click ... authorizes just one submission"; values from the browser-controlled field; status shown; page kept (Q120). | test_tk_broker.FormsInWindow.test_label_click_submits_approved_form | PASS |
+| Q120, §8 | §8 "A real click ... authorizes just one submission"; values from the browser-controlled field; status shown; page kept (Q120). | test_tk_broker.FormsInWindow.test_label_click_denied_submit_sends_nothing | PASS |
+| Q120, Q88, §8 | §8 "A real click ... authorizes just one submission"; values from the browser-controlled field; status shown; page kept (Q120). Q88 unchanged | test_tk_broker.FormsInWindow.test_label_for_field_still_focuses | PASS |
 | Q28 | Q28: Enter in a text input submits; Enter in a textarea does not. | test_tk_broker.FormsInWindow.test_enter_key | PASS |
 | Q28 | Q28: Enter in a text input submits; Enter in a textarea does not. | test_tk_broker.FormsInWindow.test_type_button_does_not_submit | PASS |
 | Q88 | Q88: clicking a label focuses its for control. | test_tk_broker.FormsInWindow.test_label_focuses_control | PASS |
@@ -486,6 +493,7 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | Q43 | Q43: never a silent fallback; E_ENGINE_UNAVAILABLE when DukPy is missing. | test_script.EngineSelection.test_dukpy_unavailable | PASS |
 | Reading 2 | Reading 2 (Stage 6 close): keep the page static if the adapter cannot establish the tested allowlist. | test_script.EngineSelection.test_allowlist_not_established_keeps_page_static | PASS |
 | Reading 2 | Reading 2 (Stage 6 close): keep the page static if the adapter cannot establish the tested allowlist. | test_script.EngineSelection.test_unknown_engine_rejected | PASS |
+| Q183 | Q183 (HTML 5.98 rule): a real click on a label whose for names a button performs that button's click action. For an ordinary button that fires its approved click callbacks, once per label click. | test_tk_script.LabelForButton.test_label_click_fires_button_callback | PASS |
 | §14 | §14 scenario 5 in the window: clicking "Add one" shows 1, then 2. | test_tk_script.CounterWindow.test_counter_click | PASS |
 | §14 | §14 scenario 5: integrity error shown by the browser; page visible. | test_tk_script.CounterWindow.test_tampered_counter_status | PASS |
 | §11, §14 | §11 / §14 scenario 10: multiple text updates from one event produce a single repaint. | test_tk_script.Repaint.test_single_redraw_per_event | PASS |
@@ -675,6 +683,7 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | Q181 | Q181: temporary Git repositories are removed on every OS. Git marks its object files read-only, which Windows refuses to delete; the cleanup makes only those files writable and retries. Any other cleanup error is raised. | test_portability.GitRepoCleanup.test_other_read_only_file_raises | PASS |
 | Q181 | Q181: temporary Git repositories are removed on every OS. Git marks its object files read-only, which Windows refuses to delete; the cleanup makes only those files writable and retries. Any other cleanup error is raised. | test_portability.GitRepoCleanup.test_other_errors_raise | PASS |
 | Q181 | Q181: temporary Git repositories are removed on every OS. Git marks its object files read-only, which Windows refuses to delete; the cleanup makes only those files writable and retries. Any other cleanup error is raised. | test_portability.GitRepoCleanup.test_whole_repository_removed | PASS |
+| R9-2 | Review finding (R9-20): every README code block that uses demo-out/ creates it first with tools/demo_setup.py, so each example works on its own in a fresh checkout. | test_portability.ReadmeExamples.test_demo_out_blocks_are_self_contained | PASS |
 | Q182 | Q182: tools/tk_smoke.py opens the counter page in the real Tk window, clicks "Add one" and sees the count change, on every OS. | test_portability.TkSmoke.test_tk_smoke_tool | PASS |
 
 ## Stage 7: real-world corpus (Q159)
@@ -717,6 +726,7 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | 1 MiB policy file (Q105) | policy | test_policy.JsonAndLimits.test_size_at_and_over_limit | test_policy.JsonAndLimits.test_size_at_and_over_limit | PASS |
 | Cookie caps (Q121) | cookie jar | test_cookies.Caps.test_per_origin_cap | test_cookies.Caps.test_header_cap | PASS |
 | Cookie field 4 KiB (Q121) | cookie jar | test_cookies.Parsing.test_field_cap | test_cookies.Parsing.test_field_cap | PASS |
+| Cookie Max-Age 400 days (R9-20) | cookie jar | test_cookies.Expiry.test_max_age_at_and_over_cap | test_cookies.Expiry.test_huge_max_age_capped | PASS |
 | Title 1,024 chars (R7-1) | converter | test_limits.Boundaries.test_converter_title_at_and_over | test_limits.Boundaries.test_converter_title_at_and_over | PASS |
 
 ## Final acceptance checklist (Stage 9)

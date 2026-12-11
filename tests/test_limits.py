@@ -92,12 +92,13 @@ class Values(unittest.TestCase):
         self.assertEqual({k: getattr(limits, k) for k in (
             "IMAGE_DISPLAY_PIXELS", "RESPONSE_HEADER_BYTES", "CHUNK_LINE_BYTES", "DNS_OUTSTANDING",
             "IMAGE_WORKER_QUEUE", "COOKIE_FIELD_BYTES", "COOKIES_PER_ORIGIN",
-            "COOKIES_PER_SESSION", "COOKIE_HEADER_BYTES", "POLICY_FILE_BYTES",
+            "COOKIES_PER_SESSION", "COOKIE_HEADER_BYTES", "COOKIE_MAX_AGE_SECONDS", "POLICY_FILE_BYTES",
             "BROKER_LOG_ENTRIES", "CONVERTER_TITLE_CHARS", "CONVERTER_LEGACY_DEPTH")},
             {"IMAGE_DISPLAY_PIXELS": 24_000_000, "RESPONSE_HEADER_BYTES": 65_536,
              "CHUNK_LINE_BYTES": 4096, "DNS_OUTSTANDING": 4, "IMAGE_WORKER_QUEUE": 32,
              "COOKIE_FIELD_BYTES": 4096, "COOKIES_PER_ORIGIN": 16, "COOKIES_PER_SESSION": 256,
-             "COOKIE_HEADER_BYTES": 8192, "POLICY_FILE_BYTES": 1_048_576,
+             "COOKIE_HEADER_BYTES": 8192, "COOKIE_MAX_AGE_SECONDS": 34_560_000,
+             "POLICY_FILE_BYTES": 1_048_576,
              "BROKER_LOG_ENTRIES": 256, "CONVERTER_TITLE_CHARS": 1024,
              "CONVERTER_LEGACY_DEPTH": 56})
 
@@ -515,6 +516,8 @@ LIMIT_MATRIX = [
      "test_cookies.Caps.test_header_cap"),
     ("Cookie field 4 KiB (Q121)", "cookie jar", "test_cookies.Parsing.test_field_cap",
      "test_cookies.Parsing.test_field_cap"),
+    ("Cookie Max-Age 400 days (R9-20)", "cookie jar", "test_cookies.Expiry.test_max_age_at_and_over_cap",
+     "test_cookies.Expiry.test_huge_max_age_capped"),
     ("Title 1,024 chars (R7-1)", "converter", "test_limits.Boundaries.test_converter_title_at_and_over",
      "test_limits.Boundaries.test_converter_title_at_and_over"),
 ]

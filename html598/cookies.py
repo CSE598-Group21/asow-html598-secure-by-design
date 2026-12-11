@@ -89,7 +89,13 @@ def parse_set_cookie(field, now):
         key, _, val = attr.partition("=")
         key, val = key.strip(" \t").lower(), val.strip(" \t")
         if key == "max-age" and _MAX_AGE.fullmatch(val):
-            max_age = int(val)
+            # R9-20: bound the value before int() and the expiry arithmetic
+            # (RFC 6265bis caps cookie lifetimes at 400 days).
+            digits = val.lstrip("-")
+            if len(digits) > 12:
+                max_age = -1 if val.startswith("-") else limits.COOKIE_MAX_AGE_SECONDS
+            else:
+                max_age = min(int(val), limits.COOKIE_MAX_AGE_SECONDS)
         elif key == "expires":
             parsed = parse_cookie_date(val)
             if parsed is not None:

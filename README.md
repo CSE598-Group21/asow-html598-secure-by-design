@@ -144,6 +144,7 @@ python -m html598 --dump --policy examples/policy.json demo-out/tampered/counter
 ## The converter
 
 ```sh
+python tools/demo_setup.py   # creates demo-out/ (ignored by Git)
 python -m converter tests/legacy/ordinary_article.html -o demo-out/article.h598
 python -m html598 --dump demo-out/article.h598
 ```

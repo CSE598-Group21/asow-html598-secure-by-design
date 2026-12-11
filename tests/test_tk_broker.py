@@ -96,6 +96,48 @@ class FormsInWindow(Base):
         self.assertEqual(self.posts(), [])
         self.assertIn("not sent (DENY_FIELDS", b.status_bar.cget("text"))
 
+    # Q183 (HTML 5.98 rule): a real click on a label for a submit button
+    # submits through the same path as clicking the button: one fresh,
+    # single-use activation per click, and the installed grant decides.
+    LABEL_PAGE = ('<h598 version="5.98">'
+                  '<form id="comment-form" cap="save-comment"><input id="comment" name="comment" /> '
+                  '<button id="send" type="submit">Send</button></form>'
+                  '<form id="extra-form" cap="extra-grant"><input id="extra-comment" name="comment" /> '
+                  '<input id="extra-field" name="extra" /> <button id="send-extra" type="submit">Send</button></form>'
+                  '<p><label for="send">Send label</label> <label for="send-extra">Extra label</label> '
+                  '<label for="comment">Field label</label></p></h598>')
+
+    def label_forms(self):
+        self.transport.responses[("GET", DOC_URL)] = http_response(
+            200, "OK", H598, self.LABEL_PAGE.encode())
+        return self.forms()
+
+    def click_label(self, b, target):
+        hit = next(h for h in b.page.labels if h.href == target)
+        b.handle_click(Event(b.canvas, hit.x + 1 - b.scroll_x, hit.y + 1 - b.scroll))
+        b.window.update()
+
+    def test_label_click_submits_approved_form(self):
+        b = self.label_forms()
+        self.widget(b, "comment").widget.insert(0, "via label")
+        self.click_label(b, "send")
+        self.assertEqual([p.body for p in self.posts()], [b"comment=via+label"])
+        self.assertIn('Form "comment-form": sent', b.status_bar.cget("text"))
+        self.click_label(b, "send")                          # a new click, a new activation
+        self.assertEqual(len(self.posts()), 2)
+
+    def test_label_click_denied_submit_sends_nothing(self):
+        b = self.label_forms()
+        self.click_label(b, "send-extra")
+        self.assertEqual(self.posts(), [])
+        self.assertIn("not sent (DENY_FIELDS", b.status_bar.cget("text"))
+
+    def test_label_for_field_still_focuses(self):  # Q88 unchanged
+        b = self.label_forms()
+        self.click_label(b, "comment")
+        self.assertEqual(self.posts(), [])
+        self.assertEqual(b.window.focus_get(), self.widget(b, "comment").widget)
+
     # Q28: Enter in a text input submits; Enter in a textarea does not.
     def test_enter_key(self):
         b = self.forms()

@@ -171,6 +171,17 @@ def _make_class(base):
                                                      Activation()))
             return "break"
 
+        def _activate_button(self, state):
+            """A real click on a button (§8, Q28), or on a label for it (Q183):
+            a submit button submits its form with a fresh, single-use
+            activation and the broker checks the grant; any other button
+            fires its approved click callbacks."""
+            if state.element.attributes.get("type") == "submit":
+                self._status(self.session.submit_element(
+                    state.element, self._values(), Activation()))
+            else:
+                self._fire(state.element, "click")
+
         def handle_click(self, e):
             if getattr(e, "widget", self.canvas) is not self.canvas:
                 return
@@ -178,18 +189,19 @@ def _make_class(base):
             for cmd in self.page.commands:
                 if (cmd.kind == "control" and cmd.control == "button"
                         and cmd.x <= x <= cmd.x + cmd.w and cmd.y <= y <= cmd.y + cmd.h):
-                    state = self.page.controls[cmd.key]
-                    if state.element.attributes.get("type") == "submit":
-                        self._status(self.session.submit_element(
-                            state.element, self._values(), Activation()))
-                    else:
-                        self._fire(state.element, "click")
+                    self._activate_button(self.page.controls[cmd.key])
                     return
-            for hit in self.page.labels:                    # Q88
+            for hit in self.page.labels:                    # Q88, Q183
                 if hit.x <= x <= hit.x + hit.w and hit.y <= y <= hit.y + hit.h:
                     for w in self.widgets.values():
                         if w.state.element.attributes.get("id") == hit.href:
                             w.widget.focus_force()
+                            return
+                    for state in self.page.controls.values():
+                        if (state.control == "button"
+                                and state.element.attributes.get("id") == hit.href):
+                            self._activate_button(state)
+                            return
                     return
             for hit in self.page.links:                     # Q125, Q130
                 if hit.x <= x <= hit.x + hit.w and hit.y <= y <= hit.y + hit.h:

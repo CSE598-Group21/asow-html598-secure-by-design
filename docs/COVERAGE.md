@@ -31,6 +31,7 @@ measurement is lost.
 | Final (after Q177, traceability checklist and benchmark tools) | 584 OK | 3,788 / 3,915 = 96.76% | 1,420 / 1,510 = 94.04% (72 partial) | 96.00% |
 | After Q178-Q182 (Windows support), macOS run | 614 OK (6 Windows-only skips) | 3,894 / 4,143 = 93.99% | 1,456 / 1,574 = 92.50% (78 partial) | 93.58% |
 | After the R9-18 review fixes, macOS run | 625 OK (6 Windows-only skips) | 3,926 / 4,173 = 94.08% | 1,472 / 1,588 = 92.70% (76 partial) | 93.70% |
+| After the R9-20 review fixes and Q183, macOS run | 634 OK (6 Windows-only skips) | 3,935 / 4,183 = 94.07% | 1,478 / 1,594 = 92.72% (76 partial) | 93.70% |
 
 Changes between the runs:
 
@@ -74,16 +75,16 @@ converter/serialize.py      84      1     30      4    96%   80->112, 90->96, 96
 html598/__init__.py          0      0      0      0   100%
 html598/__main__.py         59     12     20      4    75%   53-55, 68-76, 79->exit, 81->80
 html598/broker.py          239      2     70      0    99%   278-279
-html598/browser.py         198     16     70     12    88%   66, 70, 74->76, 79, 85->88, 89-90, 103-104, 107->111, 141-144, 165->exit, 176, 189->188, 194->exit, 203->207, 231, 236-238, 242
+html598/browser.py         204     17     74     12    88%   66, 70, 74->76, 79, 85->88, 89-90, 103-104, 107->111, 141-144, 165->exit, 187, 205, 206->exit, 215->219, 243, 248-250, 254
 html598/bundle.py           95     19     32      4    80%   40-44, 55-57, 78, 97, 129-138
 html598/controls.py         61      0     26      0   100%
-html598/cookies.py         121      1     62      1    99%   66
+html598/cookies.py         124      1     64      1    99%   66
 html598/diagnostics.py      24      0      6      0   100%
 html598/http.py            292     18     92      2    94%   112-113, 123, 278-283, 337, 346-349, 366, 368, 371-372
 html598/ids.py               4      0      0      0   100%
 html598/images.py          128      1     40      1    99%   95
 html598/layout.py          614     17    210      8    96%   528, 553, 562, 567-568, 570, 578-587, 640->634, 758
-html598/limits.py           30      0      0      0   100%
+html598/limits.py           31      0      0      0   100%
 html598/painter.py          15      0     12      0   100%
 html598/parser.py          240      0    134      0   100%
 html598/paths.py            29      3     16      1    91%   22, 49-50
@@ -99,7 +100,7 @@ html598/viewport.py          5      0      0      0   100%
 html598/wbe.py              16      1      4      1    90%   19
 html598/winfs.py           137    100     20      0    24%   42-43, 55-102, 127, 131-136, 140-146, 151-167, 171-173, 179-186, 190, 196-228
 --------------------------------------------------------------------
-TOTAL                     4173    247   1588     76    94%
+TOTAL                     4183    248   1594     76    94%
 ```
 
 ## Gap table
@@ -152,23 +153,23 @@ one row. Statuses:
 | html598/\_\_main\_\_.py | 68-76 | 57->68, 71->72, 71->73, 74->75, 74->76 | Interactive window: `open_browser`, `mainloop`, worker stop | ENV | Needs a Tk main loop; checked by hand in Stages 1 and 3. |
 | html598/\_\_main\_\_.py |  | 79->exit | Module imported rather than run | UNTESTED | CLI tests run `python -m html598`. |
 | html598/broker.py | 278-279 | | Image job queue full | UNTESTED | |
-| html598/browser.py | 66 | | `root` property | UNTESTED | |
+| html598/browser.py | 66 |  | `root` property | UNTESTED | |
 | html598/browser.py | 70 | 69->70 | Destroying widgets on navigation | UNTESTED | |
-| html598/browser.py | | 74->76 | New document without a script runtime | UNTESTED | |
+| html598/browser.py |  | 74->76 | New document without a script runtime | UNTESTED | |
 | html598/browser.py | 79 | 78->79 | Fragment scroll when a new document opens | UNTESTED | |
-| html598/browser.py | | 85->88 | Image poll with nothing to apply | UNTESTED | |
-| html598/browser.py | 89-90 | | `TclError` after the window closes | ENV | Needs a closed real window during a poll. |
-| html598/browser.py | 103-104 | | Tk without `<TouchpadScroll>` | ENV | This machine has Tk 9.0.3. |
-| html598/browser.py | | 107->111 | Cached `PhotoImage` reused | UNTESTED | |
+| html598/browser.py |  | 85->88 | Image poll with nothing to apply | UNTESTED | |
+| html598/browser.py | 89-90 |  | `TclError` after the window closes | ENV | Needs a closed real window during a poll. |
+| html598/browser.py | 103-104 |  | Tk without `<TouchpadScroll>` | ENV | This machine has Tk 9.0.3. |
+| html598/browser.py |  | 107->111 | Cached `PhotoImage` reused | UNTESTED | |
 | html598/browser.py | 141-144 | 138->141, 141->142, 141->144, 142->141, 142->143 | `_value_of` fallback for a control without a widget | UNTESTED | |
-| html598/browser.py | | 165->exit | `_status(None)` | UNTESTED | |
-| html598/browser.py | 176 | 175->176 | Click on a widget other than the canvas | UNTESTED | |
-| html598/browser.py | | 189->188 | Click outside every label | UNTESTED | |
-| html598/browser.py | | 194->exit | Click outside every link | UNTESTED | |
-| html598/browser.py | | 203->207 | Same-page follow without a fragment target | UNTESTED | |
-| html598/browser.py | 231 | 230->231 | Shift-wheel horizontal scroll | UNTESTED | |
-| html598/browser.py | 236, 238 | | Trackpad handler | ENV | Needs real trackpad events; the trackpad check stays NOT VERIFIED. |
-| html598/browser.py | 242 | | `handle_key` stub (address bar deferred, Q5) | UNTESTED | |
+| html598/browser.py |  | 165->exit | `_status(None)` | UNTESTED | |
+| html598/browser.py | 187 | 186->187 | Click on a widget other than the canvas | UNTESTED | |
+| html598/browser.py | 205 | 200->205 | Label click whose target has no widget yet and is not a button (for example a field whose widget was never painted) | UNTESTED | |
+| html598/browser.py |  | 206->exit | Click outside every link | UNTESTED | |
+| html598/browser.py |  | 215->219 | Same-page follow without a fragment target | UNTESTED | |
+| html598/browser.py | 243 | 242->243 | Shift-wheel horizontal scroll | UNTESTED | |
+| html598/browser.py | 248, 250 |  | Trackpad handler | ENV | Needs real trackpad events; the trackpad check stays NOT VERIFIED. |
+| html598/browser.py | 254 |  | `handle_key` stub (address bar deferred, Q5) | UNTESTED | |
 | html598/cookies.py | 66 | 65->66 | Two-digit years 00-69 become 20xx | UNTESTED | |
 | html598/http.py | 112-113 |  | `recv` raising `OSError`/`SSLError` | UNTESTED | Tests use in-memory sockets that do not raise. |
 | html598/http.py | 123 | 122->123 | Connection closed in the middle of a chunk line | UNTESTED | |

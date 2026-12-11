@@ -253,6 +253,22 @@ class FormResponses(Base):
         self.submit(s, "send", {"comment": "second"})
         self.assertEqual(header(self.posts()[1], "Cookie"), ["sid=new"])
 
+    # Review finding (R9-20), full broker path: an approved form whose 2xx
+    # response sets a cookie with a 4,000-digit Max-Age completes normally;
+    # the cookie is stored with the capped expiry and the status is OK.
+    def test_huge_max_age_in_form_response(self):
+        field = "sid=big; Max-Age=" + "9" * 4000
+        self.assertLessEqual(len(field), limits.COOKIE_FIELD_BYTES)
+        self.transport.responses[("POST", "https://comments.example/comments")] = http_response(
+            200, "OK", [("Set-Cookie", field)], b"")
+        s = self.open_forms()
+        status = self.submit(s, "send", {"comment": "x"})
+        self.assertTrue(status.ok, status)
+        self.assertEqual(self.jar.header(ORIGIN), "sid=big")
+        (cookie,) = self.jar.cookies(ORIGIN)
+        self.assertEqual(cookie.expires, self.clock.t + limits.COOKIE_MAX_AGE_SECONDS)
+        self.assertIn("form allowed OK", self.stderr.getvalue())
+
     def test_response_body_discarded(self):  # §8 "The response body is discarded."
         s = self.open_forms()
         self.submit(s, "send", {"comment": "x"})
