@@ -1,5 +1,5 @@
 HTML 5.98 final test run
-Date (UTC): 2026-12-10 20:03:43
+Date (UTC): 2026-12-10 22:17:05
 Command: .venv/bin/python -m unittest discover -v
 Python: 3.12.13
 Tk: 9.0 9.0.3
@@ -58,6 +58,10 @@ test_parse_failure_stops_page_actions (tests.test_broker.Navigation.test_parse_f
 test_policy_reselected_per_navigation (tests.test_broker.Navigation.test_policy_reselected_per_navigation) ... ok
 test_text_h598_parsed_and_jar_unchanged (tests.test_broker.Navigation.test_text_h598_parsed_and_jar_unchanged) ... ok
 test_two_content_type_headers (tests.test_broker.Navigation.test_two_content_type_headers) ... ok
+test_close_releases_bundle (tests.test_broker.SessionClose.test_close_releases_bundle) ... ok
+test_context_manager_closes (tests.test_broker.SessionClose.test_context_manager_closes) ... ok
+test_close_releases_folder (tests.test_bundle.Open.test_close_releases_folder) ... ok
+test_fifo_rejected (tests.test_bundle.Open.test_fifo_rejected) ... ok
 test_missing_file (tests.test_bundle.Open.test_missing_file) ... ok
 test_new_directory_symlink_not_followed (tests.test_bundle.Open.test_new_directory_symlink_not_followed) ... ok
 test_new_symlink_not_followed (tests.test_bundle.Open.test_new_symlink_not_followed) ... ok
@@ -71,7 +75,16 @@ test_escaping_root (tests.test_bundle.Resolve.test_escaping_root) ... ok
 test_in_bundle_symlink_resolved (tests.test_bundle.Resolve.test_in_bundle_symlink_resolved) ... ok
 test_rejected_forms (tests.test_bundle.Resolve.test_rejected_forms) ... ok
 test_relative_to_document_folder (tests.test_bundle.Resolve.test_relative_to_document_folder) ... ok
+test_similar_ordinary_names_allowed (tests.test_bundle.Resolve.test_similar_ordinary_names_allowed) ... ok
 test_symlink_escape (tests.test_bundle.Resolve.test_symlink_escape) ... ok
+test_windows_unsafe_names_rejected_on_every_os (tests.test_bundle.Resolve.test_windows_unsafe_names_rejected_on_every_os) ... ok
+test_status_mapping (tests.test_bundle.WinFsPure.test_status_mapping) ... ok
+test_directory_named_like_a_document (tests.test_bundle.WindowsLinks.test_directory_named_like_a_document) ... skipped 'Windows junctions and handle sharing rules exist only on Windows (Q178)'
+test_in_bundle_junction_resolved (tests.test_bundle.WindowsLinks.test_in_bundle_junction_resolved) ... skipped 'Windows junctions and handle sharing rules exist only on Windows (Q178)'
+test_junction_escape_rejected (tests.test_bundle.WindowsLinks.test_junction_escape_rejected) ... skipped 'Windows junctions and handle sharing rules exist only on Windows (Q178)'
+test_root_cannot_be_replaced_while_open (tests.test_bundle.WindowsLinks.test_root_cannot_be_replaced_while_open) ... skipped 'Windows junctions and handle sharing rules exist only on Windows (Q178)'
+test_swapped_junction_as_last_component (tests.test_bundle.WindowsLinks.test_swapped_junction_as_last_component) ... skipped 'Windows junctions and handle sharing rules exist only on Windows (Q178)'
+test_swapped_junction_not_followed (tests.test_bundle.WindowsLinks.test_swapped_junction_not_followed) ... skipped 'Windows junctions and handle sharing rules exist only on Windows (Q178)'
 test_dump_runs_scripts (tests.test_cli.Cli.test_dump_runs_scripts) ... ok
 test_dump_with_bundle_image (tests.test_cli.Cli.test_dump_with_bundle_image) ... ok
 test_help_lists_flags (tests.test_cli.Cli.test_help_lists_flags) ... ok
@@ -123,6 +136,7 @@ test_https_kept_canonical (tests.test_converter.Links.test_https_kept_canonical)
 test_local_references (tests.test_converter.Links.test_local_references) ... ok
 test_source_url (tests.test_converter.Links.test_source_url) ... ok
 test_symlink_escape (tests.test_converter.Links.test_symlink_escape) ... ok
+test_windows_unsafe_local_names_removed (tests.test_converter.Links.test_windows_unsafe_local_names_removed) ... ok
 test_without_paths_local_refs_relative_to_cwd (tests.test_converter.Links.test_without_paths_local_refs_relative_to_cwd) ... ok
 test_interactive_inside_button_unwrapped (tests.test_converter.Repair.test_interactive_inside_button_unwrapped) ... ok
 test_interactive_inside_link_unwrapped (tests.test_converter.Repair.test_interactive_inside_link_unwrapped) ... ok
@@ -184,98 +198,104 @@ test_entries_well_formed (tests.test_diagnostics.Registry.test_entries_well_form
 test_every_code_in_decision_log (tests.test_diagnostics.Registry.test_every_code_in_decision_log) ... ok
 test_every_exposure_has_a_check (tests.test_diagnostics.Registry.test_every_exposure_has_a_check) ... ok
 test_generated_doc_up_to_date (tests.test_diagnostics.Registry.test_generated_doc_up_to_date) ... ok
-test_registry_matches_source (tests.test_diagnostics.Registry.test_registry_matches_source) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/cookies.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+test_registry_matches_source (tests.test_diagnostics.Registry.test_registry_matches_source) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/cookies.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/bundle.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/bundle.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/tree.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/tree.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/controls.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/controls.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/style.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/winfs.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/limits.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/style.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/painter.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/paths.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/layout.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/limits.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/policy.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/painter.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/session.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/layout.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/__init__.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/policy.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/browser.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/session.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/parser.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/__init__.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/url.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/browser.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/viewport.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/parser.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/http.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/url.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/images.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/viewport.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/refs.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/http.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/wbe.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/images.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/ids.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/refs.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/broker.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/wbe.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/script.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/ids.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/__main__.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/broker.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/schema.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/script.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/repair.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/__main__.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/serialize.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/schema.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/legacy.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/repair.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/mapper.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/serialize.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/__init__.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/legacy.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/css.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/mapper.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/__main__.py' mode='r' encoding='UTF-8'>
-  for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/__init__.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/css.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_diagnostics.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/__main__.py' mode='r' encoding='utf-8'>
+  for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
 test_spec_codes_present (tests.test_diagnostics.Registry.test_spec_codes_present) ... ok
@@ -296,7 +316,7 @@ test_interim_headers_not_acted_on (tests.test_http.InterimResponses.test_interim
 test_interim_responses_then_200 (tests.test_http.InterimResponses.test_interim_responses_then_200) ... ok
 test_malformed_interim_rejected (tests.test_http.InterimResponses.test_malformed_interim_rejected) ... ok
 test_one_deadline_across_interim_responses (tests.test_http.InterimResponses.test_one_deadline_across_interim_responses) ... ok
-test_101_closes_connection (tests.test_http.LiveTransportChecks.test_101_closes_connection) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/traceback.py:241: ResourceWarning: unclosed <ssl.SSLSocket fd=44, family=2, type=1, proto=0, laddr=('127.0.0.1', 62907), raddr=('127.0.0.1', 62906)>
+test_101_closes_connection (tests.test_http.LiveTransportChecks.test_101_closes_connection) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/traceback.py:241: ResourceWarning: unclosed <ssl.SSLSocket fd=6, family=2, type=1, proto=0, laddr=('127.0.0.1', 50154), raddr=('127.0.0.1', 50153)>
   tb.tb_frame.clear()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -307,11 +327,11 @@ test_non_public_address_denied (tests.test_http.LiveTransportChecks.test_non_pub
 test_outstanding_dns_is_bounded (tests.test_http.LiveTransportChecks.test_outstanding_dns_is_bounded) ... ok
 test_slow_dns_times_out_and_is_discarded (tests.test_http.LiveTransportChecks.test_slow_dns_times_out_and_is_discarded) ... ok
 test_slow_drip_hits_overall_deadline (tests.test_http.LiveTransportChecks.test_slow_drip_hits_overall_deadline) ... ok
-test_tls_request_with_hostname_verification (tests.test_http.LiveTransportChecks.test_tls_request_with_hostname_verification) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_http.py:276: ResourceWarning: unclosed <ssl.SSLSocket fd=47, family=2, type=1, proto=0, laddr=('127.0.0.1', 62916), raddr=('127.0.0.1', 62915)>
+test_tls_request_with_hostname_verification (tests.test_http.LiveTransportChecks.test_tls_request_with_hostname_verification) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_http.py:276: ResourceWarning: unclosed <ssl.SSLSocket fd=9, family=2, type=1, proto=0, laddr=('127.0.0.1', 50163), raddr=('127.0.0.1', 50162)>
   r = self.transport().send(Request("GET", f"https://test.example:{s.port}/p", [], b"",
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
-test_transport_reasons_are_browser_owned (tests.test_http.LiveTransportChecks.test_transport_reasons_are_browser_owned) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_http.py:369: ResourceWarning: unclosed <ssl.SSLSocket fd=47, family=2, type=1, proto=0, laddr=('127.0.0.1', 62920), raddr=('127.0.0.1', 62919)>
+test_transport_reasons_are_browser_owned (tests.test_http.LiveTransportChecks.test_transport_reasons_are_browser_owned) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_http.py:369: ResourceWarning: unclosed <ssl.SSLSocket fd=9, family=2, type=1, proto=0, laddr=('127.0.0.1', 50167), raddr=('127.0.0.1', 50166)>
   with self.assertRaises(HTTPError) as ctx:
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -331,10 +351,10 @@ test_key_failure_counts_as_attempt (tests.test_images.BrokerInterface.test_key_f
 test_key_for (tests.test_images.BrokerInterface.test_key_for) ... ok
 test_pending_then_complete (tests.test_images.BrokerInterface.test_pending_then_complete) ... ok
 test_remaining_budget_bounds_limit (tests.test_images.BrokerInterface.test_remaining_budget_bounds_limit) ... ok
-test_decoded_pixel_budget (tests.test_images.Budget.test_decoded_pixel_budget) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py:2217: ResourceWarning: unclosed <ssl.SSLSocket fd=44, family=2, type=1, proto=0, laddr=('127.0.0.1', 62911), raddr=('127.0.0.1', 62910)>
+test_decoded_pixel_budget (tests.test_images.Budget.test_decoded_pixel_budget) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py:2217: ResourceWarning: unclosed <ssl.SSLSocket fd=6, family=2, type=1, proto=0, laddr=('127.0.0.1', 50158), raddr=('127.0.0.1', 50157)>
   def __init__(self, name, parent):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py:2217: ResourceWarning: unclosed <ssl.SSLSocket fd=45, family=2, type=1, proto=0, laddr=('127.0.0.1', 62914), raddr=('127.0.0.1', 62913)>
+/Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py:2217: ResourceWarning: unclosed <ssl.SSLSocket fd=7, family=2, type=1, proto=0, laddr=('127.0.0.1', 50161), raddr=('127.0.0.1', 50160)>
   def __init__(self, name, parent):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -346,14 +366,14 @@ test_repeat_source_counts_once (tests.test_images.Budget.test_repeat_source_coun
 test_unread_rejection_uses_no_bytes (tests.test_images.Budget.test_unread_rejection_uses_no_bytes) ... ok
 test_animated_gif_first_frame (tests.test_images.Decoder.test_animated_gif_first_frame) ... ok
 test_decompression_bomb_warning_is_an_error (tests.test_images.Decoder.test_decompression_bomb_warning_is_an_error) ... ok
-test_formats (tests.test_images.Decoder.test_formats) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/threading.py:1012: ResourceWarning: unclosed <ssl.SSLSocket fd=46, family=2, type=1, proto=0, laddr=('127.0.0.1', 62913)>
-  self._target(*self._args, **self._kwargs)
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-ok
+test_formats (tests.test_images.Decoder.test_formats) ... ok
 test_header_checked_before_pixels_load (tests.test_images.Decoder.test_header_checked_before_pixels_load) ... ok
 test_missing_source (tests.test_images.Decoder.test_missing_source) ... ok
 test_payload_at_and_over_limit (tests.test_images.Decoder.test_payload_at_and_over_limit) ... ok
-test_pixel_limit (tests.test_images.Decoder.test_pixel_limit) ... ok
+test_pixel_limit (tests.test_images.Decoder.test_pixel_limit) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/threading.py:1012: ResourceWarning: unclosed <ssl.SSLSocket fd=8, family=2, type=1, proto=0, laddr=('127.0.0.1', 50160)>
+  self._target(*self._args, **self._kwargs)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
 test_side_limit (tests.test_images.Decoder.test_side_limit) ... ok
 test_display_pixel_cap (tests.test_images.DisplayBitmaps.test_display_pixel_cap) ... ok
 test_failed_source_has_no_bitmap (tests.test_images.DisplayBitmaps.test_failed_source_has_no_bitmap) ... ok
@@ -393,41 +413,41 @@ test_request_deadline_and_dns_slots (tests.test_limits.SharedSource.test_request
 test_scripts (tests.test_limits.SharedSource.test_scripts) ... ok
 test_session_bundle_read_and_navigation_body (tests.test_limits.SharedSource.test_session_bundle_read_and_navigation_body) ... ok
 test_approved_non_spec_values (tests.test_limits.Values.test_approved_non_spec_values) ... ok
-test_components_import_the_shared_module (tests.test_limits.Values.test_components_import_the_shared_module) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/parser.py' mode='r' encoding='UTF-8'>
-  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+test_components_import_the_shared_module (tests.test_limits.Values.test_components_import_the_shared_module) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/parser.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path), encoding="utf-8").read())
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/script.py' mode='r' encoding='UTF-8'>
-  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/script.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path), encoding="utf-8").read())
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/images.py' mode='r' encoding='UTF-8'>
-  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/images.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path), encoding="utf-8").read())
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/http.py' mode='r' encoding='UTF-8'>
-  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/http.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path), encoding="utf-8").read())
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/cookies.py' mode='r' encoding='UTF-8'>
-  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/cookies.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path), encoding="utf-8").read())
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/broker.py' mode='r' encoding='UTF-8'>
-  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/broker.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path), encoding="utf-8").read())
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/policy.py' mode='r' encoding='UTF-8'>
-  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/policy.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path), encoding="utf-8").read())
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/session.py' mode='r' encoding='UTF-8'>
-  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/session.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path), encoding="utf-8").read())
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/__init__.py' mode='r' encoding='UTF-8'>
-  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/__init__.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path), encoding="utf-8").read())
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/__main__.py' mode='r' encoding='UTF-8'>
-  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/__main__.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path), encoding="utf-8").read())
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/serialize.py' mode='r' encoding='UTF-8'>
-  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/serialize.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path), encoding="utf-8").read())
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/repair.py' mode='r' encoding='UTF-8'>
-  tree = ast.parse(open(os.path.join(ROOT, path)).read())
+/Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_limits.py:112: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/vveeram6/Movies/ASOW-CSE598/HTML598/converter/repair.py' mode='r' encoding='utf-8'>
+  tree = ast.parse(open(os.path.join(ROOT, path), encoding="utf-8").read())
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
 test_section_10_values (tests.test_limits.Values.test_section_10_values) ... ok
@@ -555,6 +575,17 @@ test_types (tests.test_policy.Values.test_types) ... ok
 test_url_canonicalized_and_fragment_stripped (tests.test_policy.Values.test_url_canonicalized_and_fragment_stripped) ... ok
 test_urls (tests.test_policy.Values.test_urls) ... ok
 test_version (tests.test_policy.Values.test_version) ... ok
+test_browser_error_message_is_utf8 (tests.test_portability.CliOutput.test_browser_error_message_is_utf8) ... ok
+test_converter_error_message_is_utf8 (tests.test_portability.CliOutput.test_converter_error_message_is_utf8) ... ok
+test_demo_setup (tests.test_portability.DemoSetup.test_demo_setup) ... ok
+test_byte_exact_files_never_converted (tests.test_portability.LineEndings.test_byte_exact_files_never_converted) ... ok
+test_counter_digest_matches_policy (tests.test_portability.LineEndings.test_counter_digest_matches_policy) ... ok
+test_images_binary (tests.test_portability.LineEndings.test_images_binary) ... ok
+test_other_text_checked_out_with_lf (tests.test_portability.LineEndings.test_other_text_checked_out_with_lf) ... ok
+test_no_posix_shell_assumptions (tests.test_portability.SourceRules.test_no_posix_shell_assumptions) ... ok
+test_setup_script_is_python (tests.test_portability.SourceRules.test_setup_script_is_python) ... ok
+test_text_files_opened_as_utf8 (tests.test_portability.SourceRules.test_text_files_opened_as_utf8) ... ok
+test_tk_smoke_tool (tests.test_portability.TkSmoke.test_tk_smoke_tool) ... ok
 test_defaults (tests.test_render.BaseText.test_defaults) ... ok
 test_element_defaults (tests.test_render.BaseText.test_element_defaults) ... ok
 test_line_height (tests.test_render.BaseText.test_line_height) ... ok
@@ -663,6 +694,7 @@ test_wrong_sha_stops_without_changes (tests.test_setup_files.FetchWbe.test_wrong
 test_acceptance_checklist (tests.test_setup_files.Traceability.test_acceptance_checklist) ... ok
 test_every_test_mapped_once (tests.test_setup_files.Traceability.test_every_test_mapped_once) ... ok
 test_manual_checks_not_verified (tests.test_setup_files.Traceability.test_manual_checks_not_verified) ... ok
+test_only_documented_platform_skips (tests.test_setup_files.Traceability.test_only_documented_platform_skips) ... ok
 test_rows_cite_spec_or_decision (tests.test_setup_files.Traceability.test_rows_cite_spec_or_decision) ... ok
 test_single_limits_section (tests.test_setup_files.Traceability.test_single_limits_section) ... ok
 test_converter_cli_writes_parseable_page (tests.test_stage1_pipeline.LegacyPageConvertsAndDisplays.test_converter_cli_writes_parseable_page) ... ok
@@ -688,8 +720,8 @@ test_enter_key (tests.test_tk_broker.FormsInWindow.test_enter_key) ... ok
 test_label_focuses_control (tests.test_tk_broker.FormsInWindow.test_label_focuses_control) ... ok
 test_type_button_does_not_submit (tests.test_tk_broker.FormsInWindow.test_type_button_does_not_submit) ... ok
 test_network_image_arrives_later (tests.test_tk_broker.ImagesInWindow.test_network_image_arrives_later) ... ok
-test_click_link_navigates (tests.test_tk_broker.LinksInWindow.test_click_link_navigates) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/layout.py:338: ResourceWarning: unclosed file <_io.FileIO name='/dev/null' mode='wb' closefd=True>
-  def _text_item(self, text, style):
+test_click_link_navigates (tests.test_tk_broker.LinksInWindow.test_click_link_navigates) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/layout.py:376: ResourceWarning: unclosed file <_io.FileIO name='/dev/null' mode='wb' closefd=True>
+  right = max((x + it.width for x, it in line.items), default=self.x0)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
 test_error_page_shown_with_status (tests.test_tk_broker.LinksInWindow.test_error_page_shown_with_status) ... ok
@@ -698,7 +730,9 @@ test_controls (tests.test_tk_render.TkPainter.test_controls) ... <string>:2: Res
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
 test_image_painted_with_photoimage (tests.test_tk_render.TkPainter.test_image_painted_with_photoimage) ... ok
-test_input_survives_redraw (tests.test_tk_render.TkPainter.test_input_survives_redraw) ... ok
+test_input_survives_redraw (tests.test_tk_render.TkPainter.test_input_survives_redraw) ... <string>:2: ResourceWarning: unclosed file <_io.TextIOWrapper name='/dev/null' mode='w' encoding='utf-8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
 test_mouse_wheel (tests.test_tk_render.TkPainter.test_mouse_wheel) ... ok
 test_one_canvas_item_per_command (tests.test_tk_render.TkPainter.test_one_canvas_item_per_command) ... ok
 test_painted_positions_follow_scroll (tests.test_tk_render.TkPainter.test_painted_positions_follow_scroll) ... ok
@@ -706,26 +740,26 @@ test_password_placeholder_is_not_masked (tests.test_tk_render.TkPainter.test_pas
 test_placeholders_display_only (tests.test_tk_render.TkPainter.test_placeholders_display_only) ... ok
 test_scrolling_clamped (tests.test_tk_render.TkPainter.test_scrolling_clamped) ... ok
 test_short_page_does_not_scroll (tests.test_tk_render.TkPainter.test_short_page_does_not_scroll) ... ok
-test_window_title (tests.test_tk_render.TkPainter.test_window_title) ... <frozen posixpath>:83: ResourceWarning: unclosed file <_io.TextIOWrapper name='/dev/null' mode='w' encoding='UTF-8'>
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-ok
+test_window_title (tests.test_tk_render.TkPainter.test_window_title) ... ok
 test_counter_click (tests.test_tk_script.CounterWindow.test_counter_click) ... ok
-test_tampered_counter_status (tests.test_tk_script.CounterWindow.test_tampered_counter_status) ... ok
-test_initial_values_and_placeholders_fire_nothing (tests.test_tk_script.InputEvents.test_initial_values_and_placeholders_fire_nothing) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/tkinter/__init__.py:1589: ResourceWarning: unclosed file <_io.FileIO name='/dev/null' mode='wb' closefd=True>
-  def _register(self, func, subst=None, needcleanup=1):
+test_tampered_counter_status (tests.test_tk_script.CounterWindow.test_tampered_counter_status) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/layout.py:338: ResourceWarning: unclosed file <_io.FileIO name='/dev/null' mode='wb' closefd=True>
+  def _text_item(self, text, style):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
+test_initial_values_and_placeholders_fire_nothing (tests.test_tk_script.InputEvents.test_initial_values_and_placeholders_fire_nothing) ... ok
 test_key_without_change_fires_nothing (tests.test_tk_script.InputEvents.test_key_without_change_fires_nothing) ... ok
 test_keyboard_edit (tests.test_tk_script.InputEvents.test_keyboard_edit) ... ok
 test_mouse_paste_entry_and_textarea (tests.test_tk_script.InputEvents.test_mouse_paste_entry_and_textarea) ... ok
 test_callback_error_in_status_bar (tests.test_tk_script.Repaint.test_callback_error_in_status_bar) ... ok
-test_input_event (tests.test_tk_script.Repaint.test_input_event) ... ok
-test_single_redraw_per_event (tests.test_tk_script.Repaint.test_single_redraw_per_event) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/layout.py:442: ResourceWarning: unclosed file <_io.FileIO name='/dev/null' mode='wb' closefd=True>
-  def block_children(self, node, style, x, y, width, list_depth):
+test_input_event (tests.test_tk_script.Repaint.test_input_event) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/layout.py:235: ResourceWarning: unclosed file <_io.FileIO name='/dev/null' mode='wb' closefd=True>
+  def _is_block(node):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
+test_single_redraw_per_event (tests.test_tk_script.Repaint.test_single_redraw_per_event) ... ok
 test_cli_dump_matches_window_for_counter (tests.test_tk_script.SettledParity.test_cli_dump_matches_window_for_counter) ... ok
-test_network_image_settled_parity (tests.test_tk_script.SettledParity.test_network_image_settled_parity) ... ok
+test_network_image_settled_parity (tests.test_tk_script.SettledParity.test_network_image_settled_parity) ... <string>:2: ResourceWarning: unclosed file <_io.FileIO name='/dev/null' mode='wb' closefd=True>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
 test_default_port_omitted (tests.test_url.Accepts.test_default_port_omitted) ... ok
 test_different_path_or_query_differs (tests.test_url.Accepts.test_different_path_or_query_differs) ... ok
 test_dot_segments (tests.test_url.Accepts.test_dot_segments) ... ok
@@ -760,6 +794,6 @@ test_relative_without_base_rejected (tests.test_url.Resolution.test_relative_wit
 test_resolved_url_validated (tests.test_url.Resolution.test_resolved_url_validated) ... ok
 
 ----------------------------------------------------------------------
-Ran 584 tests in 15.073s
+Ran 610 tests in 16.388s
 
-OK
+OK (skipped=6)

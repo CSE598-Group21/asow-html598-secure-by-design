@@ -10,11 +10,12 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PIN = "6935c28b488e861292a2d48d0047b20e4df59b6a"
-SCRIPT = os.path.join(ROOT, "tools", "fetch_wbe.sh")
+SCRIPT = os.path.join(ROOT, "tools", "fetch_wbe.py")
 
 
 def git(cwd, *args):
-    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, check=True).stdout
+    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True,
+                          encoding="utf-8", check=True).stdout
 
 
 class FetchWbe(unittest.TestCase):
@@ -26,23 +27,25 @@ class FetchWbe(unittest.TestCase):
         self.addCleanup(shutil.rmtree, tmp)
         os.makedirs(os.path.join(tmp, "tools"))
         os.makedirs(os.path.join(tmp, "vendor"))
-        shutil.copy(SCRIPT, os.path.join(tmp, "tools", "fetch_wbe.sh"))
+        shutil.copy(SCRIPT, os.path.join(tmp, "tools", "fetch_wbe.py"))
         shutil.copy(os.path.join(ROOT, "vendor", "WBE_PIN"), os.path.join(tmp, "vendor", "WBE_PIN"))
         return tmp
 
     def run_script(self, tmp):
-        return subprocess.run(["sh", os.path.join(tmp, "tools", "fetch_wbe.sh")], cwd=tmp,
-                              capture_output=True, text=True)
+        return subprocess.run([sys.executable, os.path.join(tmp, "tools", "fetch_wbe.py")],
+                              cwd=tmp, capture_output=True, text=True, encoding="utf-8")
 
     # Q169: the pin file is the recorded SHA.
     def test_pin_file(self):
-        with open(os.path.join(ROOT, "vendor", "WBE_PIN")) as f:
+        with open(os.path.join(ROOT, "vendor", "WBE_PIN"), encoding="utf-8") as f:
             self.assertEqual(f.read().strip(), PIN)
 
     # Q169: an existing checkout at the pinned SHA is accepted unchanged.
     def test_existing_checkout_at_pin(self):
         tmp = self.project()
-        os.symlink(os.path.join(ROOT, "vendor", "wbe"), os.path.join(tmp, "vendor", "wbe"))
+        wbe = os.path.join(tmp, "vendor", "wbe")
+        git(tmp, "clone", "-q", "--shared", "--no-checkout", os.path.join(ROOT, "vendor", "wbe"), wbe)
+        git(wbe, "-c", "advice.detachedHead=false", "checkout", "-q", PIN)
         r = self.run_script(tmp)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn(PIN, r.stdout)
@@ -53,7 +56,7 @@ class FetchWbe(unittest.TestCase):
         wbe = os.path.join(tmp, "vendor", "wbe")
         os.makedirs(wbe)
         git(wbe, "init", "-q")
-        with open(os.path.join(wbe, "file.txt"), "w") as f:
+        with open(os.path.join(wbe, "file.txt"), "w", encoding="utf-8", newline="") as f:
             f.write("local work\n")
         git(wbe, "add", "file.txt")
         git(wbe, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "x")
@@ -64,7 +67,7 @@ class FetchWbe(unittest.TestCase):
         self.assertIn(PIN, r.stderr)
         self.assertIn("mismatch", r.stderr.lower())
         self.assertEqual(git(wbe, "rev-parse", "HEAD").strip(), before)
-        with open(os.path.join(wbe, "file.txt")) as f:
+        with open(os.path.join(wbe, "file.txt"), encoding="utf-8") as f:
             self.assertEqual(f.read(), "local work\n")
 
     # Q169: a folder that is not a git checkout is left alone.
@@ -72,7 +75,7 @@ class FetchWbe(unittest.TestCase):
         tmp = self.project()
         wbe = os.path.join(tmp, "vendor", "wbe")
         os.makedirs(wbe)
-        with open(os.path.join(wbe, "keep.txt"), "w") as f:
+        with open(os.path.join(wbe, "keep.txt"), "w", encoding="utf-8", newline="") as f:
             f.write("keep\n")
         r = self.run_script(tmp)
         self.assertNotEqual(r.returncode, 0)
@@ -87,28 +90,28 @@ class FetchWbe(unittest.TestCase):
         git(tmp, "init", "-q")
         shutil.copy(os.path.join(ROOT, ".gitignore"), tmp)
         for path, ignored in (("vendor/wbe/", True), ("vendor/WBE_PIN", False),
-                              ("realworld/", True), ("tools/fetch_wbe.sh", False)):
+                              ("realworld/", True), ("tools/fetch_wbe.py", False)):
             with self.subTest(path=path):
-                r = subprocess.run(["git", "-c", "core.excludesFile=/dev/null", "check-ignore", "-q",
-                                    path], cwd=tmp)
+                r = subprocess.run(["git", "-c", f"core.excludesFile={os.devnull}", "check-ignore",
+                                    "-q", path], cwd=tmp)
                 self.assertEqual(r.returncode, 0 if ignored else 1)
 
 
 class DevSetup(unittest.TestCase):
     # Q170: .python-version and requirements-dev.txt.
     def test_python_version_file(self):
-        with open(os.path.join(ROOT, ".python-version")) as f:
+        with open(os.path.join(ROOT, ".python-version"), encoding="utf-8") as f:
             self.assertEqual(f.read().strip(), "3.12.13")
 
     def test_requirements_dev(self):
-        with open(os.path.join(ROOT, "requirements-dev.txt")) as f:
+        with open(os.path.join(ROOT, "requirements-dev.txt"), encoding="utf-8") as f:
             lines = [l.strip() for l in f if l.strip() and not l.startswith("#")]
         self.assertEqual(lines, ["-r requirements.txt", "-r requirements-converter.txt",
                                  "-r requirements-js.txt", "coverage==7.18.0"])
 
     def test_all_pins_exact(self):
         for name in ("requirements.txt", "requirements-converter.txt", "requirements-js.txt"):
-            with open(os.path.join(ROOT, name)) as f:
+            with open(os.path.join(ROOT, name), encoding="utf-8") as f:
                 for line in f:
                     line = line.strip()
                     if line and not line.startswith("#"):
@@ -166,6 +169,15 @@ class Traceability(unittest.TestCase):
                             and r.endswith(f"| {self.G._sharing_status()} |") for r in rows))
         self.assertNotEqual(self.G._sharing_status(), "FAIL")
 
+    # Q181: only the platform skips documented in docs/PLATFORMS.md are
+    # accepted; any other skip fails the acceptance checklist.
+    def test_only_documented_platform_skips(self):
+        ok = {"a.B.test_x": "Windows has no FIFOs (os.mkfifo); see Q178 Windows tests",
+              "a.B.test_y": "Windows junctions and handle sharing rules exist only on Windows (Q178)"}
+        self.assertEqual(self.G.unexpected_skips(ok), [])
+        self.assertEqual(self.G.unexpected_skips(dict(ok, **{"a.B.test_z": "DukPy missing"})),
+                         ["a.B.test_z"])
+
     # Q172: manual checks keep their recorded status (never PASS by default).
     def test_manual_checks_not_verified(self):
         manual = self.text.split("\n## Manual checks", 1)[1]
@@ -187,7 +199,7 @@ class Benchmark(unittest.TestCase):
         out = os.path.join(tmp, "BENCHMARK.md")
         r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "benchmark.py"),
                             "--runs", "1", "--no-snapshot", "--out", out],
-                           cwd=ROOT, capture_output=True, text=True, timeout=300)
+                           cwd=ROOT, capture_output=True, text=True, timeout=300, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)
         with open(out, encoding="utf-8") as f:
             text = f.read()

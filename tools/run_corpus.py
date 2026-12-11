@@ -22,7 +22,7 @@ from converter.serialize import count_nodes  # noqa: E402
 
 
 def main():
-    with open(os.path.join(ROOT, "realworld", "manifest.json")) as f:
+    with open(os.path.join(ROOT, "realworld", "manifest.json"), encoding="utf-8") as f:
         manifest = json.load(f)
     out_dir = os.path.join(ROOT, "realworld", "out")
     os.makedirs(out_dir, exist_ok=True)
@@ -43,7 +43,7 @@ def main():
             elapsed = time.perf_counter() - t0
             with open(out, "wb") as f:
                 f.write(r.output)
-            with open(out + ".report.json", "w") as f:
+            with open(out + ".report.json", "w", encoding="utf-8", newline="") as f:
                 json.dump(r.report, f, indent=1, ensure_ascii=False)
             try:
                 root = parse(r.output)
@@ -92,7 +92,7 @@ def write_md(rows):
                 f"{'PASS' if r['ok'] else 'FAIL'} | {r['fallback']} | {r['encoding']} | "
                 f"{r['out_bytes']} | {r['nodes']} | {r['commands']} | {'yes' if r['truncated'] else 'no'} | "
                 f"{r['scripts']} | {r['urls']} | {r['styles']} | {r['changes']} | {r['seconds']:.2f} |")
-    with open(os.path.join(ROOT, "docs", "CORPUS.md"), "w") as f:
+    with open(os.path.join(ROOT, "docs", "CORPUS.md"), "w", encoding="utf-8", newline="") as f:
         f.write("\n".join(lines) + "\n")
 
 

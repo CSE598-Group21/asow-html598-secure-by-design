@@ -19,11 +19,11 @@ class PinnedUpstream(unittest.TestCase):
     # Appendix A: "Make the verified upstream checkout easy to reproduce
     # using a submodule or pinned checkout." Decision Q3.
     def test_checkout_is_at_recorded_pin(self):
-        with open(os.path.join(ROOT, "vendor", "WBE_PIN")) as f:
+        with open(os.path.join(ROOT, "vendor", "WBE_PIN"), encoding="utf-8") as f:
             recorded = f.read().strip()
         self.assertEqual(recorded, PIN)
         head = subprocess.run(["git", "-C", WBE, "rev-parse", "HEAD"],
-                              capture_output=True, text=True, check=True)
+                              capture_output=True, text=True, check=True, encoding="utf-8")
         self.assertEqual(head.stdout.strip(), PIN)
         for name in ("lab8.py", "lab10.py"):
             self.assertTrue(os.path.isfile(os.path.join(WBE, "src", name)))
@@ -40,13 +40,13 @@ class PinnedUpstream(unittest.TestCase):
             "assert 'dukpy' not in sys.modules\n"
             "print(cls.__module__, cls.__name__)\n")
         out = subprocess.run([sys.executable, "-c", code], cwd=ROOT,
-                             capture_output=True, text=True)
+                             capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertEqual(out.stdout.strip(), "lab7 Browser")
 
     # Chapter 10 imports Browser from lab8; confirm that is the class we use.
     def test_chapter10_imports_browser_from_lab8(self):
-        with open(os.path.join(WBE, "src", "lab10.py")) as f:
+        with open(os.path.join(WBE, "src", "lab10.py"), encoding="utf-8") as f:
             src = f.read()
         self.assertIn("from lab8 import URL, Browser", src)
 
@@ -59,7 +59,7 @@ class PinnedUpstream(unittest.TestCase):
                 "print(os.path.realpath(lab8.__file__))\n")
         src = os.path.join(WBE, "src")
         out = subprocess.run([sys.executable, "-c", code, src], cwd=ROOT,
-                             capture_output=True, text=True)
+                             capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertEqual(out.stdout.strip(),
                          os.path.realpath(os.path.join(src, "lab8.py")))

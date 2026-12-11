@@ -1,7 +1,7 @@
 # Traceability matrix
 
 Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
-(`.venv/bin/python -m unittest discover -v`, Stage 9: 584 tests, OK).
+(`.venv/bin/python -m unittest discover -v`, Stage 9: 610 tests, OK).
 
 | Spec § | Requirement (quoted) | Test | Status |
 |--------|----------------------|------|--------|
@@ -340,7 +340,9 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | Q123, Q126, Q61 | Q61: relative to the current document; Q123/Q126: reject leading /, ?query, #fragment (images); ".." allowed inside the bundle. | test_bundle.Resolve.test_relative_to_document_folder | PASS |
 | Q123, Q126, Q61 | Q61: relative to the current document; Q123/Q126: reject leading /, ?query, #fragment (images); ".." allowed inside the bundle. | test_bundle.Resolve.test_rejected_forms | PASS |
 | Q123, Q126, Q61 | Q61: relative to the current document; Q123/Q126: reject leading /, ?query, #fragment (images); ".." allowed inside the bundle. | test_bundle.Resolve.test_escaping_root | PASS |
-| Q123, Q126, Q61, R4-3 | Q61: relative to the current document; Q123/Q126: reject leading /, ?query, #fragment (images); ".." allowed inside the bundle. R4-3 | test_bundle.Resolve.test_bundle_root_itself_rejected | PASS |
+| Q178 | Q178 step 5: names that Windows would treat as a device, a drive, an alternate data stream, or a different file (trailing dot or space) are rejected on every OS, so a bundle behaves the same everywhere. | test_bundle.Resolve.test_windows_unsafe_names_rejected_on_every_os | PASS |
+| Q178 | Q178 step 5: names that Windows would treat as a device, a drive, an alternate data stream, or a different file (trailing dot or space) are rejected on every OS, so a bundle behaves the same everywhere. Q178 step 5: no over-blocking | test_bundle.Resolve.test_similar_ordinary_names_allowed | PASS |
+| Q178, R4-3 | Q178 step 5: names that Windows would treat as a device, a drive, an alternate data stream, or a different file (trailing dot or space) are rejected on every OS, so a bundle behaves the same everywhere. R4-3 | test_bundle.Resolve.test_bundle_root_itself_rejected | PASS |
 | §8 | §8 "including symlinks" | test_bundle.Resolve.test_symlink_escape | PASS |
 | Q123, §8 | §8 "including symlinks" Q123 legitimate in-bundle symlinks | test_bundle.Resolve.test_in_bundle_symlink_resolved | PASS |
 | Q126, §9 | §9 / Q126 ".h598 extension" on the resolved path | test_bundle.Resolve.test_document_extension | PASS |
@@ -350,7 +352,16 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | Q123 | Q123: open the resolved path relative to the fixed bundle directory without following new symlinks. | test_bundle.Open.test_new_symlink_not_followed | PASS |
 | Q123 | Q123: open the resolved path relative to the fixed bundle directory without following new symlinks. | test_bundle.Open.test_new_directory_symlink_not_followed | PASS |
 | Q123 | Q123: read regular files only. | test_bundle.Open.test_regular_files_only | PASS |
-| Q106 | Q106: the bundle directory is fixed at startup. | test_bundle.Open.test_root_fixed_at_startup | PASS |
+| Q123, Q178, Q181 | Q123: a FIFO is not a regular file (Q181: Windows has no FIFOs; its non-regular files are covered by the Q178 Windows tests). | test_bundle.Open.test_fifo_rejected | PASS |
+| Q106, Q178 | Q106: the bundle directory is fixed at startup; a directory put in its place later is never read. POSIX keeps reading the original directory through its descriptor. Q178: on Windows the session holds the folder open without delete sharing, so it cannot be moved at all. | test_bundle.Open.test_root_fixed_at_startup | PASS |
+| Q178 | Q178: closing the bundle releases the folder so cleanup can run; a closed bundle reads nothing. | test_bundle.Open.test_close_releases_folder | PASS |
+| §8 | §8 "including symlinks": a junction that points outside is rejected. | test_bundle.WindowsLinks.test_junction_escape_rejected | SKIP |
+| Q123 | Q123: a legitimate in-bundle junction resolves to its target. | test_bundle.WindowsLinks.test_in_bundle_junction_resolved | SKIP |
+| Q123, Q178 | Q123, Q178 step 2: a directory swapped for a junction after resolution is not followed. | test_bundle.WindowsLinks.test_swapped_junction_not_followed | SKIP |
+| Q178 | Q178 step 2: a junction swapped in for the bundle root's child at the last component is refused too. | test_bundle.WindowsLinks.test_swapped_junction_as_last_component | SKIP |
+| Q123 | Q123: a directory with a document name is not a regular file. | test_bundle.WindowsLinks.test_directory_named_like_a_document | SKIP |
+| Q178 | Q178 step 1: the bundle folder cannot be replaced while it is held, so it cannot be swapped for a junction either. | test_bundle.WindowsLinks.test_root_cannot_be_replaced_while_open | SKIP |
+| Q178 | Q178: the Windows module imports on every OS; its NTSTATUS mapping is checked everywhere (the system calls run only on Windows). | test_bundle.WinFsPure.test_status_mapping | PASS |
 | §14, §8 | §14 scenario 2: "The transport records one approved POST with the seeded cookie." §8 "authorizes just one submission by POST to the destination in the installed grant". | test_broker.FormBinding.test_approved_post_with_seeded_cookie | PASS |
 | §8 | §8 "The browser ignores input values and initial textarea text in forms with cap ... A submission sends only values entered through browser-controlled user input." | test_broker.FormBinding.test_initial_value_never_sent | PASS |
 | Q115, §14 | §14 scenario 2: "Wrong form ... send nothing." Q115 DENY_FORM_BINDING. | test_broker.FormBinding.test_wrong_form | PASS |
@@ -373,6 +384,8 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | Q119, Q120 | Q119/Q120: "delivery unconfirmed" if sending began but no final response arrived; never retry a form POST automatically. | test_broker.FormResponses.test_delivery_unconfirmed_no_retry | PASS |
 | Q119, Q120 | Q119/Q120: "delivery unconfirmed" if sending began but no final response arrived; never retry a form POST automatically. | test_broker.FormResponses.test_not_sent_on_early_transport_failure | PASS |
 | Q120 | Q120: bounded in-memory log of kind, outcome, reason code; stderr gets the same sanitized output (no field values, no cookie values). | test_broker.FormResponses.test_log_bounded_and_sanitized | PASS |
+| Q178, R9-1 | Q178 (R9-13 revised): a session closes its bundle explicitly, so the bundle folder is released when the session or test ends. | test_broker.SessionClose.test_close_releases_bundle | PASS |
+| Q178, R9-1 | Q178 (R9-13 revised): a session closes its bundle explicitly, so the bundle folder is released when the session or test ends. | test_broker.SessionClose.test_context_manager_closes | PASS |
 | Q28, §8 | §8 "A real click or Enter in the bound form authorizes just one submission"; Q28 "real click on a submit button in the form, or Enter in a text/password input in the form". The activated element may sit at any depth inside the form. | test_broker.FormActivation.test_nested_controls_find_their_form | PASS |
 | Q15 | Q15 "a submit button outside a form is inert"; the same holds for Enter in an input outside a form. | test_broker.FormActivation.test_outside_a_form_is_inert | PASS |
 | Q28, §7 | Q28 "type=\"button\" never submits"; "Enter in textarea inserts a newline"; §7 native button type defaults to button (Q28 "no script path"). None of these reach the broker. | test_broker.FormActivation.test_non_submit_activations_refused | PASS |
@@ -523,9 +536,10 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | §13, §8 | §13 "keeps allowed local and HTTPS targets"; §8 canonical form. | test_converter.Links.test_https_kept_canonical | PASS |
 | §13 | §13 "resolves ... relative remote references against the supplied source URL." | test_converter.Links.test_source_url | PASS |
 | Q153, Q51 | Q153 changed: resolve relative to the input file, check bundle containment, then rewrite relative to the output file. Q51 changed: .html → .h598 only when the counterpart exists or is the output. | test_converter.Links.test_local_references | PASS |
-| Q153, Q51 | Q153 changed: resolve relative to the input file, check bundle containment, then rewrite relative to the output file. Q51 changed: .html → .h598 only when the counterpart exists or is the output. | test_converter.Links.test_default_bundle_root_is_output_folder | PASS |
-| Q153, Q51 | Q153 changed: resolve relative to the input file, check bundle containment, then rewrite relative to the output file. Q51 changed: .html → .h598 only when the counterpart exists or is the output. | test_converter.Links.test_symlink_escape | PASS |
-| Q153, Q51 | Q153 changed: resolve relative to the input file, check bundle containment, then rewrite relative to the output file. Q51 changed: .html → .h598 only when the counterpart exists or is the output. | test_converter.Links.test_without_paths_local_refs_relative_to_cwd | PASS |
+| Q178 | Q178 step 5: local references with Windows-unsafe names are removed on every OS (the same output everywhere). | test_converter.Links.test_windows_unsafe_local_names_removed | PASS |
+| Q178 | Q178 step 5: local references with Windows-unsafe names are removed on every OS (the same output everywhere). | test_converter.Links.test_default_bundle_root_is_output_folder | PASS |
+| Q178 | Q178 step 5: local references with Windows-unsafe names are removed on every OS (the same output everywhere). | test_converter.Links.test_symlink_escape | PASS |
+| Q178 | Q178 step 5: local references with Windows-unsafe names are removed on every OS (the same output everywhere). | test_converter.Links.test_without_paths_local_refs_relative_to_cwd | PASS |
 | Q46, §10 | §10 "Legacy source, 4 MiB, with diagnostic output if the input exceeds the limit." Q46: only the first 4 MiB are converted. | test_converter.Limits.test_input_limit | PASS |
 | Q156 | Q156: depth over 64 unwrapped, text kept. | test_converter.Limits.test_depth | PASS |
 | Q156, §13 | §13 "truncates it to the limits in Section 10"; Q156 changed: reserve room for the marker, measure the final escaped output, recheck references after truncation. | test_converter.Limits.test_node_limit_truncation | PASS |
@@ -628,8 +642,25 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | Q172 | Q172: every generated row cites a spec section or a decision. | test_setup_files.Traceability.test_rows_cite_spec_or_decision | PASS |
 | Q166, Q172, §10 | Q166, Q172: the §10 limits section appears once (an earlier ad hoc script appended it twice). | test_setup_files.Traceability.test_single_limits_section | PASS |
 | Q172 | Stage 9 step 6 (Q172): the owner's final acceptance checklist maps each item to its evidence; the true clean-clone run is never marked PASS here. | test_setup_files.Traceability.test_acceptance_checklist | PASS |
+| Q181 | Q181: only the platform skips documented in docs/PLATFORMS.md are accepted; any other skip fails the acceptance checklist. | test_setup_files.Traceability.test_only_documented_platform_skips | PASS |
 | Q172 | Q172: manual checks keep their recorded status (never PASS by default). | test_setup_files.Traceability.test_manual_checks_not_verified | PASS |
 | Q52, §14 | Q52, §14 "Performance validation": a one-run smoke check of the tool. | test_setup_files.Benchmark.test_benchmark_report | PASS |
+
+## Stage 9: Windows, Linux and macOS portability (Q178-Q182)
+
+| Spec § / decision | Requirement (quoted or decision) | Test | Status |
+|---|---|---|---|
+| Q181 | Q181 / owner requirement: files are read and written as UTF-8 on every OS, never with the platform's default code page. | test_portability.SourceRules.test_text_files_opened_as_utf8 | PASS |
+| Q180, Q181 | Q180, Q181: no shell or /dev/null assumptions in code or tests. | test_portability.SourceRules.test_no_posix_shell_assumptions | PASS |
+| Q180 | Q180: setup is a Python script, not a shell script. | test_portability.SourceRules.test_setup_script_is_python | PASS |
+| Q179 | Q179: .gitattributes makes every checkout byte-identical, so the approved script digest and the byte-exact fixtures match on Windows. | test_portability.LineEndings.test_byte_exact_files_never_converted | PASS |
+| Q179 | Q179: .gitattributes makes every checkout byte-identical, so the approved script digest and the byte-exact fixtures match on Windows. | test_portability.LineEndings.test_images_binary | PASS |
+| Q179 | Q179: .gitattributes makes every checkout byte-identical, so the approved script digest and the byte-exact fixtures match on Windows. | test_portability.LineEndings.test_other_text_checked_out_with_lf | PASS |
+| Q179 | Q179: the working copy of the approved script has the digest in the policy (it would not if Git converted it to CRLF). | test_portability.LineEndings.test_counter_digest_matches_policy | PASS |
+| Q181 | Q181, owner requirement (same behaviour on every OS): the CLIs write UTF-8 even when the platform's stream encoding is a legacy code page, as for a redirected stream on Windows. PYTHONIOENCODING=cp1252 simulates that. | test_portability.CliOutput.test_browser_error_message_is_utf8 | PASS |
+| Q181 | Q181, owner requirement (same behaviour on every OS): the CLIs write UTF-8 even when the platform's stream encoding is a legacy code page, as for a redirected stream on Windows. PYTHONIOENCODING=cp1252 simulates that. | test_portability.CliOutput.test_converter_error_message_is_utf8 | PASS |
+| Q180 | Q180: the README security demos are prepared by one Python command on every OS (no rm/cp/printf/shasum). | test_portability.DemoSetup.test_demo_setup | PASS |
+| Q182 | Q182: tools/tk_smoke.py opens the counter page in the real Tk window, clicks "Add one" and sees the count change, on every OS. | test_portability.TkSmoke.test_tk_smoke_tool | PASS |
 
 ## Stage 7: real-world corpus (Q159)
 
@@ -677,8 +708,8 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 
 | Item | Evidence | Status |
 |---|---|---|
-| Required layout: `html598`, `converter`, `vendor/WBE_PIN`, `examples`, `tests/pages`, `tests/legacy`, `tests/TRACEABILITY.md`, `docs/DESIGN.md`, `docs/DECISIONS.md`, `README.md` (`vendor/wbe/` is fetched by `tools/fetch_wbe.sh`, Q169) | files in the repository | PASS |
-| `python -m unittest discover -v` with 0 failures, 0 errors, 0 skips | the stage sections above; `docs/FINAL_RUN.txt` | PASS |
+| Required layout: `html598`, `converter`, `vendor/WBE_PIN`, `examples`, `tests/pages`, `tests/legacy`, `tests/TRACEABILITY.md`, `docs/DESIGN.md`, `docs/DECISIONS.md`, `README.md` (`vendor/wbe/` is fetched by `tools/fetch_wbe.py`, Q169, Q180) | files in the repository | PASS |
+| `python -m unittest discover -v` with 0 failures, 0 errors, and no skips other than the platform-specific ones in `docs/PLATFORMS.md` (Q181) | the stage sections above; `docs/FINAL_RUN.txt` | PASS |
 | Coverage report for `html598/` and `converter/` with uncovered lines justified (Q173-Q176) | `docs/COVERAGE.md` gap table | PASS |
 | More than 20 real pages converted (Q159) | Stage 7 real-world corpus row; `docs/CORPUS.md` | PASS |
 | Security demos record the expected diagnostic and exit code next to the observed result | README "Security demos" table | PASS |

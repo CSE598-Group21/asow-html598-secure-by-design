@@ -4,3 +4,4 @@ vendor/wbe/
 .coverage.*
 htmlcov/
 __pycache__/
+demo-out/

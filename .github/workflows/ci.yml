@@ -1,0 +1,87 @@
+# Decision Q182: run the README setup steps, the full suite and the Tk smoke
+# test from a fresh checkout on Windows, Linux and macOS. Each OS counts as
+# verified only when its job passes. Third-party actions are pinned to commit
+# SHAs (tag shown in the comment).
+name: platforms
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    steps:
+      # Q179: Git for Windows defaults to CRLF checkouts; turn that on so the
+      # run proves .gitattributes keeps the approved script's bytes.
+      - name: Use the usual Windows line-ending setting
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf true
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78  # v7
+
+      - name: Install a virtual display (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y xvfb
+
+      - name: README setup, tests and Tk smoke test (macOS and Linux)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -o pipefail
+          uv python install 3.12.13
+          uv venv --python 3.12.13 .venv
+          source .venv/bin/activate
+          uv pip install -r requirements-dev.txt
+          python tools/fetch_wbe.py
+          python -c "import platform; print('OS:', platform.platform())"
+          if [ "$RUNNER_OS" = "Linux" ]; then cat /etc/os-release; X="xvfb-run -a"; else sw_vers; X=""; fi
+          $X python -m unittest discover -v 2>&1 | tee test-log.txt
+          python -m html598 --dump --policy examples/policy.json examples/counter.h598 > dump.json 2> dump-err.txt
+          cat dump-err.txt | tee -a test-log.txt; grep -q "script allowed OK" dump-err.txt
+          $X python tools/tk_smoke.py | tee -a test-log.txt
+
+      - name: README setup, tests and Tk smoke test (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          uv python install 3.12.13
+          uv venv --python 3.12.13 .venv
+          .venv\Scripts\Activate.ps1
+          uv pip install -r requirements-dev.txt
+          python tools\fetch_wbe.py
+          python -c "import platform; print('OS:', platform.platform())"
+          cmd /c ver
+          python -m unittest discover -v 2>&1 | Tee-Object -FilePath test-log.txt
+          # A local .h598 page read through the Windows bundle code, with the approved script.
+          python -m html598 --dump --policy examples/policy.json examples/counter.h598 > dump.json 2> dump-err.txt
+          Get-Content dump-err.txt | Tee-Object -FilePath test-log.txt -Append
+          if (-not (Select-String -Path dump-err.txt -Pattern 'script allowed OK' -Quiet)) { throw 'counter page did not load with its approved script' }
+          python tools\tk_smoke.py | Tee-Object -FilePath test-log.txt -Append
+
+      - name: Skipped tests
+        if: always()
+        shell: bash
+        run: grep -E "skipped" test-log.txt || echo "no skipped tests"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
+        if: always()
+        with:
+          name: test-log-${{ matrix.os }}
+          path: test-log.txt

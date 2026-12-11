@@ -22,7 +22,7 @@ LIMIT = 8 * 1024 * 1024
 
 
 def main():
-    with open(os.path.join(ROOT, "tools", "corpus.json")) as f:
+    with open(os.path.join(ROOT, "tools", "corpus.json"), encoding="utf-8") as f:
         pages = json.load(f)["pages"]
     os.makedirs(OUT, exist_ok=True)
     ctx = ssl.create_default_context(cafile=certifi.where())
@@ -49,7 +49,7 @@ def main():
                      fetched=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"))
         manifest.append(entry)
         print(f"ok   {page['id']}: {len(data)} bytes", file=sys.stderr)
-    with open(os.path.join(OUT, "manifest.json"), "w") as f:
+    with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8", newline="") as f:
         json.dump(manifest, f, indent=1)
     return 0 if all("error" not in e for e in manifest) else 1
 

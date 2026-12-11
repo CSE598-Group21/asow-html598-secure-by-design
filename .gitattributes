@@ -1,0 +1,17 @@
+# Q179: identical bytes in every checkout on Windows, Linux and macOS.
+# Text files are stored and checked out with LF, whatever core.autocrlf says.
+* text=auto eol=lf
+
+# Byte-exact files are never converted: the approved script digest
+# (examples/counter.js), encoding and BOM fixtures, native pages whose byte
+# sizes are tested, and the test certificate.
+examples/** -text
+tests/legacy/** -text
+tests/pages/** -text
+tests/certs/** -text
+
+# Binary files.
+*.png binary
+*.jpg binary
+*.gif binary
+*.webp binary

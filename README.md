@@ -19,33 +19,70 @@ YES — I want my design and implementation shared with the rest of the class.
 
 ## Setup
 
-Requirements: macOS or Linux, `git`, and [uv](https://docs.astral.sh/uv/).
-The pinned Python is 3.12.13 (`.python-version`); uv's build includes Tk.
+The project runs natively on Windows, Linux and macOS with the same features
+and protections. You need `git` and [uv](https://docs.astral.sh/uv/). The
+pinned Python is 3.12.13 (`.python-version`); uv's build includes Tk on all
+three systems. Platform verification status is in
+[Platforms](#platforms) below.
+
+Clone the repository after `.gitattributes` was added (Q179): it makes Git
+check out identical bytes on every OS, which the approved script digest
+depends on. A clone made with an older commit on Windows should be cloned
+again.
+
+### macOS and Linux (bash or zsh)
 
 ```sh
+curl -LsSf https://astral.sh/uv/install.sh | sh   # if uv is not installed
 uv python install 3.12.13
 uv venv --python 3.12.13 .venv
 source .venv/bin/activate
 uv pip install -r requirements-dev.txt
-sh tools/fetch_wbe.sh
+python tools/fetch_wbe.py
 ```
+
+On Linux the Tk window needs a desktop session (X11, or Wayland with
+XWayland). On a machine without a display, run the tests under a virtual X
+server, for example `xvfb-run -a python -m unittest discover -v`.
+
+### Windows (PowerShell)
+
+Install [Git for Windows](https://git-scm.com/download/win) and uv, then:
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"   # if uv is not installed
+uv python install 3.12.13
+uv venv --python 3.12.13 .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass   # lets this window run the activation script
+.venv\Scripts\Activate.ps1
+uv pip install -r requirements-dev.txt
+python tools\fetch_wbe.py
+```
+
+In Command Prompt (`cmd.exe`) use `.venv\Scripts\activate.bat` instead of the
+two activation lines. All later commands in this README are the same on every
+OS; paths may use `/` on Windows too.
+
+### What setup installs
 
 `requirements-dev.txt` installs everything: the base requirements
 (`requirements.txt`: Pillow, idna, certifi), the optional converter parser
 (`requirements-converter.txt`: html5lib), the optional JavaScript engine
-(`requirements-js.txt`: DukPy 0.5.1), and coverage. For a minimal install use
+(`requirements-js.txt`: DukPy 0.5.1, with wheels for Windows, Linux and
+macOS), and coverage. For a minimal install use
 `uv pip install -r requirements.txt`; the converter then uses its
 standard-library parser and approved scripts need `--js-engine mock` (counter
 only) or DukPy.
 
-`tools/fetch_wbe.sh` clones the book repository into `vendor/wbe` (ignored by
+`tools/fetch_wbe.py` clones the book repository into `vendor/wbe` (ignored by
 Git) at the SHA in `vendor/WBE_PIN`. If `vendor/wbe` already exists at another
 SHA, it reports the mismatch and stops without changing anything.
 
-Check that Tk works (a small demo window opens; close it to continue):
+Check that Tk works:
 
 ```sh
-python -m tkinter  # opens a Tk window
+python -m tkinter          # a small demo window opens; close it to continue
+python tools/tk_smoke.py   # opens the counter page, clicks "Add one", checks 0 -> 1, closes
 ```
 
 ## Running the browser
@@ -85,30 +122,30 @@ digest. The browser checks the digest before running any script.
 ```sh
 python -m html598 --policy examples/policy.json examples/counter.h598  # opens a Tk window
 python -m html598 --dump --policy examples/policy.json examples/counter.h598
-shasum -a 256 examples/counter.js
+python tools/demo_setup.py   # prints the SHA-256 of examples/counter.js
 ```
 
 In the window, click **Add one**: the count goes from 0 to 1, then 2. The
 `--dump` output shows the settled page (count 0) and the line
 `<script> is displayed as text here.` as plain text. The digest printed by
-`shasum` matches `examples/policy.json`:
+`tools/demo_setup.py` matches `examples/policy.json`:
 `1505df2ecd07edc42d437d1df0b49de8f3c5d63f2436e8da832bdbd236ba4244`.
 
 To see the integrity check refuse a changed script (the page stays visible and
 the status bar shows `E_INTEGRITY`):
 
 ```sh
-rm -rf /tmp/h598-demo && mkdir -p /tmp/h598-demo
-cp -R examples /tmp/h598-demo/tampered
-printf '// changed\n' >> /tmp/h598-demo/tampered/counter.js
-python -m html598 --dump --policy examples/policy.json /tmp/h598-demo/tampered/counter.h598
+python tools/demo_setup.py   # writes demo-out/tampered/ (counter.js + one line) and demo-out/bad-policy.json
+python -m html598 --dump --policy examples/policy.json demo-out/tampered/counter.h598
 ```
+
+`demo-out/` is ignored by Git; `tools/demo_setup.py` recreates it each time.
 
 ## The converter
 
 ```sh
-python -m converter tests/legacy/ordinary_article.html -o /tmp/h598-demo/article.h598
-python -m html598 --dump /tmp/h598-demo/article.h598
+python -m converter tests/legacy/ordinary_article.html -o demo-out/article.h598
+python -m html598 --dump demo-out/article.h598
 ```
 
 `python -m converter IN -o OUT [--source-url URL] [--bundle-root DIR] [--parser auto|html5lib|stdlib] [--encoding LABEL] [--report PATH]`
@@ -140,19 +177,20 @@ into the ignored `realworld/` folder; `tools/run_corpus.py` checks them).
 
 ## Security demos
 
-Run these from the project folder after the setup above, in this order (the
-first row creates `/tmp/h598-demo`). Each command is headless.
+Run these from the project folder after the setup above and after
+`python tools/demo_setup.py`, which creates `demo-out/`. Each command is
+headless and the same on every OS.
 
 | Protection | Fixture | Command | Expected |
 |---|---|---|---|
 | Disallowed markup is a parser error | `tests/pages/unknown_element.h598` | `python -m html598 --dump tests/pages/unknown_element.h598` | exit 1; stderr `E_UNKNOWN_TAG` at line 3, column 3 |
 | Markup in text stays text | `tests/pages/literal_marker.h598` | `python -m html598 --dump tests/pages/literal_marker.h598` | exit 0; the text `<script>window.h598_marker_executed` is drawn as words, no element |
 | Hidden inputs are rejected | `tests/pages/hidden_input.h598` | `python -m html598 --dump tests/pages/hidden_input.h598` | exit 1; stderr `E_ATTR_VALUE` at line 5 |
-| Legacy active content is stripped | `tests/pages/legacy_inert_markers.html` | `python -m converter tests/pages/legacy_inert_markers.html -o /tmp/h598-demo/inert.h598` | exit 0; report has 2× `C_SCRIPT_REMOVED`, 2× `C_EVENT_ATTR_REMOVED`, 2× `C_URL_REMOVED` (executable); the output contains no `MARKER` |
-| Legacy HTTP references make no request | `tests/legacy/styles_http.html` | `python -m converter tests/legacy/styles_http.html -o /tmp/h598-demo/styles.h598` | exit 0; report has `C_URL_REMOVED` (http) and `C_COLOR_NORMALIZED`; link labels and alt text stay visible |
+| Legacy active content is stripped | `tests/pages/legacy_inert_markers.html` | `python -m converter tests/pages/legacy_inert_markers.html -o demo-out/inert.h598` | exit 0; report has 2× `C_SCRIPT_REMOVED`, 2× `C_EVENT_ATTR_REMOVED`, 2× `C_URL_REMOVED` (executable); the output contains no `MARKER` |
+| Legacy HTTP references make no request | `tests/legacy/styles_http.html` | `python -m converter tests/legacy/styles_http.html -o demo-out/styles.h598` | exit 0; report has `C_URL_REMOVED` (http) and `C_COLOR_NORMALIZED`; link labels and alt text stay visible |
 | Form grants bind one form and its fields | `tests/pages/request_forms.h598` with `tests/pages/request_forms_policy.json` | `python -m unittest tests.test_broker.FormBinding tests.test_broker.FormResponses -v` | `OK`: one approved POST with the seeded cookie; `DENY_FORM_BINDING`, `DENY_NO_GRANT`, `DENY_FIELDS`, `DENY_REDIRECT` send nothing (simulated HTTPS, no sockets) |
-| A changed approved script never runs | `examples/counter.js` | `python -m html598 --dump --policy examples/policy.json /tmp/h598-demo/tampered/counter.h598` (after the tamper commands above) | exit 0; stderr `E_INTEGRITY`; the page shows count 0 |
-| An invalid policy stops the browser | inline | `printf '{"version": 2, "documents": []}' > /tmp/h598-demo/bad-policy.json` then `python -m html598 --dump --policy /tmp/h598-demo/bad-policy.json tests/pages/minimal.h598` | exit 2; stderr `E_POLICY_VALUE at $.version`; nothing printed on stdout |
+| A changed approved script never runs | `examples/counter.js` | `python -m html598 --dump --policy examples/policy.json demo-out/tampered/counter.h598` (after `python tools/demo_setup.py`) | exit 0; stderr `E_INTEGRITY`; the page shows count 0 |
+| An invalid policy stops the browser | `demo-out/bad-policy.json` (from `tools/demo_setup.py`) | `python -m html598 --dump --policy demo-out/bad-policy.json tests/pages/minimal.h598` | exit 2; stderr `E_POLICY_VALUE at $.version`; nothing printed on stdout |
 | No network without `--network` | — | `python -m html598 --dump https://example.org/` | exit 1; stderr `DENY_NETWORK_DISABLED` |
 
 With `--network`, the browser checks the media type of network documents. An
@@ -164,6 +202,18 @@ python -m html598 --network --dump https://example.org/  # live network
 ```
 
 Expected: exit 1, stderr `E_MEDIA_TYPE` with "Convert it with: python -m converter".
+
+## Platforms
+
+| OS | Status |
+|---|---|
+| macOS | Verified on a fresh copy: full suite and `tools/tk_smoke.py` (see `docs/PLATFORMS.md`). |
+| Linux | Verified on a fresh copy in an Ubuntu 24.04 container (aarch64); x86_64 NOT VERIFIED until the `ubuntu-latest` CI job passes. |
+| Windows | NOT VERIFIED until the `windows-latest` CI job passes. Local files are opened by `html598/winfs.py` (Decision Q178). |
+
+`.github/workflows/ci.yml` runs the setup steps above, the full suite and
+`tools/tk_smoke.py` on Windows, Linux and macOS for every push. Each run
+uploads its test log.
 
 ## Tests
 

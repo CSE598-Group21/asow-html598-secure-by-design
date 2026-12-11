@@ -105,22 +105,22 @@ class _FixedTransport:
 def hashing_case():
     s = Session(policy=load_policy(os.path.join(EXAMPLES, "policy.json"), EXAMPLES),
                 bundle_root=EXAMPLES, network=False, js_engine="mock",
-                transport=RecordingTransport(), stderr=open(os.devnull, "w"))
+                transport=RecordingTransport(), stderr=open(os.devnull, "w", encoding="utf-8", newline=""))
     s.open(os.path.join(EXAMPLES, "counter.h598"))
     runtime = s.current.runtime
     size = sum(len(read(os.path.join(EXAMPLES, sc.asset))) for sc in s.current.entry.scripts)
-    return runtime._read_all, size
+    return runtime._read_all, size, s
 
 
 def authorization_case():
     url = "https://comments.example/request_forms.h598"
     t = RecordingTransport({("GET", url): _http(read(os.path.join(PAGES, "request_forms.h598")))})
     s = Session(policy=load_policy(os.path.join(PAGES, "request_forms_policy.json")),
-                transport=t, network=True, jar=CookieJar(), stderr=open(os.devnull, "w"))
+                transport=t, network=True, jar=CookieJar(), stderr=open(os.devnull, "w", encoding="utf-8", newline=""))
     s.open(url)
     doc = s.current
     form = doc.root.ids["comment-form"]
-    broker = Broker(_FixedTransport(), CookieJar(), network=True, stderr=open(os.devnull, "w"))
+    broker = Broker(_FixedTransport(), CookieJar(), network=True, stderr=open(os.devnull, "w", encoding="utf-8", newline=""))
 
     def run():
         status = broker.submit_form(doc, form, {"comment": "benchmark"}, Activation())
@@ -207,13 +207,14 @@ def main():
     if not args.no_snapshot and os.path.exists(SNAPSHOT):
         cases.append(page_case("snapshot: realworld/02-wikipedia-browser.html (optional)",
                                read(SNAPSHOT), args.runs))
-    read_all, script_bytes = hashing_case()
+    read_all, script_bytes, hash_session = hashing_case()
     shared = {
         "hashing": (timed(read_all, args.runs),
                     f"approved scripts of examples/counter.h598 ({script_bytes} bytes)"),
         "authorization": (timed(authorization_case(), args.runs),
                           "comment-form grant in tests/pages/request_forms.h598"),
     }
+    hash_session.close()                          # Q178: release the bundle folder
     text = render(cases, shared, args.runs, script_bytes, copies)
     with open(args.out, "w", encoding="utf-8") as f:
         f.write(text)

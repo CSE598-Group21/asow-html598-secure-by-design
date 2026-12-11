@@ -52,6 +52,7 @@ STAGES = [
     ("Stage 8: limits and diagnostics (§10, §14 scenario 10)",
      ["test_limits", "test_diagnostics"]),
     ("Stage 9: setup files and tools (Q169, Q170, Q172)", ["test_setup_files"]),
+    ("Stage 9: Windows, Linux and macOS portability (Q178-Q182)", ["test_portability"]),
 ]
 STAGE1_MODULES = ["test_stage1_upstream", "test_stage1_pipeline", "test_stage1_tk_window"]
 
@@ -99,9 +100,10 @@ def _has(path, text):
 
 CHECKLIST = [
     ("Required layout: " + ", ".join(f"`{p}`" for p in LAYOUT) + " (`vendor/wbe/` is fetched "
-     "by `tools/fetch_wbe.sh`, Q169)", "files in the repository",
+     "by `tools/fetch_wbe.py`, Q169, Q180)", "files in the repository",
      lambda c: "PASS" if all(os.path.exists(os.path.join(ROOT, p)) for p in LAYOUT) else "FAIL"),
-    ("`python -m unittest discover -v` with 0 failures, 0 errors, 0 skips",
+    ("`python -m unittest discover -v` with 0 failures, 0 errors, and no skips other than "
+     "the platform-specific ones in `docs/PLATFORMS.md` (Q181)",
      "the stage sections above; `docs/FINAL_RUN.txt`",
      lambda c: "PASS" if c["ok"] and c["skips"] == 0 else "FAIL"),
     ("Coverage report for `html598/` and `converter/` with uncovered lines justified "
@@ -126,9 +128,21 @@ CHECKLIST = [
 ]
 
 
-def _checklist(status, ok):
+# Skips allowed by docs/PLATFORMS.md (Q181): each must start with one of these.
+PLATFORM_SKIPS = ("Windows junctions and handle sharing rules exist only on Windows",
+                  "Windows has no FIFOs",
+                  "Windows refused to create a symlink")
+
+
+def unexpected_skips(reasons):
+    """Skip reasons (test id -> reason) that are not documented platform skips."""
+    return sorted(t for t, why in reasons.items() if not why.startswith(PLATFORM_SKIPS))
+
+
+def _checklist(status, ok, skip_reasons=None):
     rows = [line.split(" | ") for line in _read(CORPUS).splitlines() if re.match(r"\| \d\d-", line)]
-    ctx = {"ok": ok, "skips": sum(v == "SKIP" for v in status.values()),
+    reasons = skip_reasons or {t: "" for t, v in status.items() if v == "SKIP"}
+    ctx = {"ok": ok, "skips": len(unexpected_skips(reasons)),
            "corpus": (len({r[0] for r in rows}), sum(r[5].strip() == "PASS" for r in rows),
                       len(rows))}
     lines = ["## Final acceptance checklist (Stage 9)", "",
@@ -226,7 +240,7 @@ def _limits(status):
     return "\n".join(lines) + "\n"
 
 
-def render(status, total, stage, ok=True):
+def render(status, total, stage, ok=True, skip_reasons=None):
     """Build the matrix text. status maps 'module.Class.test' to PASS/FAIL/SKIP."""
     head = _stage1(status)
     head = re.sub(r"Stage \d: \d+ tests, (OK|FAILED)\)\.",
@@ -240,7 +254,7 @@ def render(status, total, stage, ok=True):
                  "| Spec § / decision | Requirement | Check | Status |\n|---|---|---|---|\n"
                  + _corpus_row() + "\n")
     parts.append("\n" + _limits(status))
-    parts.append("\n" + _checklist(status, ok))
+    parts.append("\n" + _checklist(status, ok, skip_reasons))
     parts.append("\n## Manual checks\n\n| Spec § / decision | Check | Test | Status |\n|---|---|---|---|\n"
                  + "\n".join(f"| {s} | {c} | {how} | NOT VERIFIED |" for s, c, how in MANUAL) + "\n")
     return "".join(parts)
@@ -279,9 +293,12 @@ def run_suite():
     status = {t.id().split(".", 1)[1]: "PASS" for t in _flatten(_discover())}
     for test, _ in result.failures + result.errors:
         status[test.id().split(" ")[0].split(".", 1)[1]] = "FAIL"
-    for test, _ in result.skipped:
-        status[test.id().split(".", 1)[1]] = "SKIP"
-    return status, result
+    reasons = {}
+    for test, why in result.skipped:
+        tid = test.id().split(" ")[0].split(".", 1)[1]
+        status[tid] = "SKIP"
+        reasons[tid] = why
+    return status, result, reasons
 
 
 def main():
@@ -289,8 +306,8 @@ def main():
     p.add_argument("--stage", type=int, required=True, help="stage number for the header line")
     args = p.parse_args()
     os.chdir(ROOT)
-    status, result = run_suite()
-    text = render(status, result.testsRun, args.stage, result.wasSuccessful())
+    status, result, reasons = run_suite()
+    text = render(status, result.testsRun, args.stage, result.wasSuccessful(), reasons)
     with open(MATRIX, "w", encoding="utf-8") as f:
         f.write(text)
     counts = {k: sum(v == k for v in status.values()) for k in ("PASS", "FAIL", "SKIP")}
@@ -298,7 +315,9 @@ def main():
     missing = sorted(set(status) - set(row_ids(text)))
     print(f"wrote tests/TRACEABILITY.md: {result.testsRun} tests run, {counts}, "
           f"{len(row_ids(text))} test rows, {uncited} uncited, unmapped tests: {missing}")
-    return 0 if result.wasSuccessful() and not missing and not uncited else 1
+    bad_skips = unexpected_skips(reasons)
+    print(f"skips: {len(reasons)} platform-specific, unexpected: {bad_skips}")
+    return 0 if result.wasSuccessful() and not missing and not uncited and not bad_skips else 1
 
 
 if __name__ == "__main__":
