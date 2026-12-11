@@ -110,6 +110,22 @@ class Expiry(Base):
         (cookie,) = self.jar.cookies(A)
         self.assertEqual(cookie.expires, self.clock.t + limits.COOKIE_MAX_AGE_SECONDS)
 
+    # R9-21: leading zeros do not count toward the digit bound. A zero-padded
+    # 0 deletes the cookie as Max-Age=0 does (a server ending a session), and
+    # a zero-padded small value keeps its value, even past int()'s limit.
+    def test_zero_padded_max_age(self):
+        for zeros in ("0" * 13, "-" + "0" * 13, "0" * 4000):
+            with self.subTest(value=zeros[:16], length=len(zeros)):
+                self.store("sid=1")
+                self.assertEqual(self.header(), "sid=1")
+                self.store("sid=1; Max-Age=" + zeros)
+                self.assertIsNone(self.header())
+        for padded in ("0" * 13 + "60", "0" * 4000 + "60"):
+            with self.subTest(length=len(padded)):
+                self.store("sid=1; Max-Age=" + padded)
+                (cookie,) = self.jar.cookies(A)
+                self.assertEqual(cookie.expires, self.clock.t + 60)
+
     def test_max_age_at_and_over_cap(self):
         cap = limits.COOKIE_MAX_AGE_SECONDS
         self.store(f"a=1; Max-Age={cap}", f"b=1; Max-Age={cap + 1}")

@@ -32,6 +32,7 @@ measurement is lost.
 | After Q178-Q182 (Windows support), macOS run | 614 OK (6 Windows-only skips) | 3,894 / 4,143 = 93.99% | 1,456 / 1,574 = 92.50% (78 partial) | 93.58% |
 | After the R9-18 review fixes, macOS run | 625 OK (6 Windows-only skips) | 3,926 / 4,173 = 94.08% | 1,472 / 1,588 = 92.70% (76 partial) | 93.70% |
 | After the R9-20 review fixes and Q183, macOS run | 634 OK (6 Windows-only skips) | 3,935 / 4,183 = 94.07% | 1,478 / 1,594 = 92.72% (76 partial) | 93.70% |
+| After the R9-21 cookie fix, macOS run | 635 OK (6 Windows-only skips) | 3,936 / 4,184 = 94.07% | 1,478 / 1,594 = 92.72% (76 partial) | 93.70% |
 
 Changes between the runs:
 
@@ -78,7 +79,7 @@ html598/broker.py          239      2     70      0    99%   278-279
 html598/browser.py         204     17     74     12    88%   66, 70, 74->76, 79, 85->88, 89-90, 103-104, 107->111, 141-144, 165->exit, 187, 205, 206->exit, 215->219, 243, 248-250, 254
 html598/bundle.py           95     19     32      4    80%   40-44, 55-57, 78, 97, 129-138
 html598/controls.py         61      0     26      0   100%
-html598/cookies.py         124      1     64      1    99%   66
+html598/cookies.py         125      1     64      1    99%   66
 html598/diagnostics.py      24      0      6      0   100%
 html598/http.py            292     18     92      2    94%   112-113, 123, 278-283, 337, 346-349, 366, 368, 371-372
 html598/ids.py               4      0      0      0   100%
@@ -100,7 +101,7 @@ html598/viewport.py          5      0      0      0   100%
 html598/wbe.py              16      1      4      1    90%   19
 html598/winfs.py           137    100     20      0    24%   42-43, 55-102, 127, 131-136, 140-146, 151-167, 171-173, 179-186, 190, 196-228
 --------------------------------------------------------------------
-TOTAL                     4183    248   1594     76    94%
+TOTAL                     4184    248   1594     76    94%
 ```
 
 ## Gap table

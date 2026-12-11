@@ -1,7 +1,7 @@
 # Traceability matrix
 
 Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
-(`.venv/bin/python -m unittest discover -v`, Stage 9: 634 tests, OK).
+(`.venv/bin/python -m unittest discover -v`, Stage 9: 635 tests, OK).
 
 | Spec § | Requirement (quoted) | Test | Status |
 |--------|----------------------|------|--------|
@@ -335,8 +335,9 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | §8 | §8 "honors a valid Max-Age ahead of a valid Expires" | test_cookies.Expiry.test_max_age_over_expires | PASS |
 | R9-2 | Review finding (R9-20), RFC 6265bis "cap at 400 days": a Max-Age of any length is bounded before the expiry is computed, so a 4,000-digit value in a field that fits the 4 KiB cap stores a capped cookie instead of raising OverflowError; a long negative value deletes. | test_cookies.Expiry.test_huge_max_age_capped | PASS |
 | R9-2 | R9-20: the digit bound comes before int(), so a Max-Age longer than int()'s 4,300-digit limit is capped too (the field cap is raised here only to let such a value through). | test_cookies.Expiry.test_max_age_digit_bound_before_int | PASS |
-| R9-2 | R9-20: the digit bound comes before int(), so a Max-Age longer than int()'s 4,300-digit limit is capped too (the field cap is raised here only to let such a value through). | test_cookies.Expiry.test_max_age_at_and_over_cap | PASS |
-| R9-2 | R9-20: the digit bound comes before int(), so a Max-Age longer than int()'s 4,300-digit limit is capped too (the field cap is raised here only to let such a value through). | test_cookies.Expiry.test_expires_used_when_max_age_invalid | PASS |
+| R9-2 | R9-21: leading zeros do not count toward the digit bound. A zero-padded 0 deletes the cookie as Max-Age=0 does (a server ending a session), and a zero-padded small value keeps its value, even past int()'s limit. | test_cookies.Expiry.test_zero_padded_max_age | PASS |
+| R9-2 | R9-21: leading zeros do not count toward the digit bound. A zero-padded 0 deletes the cookie as Max-Age=0 does (a server ending a session), and a zero-padded small value keeps its value, even past int()'s limit. | test_cookies.Expiry.test_max_age_at_and_over_cap | PASS |
+| R9-2 | R9-21: leading zeros do not count toward the digit bound. A zero-padded 0 deletes the cookie as Max-Age=0 does (a server ending a session), and a zero-padded small value keeps its value, even past int()'s limit. | test_cookies.Expiry.test_expires_used_when_max_age_invalid | PASS |
 | §8 | §8 "keeps a cookie for the browser session when neither is valid" | test_cookies.Expiry.test_session_cookie_when_neither_valid | PASS |
 | Q30 | Q30: Max-Age <= 0 deletes; a past Expires deletes. | test_cookies.Expiry.test_delete | PASS |
 | §8 | §8 "An elapsed expiry removes the cookie." | test_cookies.Expiry.test_elapsed_expiry_removes | PASS |

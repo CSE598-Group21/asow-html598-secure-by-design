@@ -1,5 +1,5 @@
 HTML 5.98 final test run
-Date (UTC): 2026-12-11 09:15:25
+Date (UTC): 2026-12-11 09:40:23
 Command: .venv/bin/python -m unittest discover -v
 Python: 3.12.13
 Tk: 9.0 9.0.3
@@ -171,6 +171,7 @@ test_max_age_digit_bound_before_int (tests.test_cookies.Expiry.test_max_age_digi
 test_max_age_over_expires (tests.test_cookies.Expiry.test_max_age_over_expires) ... ok
 test_max_age_syntax (tests.test_cookies.Expiry.test_max_age_syntax) ... ok
 test_session_cookie_when_neither_valid (tests.test_cookies.Expiry.test_session_cookie_when_neither_valid) ... ok
+test_zero_padded_max_age (tests.test_cookies.Expiry.test_zero_padded_max_age) ... ok
 test_attributes_ignored (tests.test_cookies.Parsing.test_attributes_ignored) ... ok
 test_field_cap (tests.test_cookies.Parsing.test_field_cap) ... ok
 test_invalid_names_and_values_ignored (tests.test_cookies.Parsing.test_invalid_names_and_values_ignored) ... ok
@@ -322,7 +323,7 @@ test_interim_headers_not_acted_on (tests.test_http.InterimResponses.test_interim
 test_interim_responses_then_200 (tests.test_http.InterimResponses.test_interim_responses_then_200) ... ok
 test_malformed_interim_rejected (tests.test_http.InterimResponses.test_malformed_interim_rejected) ... ok
 test_one_deadline_across_interim_responses (tests.test_http.InterimResponses.test_one_deadline_across_interim_responses) ... ok
-test_101_closes_connection (tests.test_http.LiveTransportChecks.test_101_closes_connection) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/traceback.py:241: ResourceWarning: unclosed <ssl.SSLSocket fd=6, family=2, type=1, proto=0, laddr=('127.0.0.1', 58945), raddr=('127.0.0.1', 58944)>
+test_101_closes_connection (tests.test_http.LiveTransportChecks.test_101_closes_connection) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/traceback.py:241: ResourceWarning: unclosed <ssl.SSLSocket fd=6, family=2, type=1, proto=0, laddr=('127.0.0.1', 59638), raddr=('127.0.0.1', 59637)>
   tb.tb_frame.clear()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -333,11 +334,11 @@ test_non_public_address_denied (tests.test_http.LiveTransportChecks.test_non_pub
 test_outstanding_dns_is_bounded (tests.test_http.LiveTransportChecks.test_outstanding_dns_is_bounded) ... ok
 test_slow_dns_times_out_and_is_discarded (tests.test_http.LiveTransportChecks.test_slow_dns_times_out_and_is_discarded) ... ok
 test_slow_drip_hits_overall_deadline (tests.test_http.LiveTransportChecks.test_slow_drip_hits_overall_deadline) ... ok
-test_tls_request_with_hostname_verification (tests.test_http.LiveTransportChecks.test_tls_request_with_hostname_verification) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_http.py:299: ResourceWarning: unclosed <ssl.SSLSocket fd=9, family=2, type=1, proto=0, laddr=('127.0.0.1', 58962), raddr=('127.0.0.1', 58961)>
+test_tls_request_with_hostname_verification (tests.test_http.LiveTransportChecks.test_tls_request_with_hostname_verification) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_http.py:299: ResourceWarning: unclosed <ssl.SSLSocket fd=9, family=2, type=1, proto=0, laddr=('127.0.0.1', 59647), raddr=('127.0.0.1', 59646)>
   r = self.transport().send(Request("GET", f"https://test.example:{s.port}/p", [], b"",
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
-test_transport_reasons_are_browser_owned (tests.test_http.LiveTransportChecks.test_transport_reasons_are_browser_owned) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_http.py:392: ResourceWarning: unclosed <ssl.SSLSocket fd=9, family=2, type=1, proto=0, laddr=('127.0.0.1', 58966), raddr=('127.0.0.1', 58965)>
+test_transport_reasons_are_browser_owned (tests.test_http.LiveTransportChecks.test_transport_reasons_are_browser_owned) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_http.py:392: ResourceWarning: unclosed <ssl.SSLSocket fd=9, family=2, type=1, proto=0, laddr=('127.0.0.1', 59651), raddr=('127.0.0.1', 59650)>
   with self.assertRaises(HTTPError) as ctx:
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -361,10 +362,10 @@ test_pending_then_complete (tests.test_images.BrokerInterface.test_pending_then_
 test_queued_requests_reserve_budget (tests.test_images.BrokerInterface.test_queued_requests_reserve_budget) ... ok
 test_remaining_budget_bounds_limit (tests.test_images.BrokerInterface.test_remaining_budget_bounds_limit) ... ok
 test_reservation_reconciled_on_failure (tests.test_images.BrokerInterface.test_reservation_reconciled_on_failure) ... ok
-test_decoded_pixel_budget (tests.test_images.Budget.test_decoded_pixel_budget) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py:2217: ResourceWarning: unclosed <ssl.SSLSocket fd=6, family=2, type=1, proto=0, laddr=('127.0.0.1', 58949), raddr=('127.0.0.1', 58948)>
+test_decoded_pixel_budget (tests.test_images.Budget.test_decoded_pixel_budget) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py:2217: ResourceWarning: unclosed <ssl.SSLSocket fd=6, family=2, type=1, proto=0, laddr=('127.0.0.1', 59642), raddr=('127.0.0.1', 59641)>
   def __init__(self, name, parent):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py:2217: ResourceWarning: unclosed <ssl.SSLSocket fd=7, family=2, type=1, proto=0, laddr=('127.0.0.1', 58956), raddr=('127.0.0.1', 58955)>
+/Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py:2217: ResourceWarning: unclosed <ssl.SSLSocket fd=7, family=2, type=1, proto=0, laddr=('127.0.0.1', 59645), raddr=('127.0.0.1', 59644)>
   def __init__(self, name, parent):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -380,7 +381,7 @@ test_formats (tests.test_images.Decoder.test_formats) ... ok
 test_header_checked_before_pixels_load (tests.test_images.Decoder.test_header_checked_before_pixels_load) ... ok
 test_missing_source (tests.test_images.Decoder.test_missing_source) ... ok
 test_payload_at_and_over_limit (tests.test_images.Decoder.test_payload_at_and_over_limit) ... ok
-test_pixel_limit (tests.test_images.Decoder.test_pixel_limit) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/threading.py:1012: ResourceWarning: unclosed <ssl.SSLSocket fd=8, family=2, type=1, proto=0, laddr=('127.0.0.1', 58955)>
+test_pixel_limit (tests.test_images.Decoder.test_pixel_limit) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/threading.py:1012: ResourceWarning: unclosed <ssl.SSLSocket fd=8, family=2, type=1, proto=0, laddr=('127.0.0.1', 59644)>
   self._target(*self._args, **self._kwargs)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -818,6 +819,6 @@ test_relative_without_base_rejected (tests.test_url.Resolution.test_relative_wit
 test_resolved_url_validated (tests.test_url.Resolution.test_resolved_url_validated) ... ok
 
 ----------------------------------------------------------------------
-Ran 634 tests in 16.848s
+Ran 635 tests in 16.772s
 
 OK (skipped=6)
