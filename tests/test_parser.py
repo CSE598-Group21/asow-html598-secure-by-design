@@ -351,6 +351,15 @@ class Styles(Base):
             "font-size": "12px", "font-weight": "bold", "font-style": "italic",
             "text-align": "center", "margin": "0px", "padding": "256px"})
 
+    # Review finding 1 (R9-18): px values are bounded by digit count before
+    # int(), so an overlong value is E_STYLE, not an uncaught ValueError.
+    def test_overlong_px_value_is_style_error(self):
+        for prop in ("font-size", "margin", "padding"):
+            for digits in ("9" * 5000, "9" * 4300, "10000", "00012"):
+                with self.subTest(prop=prop, digits=len(digits)):
+                    self.code(self.style(f"{prop}: {digits}px"), "E_STYLE")
+        self.ok(self.style("font-size: 128px; margin: 256px; padding: 0px"))
+
     # Q60: color:#000000 (no space) is allowed; empty and whitespace-only
     # style values are rejected.
     def test_spacing_and_empty_style(self):

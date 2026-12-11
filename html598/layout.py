@@ -271,6 +271,7 @@ class _Line:
     items: list = field(default_factory=list)   # (x, item)
     min_height: float = 0
     pads: dict = field(default_factory=dict)    # owner id -> [start, end]
+    markers: list = field(default_factory=list)  # R9-18: IDs of empty inline elements
 
 
 class _Inline:
@@ -286,6 +287,7 @@ class _Inline:
         self.cursor = x
         self.pending_space = None
         self.owners = []
+        self.placed = 0                 # items placed so far (R9-18)
 
     @property
     def line(self):
@@ -320,6 +322,13 @@ class _Inline:
         item.owners = tuple(self.owners)
         self.line.items.append((self.cursor, item))
         self.cursor += item.width
+        self.placed += 1
+
+    def marker(self, element_id):
+        """R9-18: record a scroll target for an empty inline element (for
+        example a converted <a name="..."></a>). It is not an item, so it
+        draws nothing and changes no spacing, wrapping, or click region."""
+        self.line.markers.append(element_id)
 
     def word(self, text, style):
         size = style["size"]
@@ -369,7 +378,10 @@ class _Inline:
         lines = self.lines
         while lines and not lines[-1].items and not lines[-1].min_height and len(lines) > 1:
             lines = lines[:-1]
+        positions = self.ctx.positions
         for line in lines:
+            for element_id in line.markers:          # R9-18: top of the line
+                positions.setdefault(element_id, _r(top))
             if not line.items and not line.min_height:
                 continue
             height = max([it.height for _, it in line.items] + [line.min_height])
@@ -379,7 +391,6 @@ class _Inline:
                 gap = self.width - (right - self.x0)
                 shift = gap / 2 if self.align == "center" else gap
             placed = [(x + shift, top + height - it.height, it) for x, it in line.items]
-            positions = self.ctx.positions
             for x, iy, it in placed:
                 for n in [o.node for o in it.owners] + [it.node]:
                     if n is not None and "id" in n.attributes:
@@ -389,6 +400,9 @@ class _Inline:
                 out.extend(it.emit(x, iy))
             self._decorations(line, placed, shift, out, before=False)
             top += height
+        for line in self.lines[len(lines):]:            # trimmed trailing empty lines
+            for element_id in line.markers:
+                positions.setdefault(element_id, _r(top))
         return top - y
 
     def _decorations(self, line, placed, shift, out, before):
@@ -606,8 +620,11 @@ class _Layout:
             m, p, bg = box_of(node, s)
             owner = _Owner(node, p[3], bg, s["color"] if tag == "a" else None, s["size"])
             flow.start(owner, m[3])
+            before = flow.placed
             for child in node.children:
                 self.inline_node(child, s, flow, pre, state)
+            if flow.placed == before and "id" in node.attributes:
+                flow.marker(node.attributes["id"])     # R9-18: empty, but a link target
             flow.end(owner, m[1])
 
     def text(self, text, style, flow, pre, state):

@@ -11,8 +11,8 @@ is recorded separately.
 
 | OS | Version tested | Python / Tk | Tests | Skips | Tk smoke test (local page, counter click) | Status |
 |----|----------------|-------------|-------|-------|-------------------------------------------|--------|
-| macOS | macOS 26.7.1 (25G241), arm64 | CPython 3.12.13 / Tk 9.0.3 | 614, OK | 6 (Windows-only tests) | PASS: `counter.h598` read from the bundle; count 0 → 1 | Verified (fresh copy) |
-| Linux | Ubuntu 24.04.5 LTS in Docker (kernel 6.12.54-linuxkit, aarch64), `xvfb-run` display | CPython 3.12.13 / Tk 9.0.4 | 614, OK | 6 (Windows-only tests) | PASS: `counter.h598` read from the bundle; count 0 → 1 | Verified (fresh copy, container); x86-64 verified in CI (`ab001ad`) |
+| macOS | macOS 26.7.1 (25G241), arm64 | CPython 3.12.13 / Tk 9.0.3 | 625, OK | 6 (Windows-only tests) | PASS: `counter.h598` read from the bundle; count 0 → 1 | Verified (fresh copy) |
+| Linux | Ubuntu 24.04.5 LTS in Docker (kernel 6.12.54-linuxkit, aarch64), `xvfb-run` display | CPython 3.12.13 / Tk 9.0.4 | 625, OK | 6 (Windows-only tests) | PASS: `counter.h598` read from the bundle; count 0 → 1 | Verified (fresh copy, container); x86-64 verified in CI (`ab001ad`) |
 | Windows | not run locally (no Windows machine here) | — | — | — | — | Verified in CI only (run 48694770595, below) |
 
 ## GitHub Actions
@@ -27,7 +27,9 @@ is recorded separately.
 | same | `5f41159` | macos-latest | macOS 26.7.2, arm64 | 3.12.13 / 9.0.4 | PASS: 614 tests, 0 failures or errors, 6 skips (`WindowsLinks`); `[broker] script allowed OK`; Tk smoke test 0 → 1 |
 
 Windows, Linux x86-64 and macOS are verified by run 48694770595 on commit
-`5f41159`. On Windows, uv's Python 3.12.13 ships Tk 8.6.12 (Tk 9.0.4 on the
+`5f41159`. The review fixes made after that commit (R9-18) are verified locally on macOS
+and Ubuntu ARM64 (625 tests) and remain NOT VERIFIED on Windows until their CI
+run passes. On Windows, uv's Python 3.12.13 ships Tk 8.6.12 (Tk 9.0.4 on the
 other two); Tk 8.6 has no `<TouchpadScroll>` event, so the browser skips that
 binding there and scrolls with the mouse-wheel events.
 

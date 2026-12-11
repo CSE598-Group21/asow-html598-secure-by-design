@@ -1,7 +1,7 @@
 # Traceability matrix
 
 Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
-(`.venv/bin/python -m unittest discover -v`, Stage 9: 614 tests, OK).
+(`.venv/bin/python -m unittest discover -v`, Stage 9: 625 tests, OK).
 
 | Spec § | Requirement (quoted) | Test | Status |
 |--------|----------------------|------|--------|
@@ -71,6 +71,7 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | Q63 | Q63: when present, name follows the id/cap syntax and 64-character limit. The attribute remains optional. | test_parser.Attributes.test_name_syntax | PASS |
 | §7 | §7 "class is reserved for future styling. The prototype ignores it." | test_parser.Attributes.test_class_accepts_any_text | PASS |
 | Q19, Q20, §7 | §7 "style accepts color, background-color, font-size, font-weight, font-style, text-align, margin, and padding." Q19, Q20. | test_parser.Styles.test_each_property_accepted | PASS |
+| R9-1 | Review finding 1 (R9-18): px values are bounded by digit count before int(), so an overlong value is E_STYLE, not an uncaught ValueError. | test_parser.Styles.test_overlong_px_value_is_style_error | PASS |
 | Q60 | Q60: color:#000000 (no space) is allowed; empty and whitespace-only style values are rejected. | test_parser.Styles.test_spacing_and_empty_style | PASS |
 | Q20 | Q20: optional trailing ";". | test_parser.Styles.test_trailing_semicolon_optional | PASS |
 | §7 | §7 "normal or bold for weight, normal or italic for style, and left, center, or right for alignment." | test_parser.Styles.test_keyword_values | PASS |
@@ -166,6 +167,9 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | Q130 | Q130: link hit boxes in Page.links, not drawing commands. | test_render.HitRegions.test_link_hits_per_line_and_images | PASS |
 | Q88 | Q88: label hit boxes, so a click focuses the for control. | test_render.HitRegions.test_label_hits | PASS |
 | Q125, Q127 | Q125/Q127: element positions for fragment scrolling. | test_render.HitRegions.test_positions | PASS |
+| Q125, Q127, R9-1 | Review finding 4 (R9-18), Q125/Q127: an empty inline element with an ID (a converted <a name="..."></a>) still gets a scroll position: the top of the line it sits on. Nothing is drawn for it. | test_render.HitRegions.test_empty_inline_element_position | PASS |
+| R9-1 | R9-18: an empty ID element on a trailing line (after a final <br />) still gets a position: the bottom of the paragraph's text. | test_render.HitRegions.test_empty_inline_element_after_final_break | PASS |
+| R9-1 | R9-18: an empty link keeps its target position but no click region. | test_render.HitRegions.test_empty_link_position_without_hit_region | PASS |
 | §11 | §11 renderer features together; tests/pages/stage3_demo.h598 is the manual Tk check page for Stage 3. | test_render.DemoPage.test_demo_page_lays_out | PASS |
 | Q91 | Q91: --dump prints every command kind, with no password value. | test_render.Dump.test_dump_kinds | PASS |
 | §10 | §10 limits; confirmed units: 2 MiB = 2,097,152 bytes, 8 million = 8,000,000 pixels, 16 MiB = 16,777,216 bytes, 24 million = 24,000,000. | test_images.Limits.test_units | PASS |
@@ -190,6 +194,8 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | §11 | §11 "reuses bounded image results by canonical URL or resolved bundle path": distinct spellings with one key are one attempt. | test_images.BrokerInterface.test_key_for | PASS |
 | §11 | §11 "reuses bounded image results by canonical URL or resolved bundle path": distinct spellings with one key are one attempt. | test_images.BrokerInterface.test_key_failure_counts_as_attempt | PASS |
 | Q124 | Q124: network images load in the background; the store reports pending, then complete() applies the result. | test_images.BrokerInterface.test_pending_then_complete | PASS |
+| R9-1, §10 | Review finding 3 (R9-18), §10 "16 MiB of image payload ... per navigation": a queued background request reserves its byte limit when it is queued, so queued requests can never together exceed the budget; the reservation is replaced by the bytes actually read when the result arrives. | test_images.BrokerInterface.test_queued_requests_reserve_budget | PASS |
+| R9-1 | R9-18: a failed or rejected background result releases its reservation and only the bytes it read count; a stale result changes nothing. | test_images.BrokerInterface.test_reservation_reconciled_on_failure | PASS |
 | Q79 | Q79: final bitmap dimensions checked before resizing or creating a Tk image: either side > 4,096 or > 8,000,000 pixels uses the fallback. | test_images.DisplayBitmaps.test_final_bitmap_limits | PASS |
 | Q82 | Q82: scaled images are reused by source and target size. | test_images.DisplayBitmaps.test_reuse_by_source_and_size | PASS |
 | Q82 | Q82: retained display bitmaps capped at 24,000,000 pixels. | test_images.DisplayBitmaps.test_display_pixel_cap | PASS |
@@ -269,7 +275,8 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | Q102, §6 | §6 "cross-origin grants that request credentials"; Q102. | test_policy.Credentials.test_same_origin_with_equivalent_spelling | PASS |
 | Q24 | Q24: same-origin on a bundle document grant is an install error. | test_policy.Credentials.test_bundle_document_credentials | PASS |
 | Q103 | Q103: bundleDocument path rules. | test_policy.BundlePaths.test_bundle_document_path_rules | PASS |
-| Q103 | Q103: bundleDocument path rules. | test_policy.BundlePaths.test_bundle_document_normalized | PASS |
+| R9-1 | Review finding 6 (R9-18): an escaped lone surrogate in a policy path is E_POLICY_PATH, not an uncaught UnicodeEncodeError. | test_policy.BundlePaths.test_lone_surrogate_paths_rejected | PASS |
+| R9-1 | Review finding 6 (R9-18): an escaped lone surrogate in a policy path is E_POLICY_PATH, not an uncaught UnicodeEncodeError. | test_policy.BundlePaths.test_bundle_document_normalized | PASS |
 | Q103, Q26 | Q26/Q103: asset rules; relative to the document's folder; ".." only when the target stays inside the bundle. | test_policy.BundlePaths.test_asset_path_rules | PASS |
 | Q103, Q26 | Q26/Q103: asset rules; relative to the document's folder; ".." only when the target stays inside the bundle. | test_policy.BundlePaths.test_asset_relative_to_document_folder | PASS |
 | Q104, §8 | §8 "resolves each path, including symlinks, and rejects targets outside the selected bundle"; Q104: existing ancestors and symlinks resolved even when the final file is missing. | test_policy.BundlePaths.test_symlinks_escaping_root | PASS |
@@ -296,6 +303,8 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | Q111 | Q111: Content-Length, chunked, or read-until-close. | test_http.ResponseFraming.test_read_until_close | PASS |
 | Q111 | Q111: Content-Length, chunked, or read-until-close. | test_http.ResponseFraming.test_headers_only | PASS |
 | Q111 | Q111 changed: reject malformed framing, including both Transfer-Encoding and Content-Length. | test_http.ResponseFraming.test_malformed_framing | PASS |
+| Q161, R9-1 | Review finding 5 (R9-18), Q161: a chunk-size or trailer line longer than 4,096 bytes is rejected even when its CRLF arrives in the same read. | test_http.ResponseFraming.test_chunk_line_cap_applies_to_complete_lines | PASS |
+| R9-1 | R9-18: a Content-Length with more digits than int() accepts is a framing error, not an uncaught ValueError. | test_http.ResponseFraming.test_overlong_content_length | PASS |
 | Q111 | Q111 changed: reject other content encodings before reading a body. | test_http.ResponseFraming.test_content_encoding | PASS |
 | Q114 | Q114 changed: 64 KiB cap for the status line and headers combined. | test_http.ResponseFraming.test_header_cap | PASS |
 | Q32 | Q32/R2: bounded body reads; the extra byte read to detect oversize counts; a declared over-limit length is rejected before reading. | test_http.ResponseFraming.test_body_limit | PASS |
@@ -536,6 +545,7 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | §13, §8 | §13 "keeps allowed local and HTTPS targets"; §8 canonical form. | test_converter.Links.test_https_kept_canonical | PASS |
 | §13 | §13 "resolves ... relative remote references against the supplied source URL." | test_converter.Links.test_source_url | PASS |
 | Q153, Q51 | Q153 changed: resolve relative to the input file, check bundle containment, then rewrite relative to the output file. Q51 changed: .html → .h598 only when the counterpart exists or is the output. | test_converter.Links.test_local_references | PASS |
+| R9-1 | Review finding 4 (R9-18): a legacy empty named anchor stays a link target after conversion. A "#target" link scrolls to the line that holds it, in both parsers. | test_converter.Links.test_empty_named_anchor_is_a_scroll_target | PASS |
 | Q178 | Q178 step 5: local references with Windows-unsafe names are removed on every OS (the same output everywhere). | test_converter.Links.test_windows_unsafe_local_names_removed | PASS |
 | Q178 | Q178 step 5: local references with Windows-unsafe names are removed on every OS (the same output everywhere). | test_converter.Links.test_default_bundle_root_is_output_folder | PASS |
 | Q178 | Q178 step 5: local references with Windows-unsafe names are removed on every OS (the same output everywhere). | test_converter.Links.test_symlink_escape | PASS |
@@ -551,8 +561,9 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | Q156 | Q156 changed: the text fallback is built from already filtered content. | test_converter.Fallbacks.test_empty_input | PASS |
 | Q44 | Q44 changed: exit 0 once the validated page and report are written. | test_converter.Cli.test_writes_page_and_report | PASS |
 | Q44 | Q44 changed: reject collisions between input, output, and report paths before writing. | test_converter.Cli.test_collisions | PASS |
-| Q44, §13 | Q44 changed: reject collisions between input, output, and report paths before writing. §13 "Read and write errors remain operational failures." | test_converter.Cli.test_operational_failures | PASS |
-| Q145, Q44 | Q44 changed: reject collisions between input, output, and report paths before writing. Q145 changed | test_converter.Cli.test_explicit_html5lib_missing | PASS |
+| Q44, R9-1 | Review finding 2 (R9-18), Q44: a hard link is the same file under another name. Output or report hard-linked to the input, or to each other, is a collision; nothing is written and the input is unchanged. | test_converter.Cli.test_hard_link_collisions | PASS |
+| Q44, R9-1, §13 | Review finding 2 (R9-18), Q44: a hard link is the same file under another name. Output or report hard-linked to the input, or to each other, is a collision; nothing is written and the input is unchanged. §13 "Read and write errors remain operational failures." | test_converter.Cli.test_operational_failures | PASS |
+| Q145, Q44, R9-1 | Review finding 2 (R9-18), Q44: a hard link is the same file under another name. Output or report hard-linked to the input, or to each other, is a collision; nothing is written and the input is unchanged. Q145 changed | test_converter.Cli.test_explicit_html5lib_missing | PASS |
 | Q171, Q46, §10 | §10 'Legacy source, 4 MiB, with diagnostic output if the input exceeds the limit'; Q46/Q171: a bounded input prefix is converted, with a truncation report (C_INPUT_TRUNCATED) and a stderr notice. | test_converter.Cli.test_oversize_input_prefix_and_truncation_report | PASS |
 
 ## Stage 8: limits and diagnostics (§10, §14 scenario 10)

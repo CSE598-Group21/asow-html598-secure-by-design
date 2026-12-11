@@ -305,6 +305,20 @@ class BundlePaths(Base):
                 self.err(self.doc(bundle_doc(bundleDocument=path, scripts=[])), code,
                          "$.documents[0].bundleDocument")
 
+    # Review finding 6 (R9-18): an escaped lone surrogate in a policy path is
+    # E_POLICY_PATH, not an uncaught UnicodeEncodeError.
+    def test_lone_surrogate_paths_rejected(self):
+        for field, raw in (
+                ("$.documents[0].bundleDocument",
+                 b'{"version": 1, "documents": [{"bundleDocument": "a\\ud800.h598", "scripts": []}]}'),
+                ("$.documents[0].scripts[0].asset",
+                 b'{"version": 1, "documents": [{"bundleDocument": "p.h598", "scripts": '
+                 b'[{"asset": "x\\udc00.js", "sha256": "' + b"a" * 64 + b'"}]}]}')):
+            with self.subTest(field=field):
+                with self.assertRaises(PolicyError) as ctx:
+                    parse_policy(raw, self.bundle)
+                self.assertEqual((ctx.exception.code, ctx.exception.path), ("E_POLICY_PATH", field))
+
     def test_bundle_document_normalized(self):
         pol = self.load(self.doc(bundle_doc(bundleDocument="./sub/./page.h598", scripts=[])))
         self.assertIsNotNone(pol.select_bundle("sub/page.h598"))

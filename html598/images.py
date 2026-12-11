@@ -71,6 +71,10 @@ class ImageStore:
         self.pending = set()
         self.loads = 0
         self.total_bytes = 0
+        # R9-18: bytes reserved by queued background requests (key -> limit).
+        # total_bytes + reserved_bytes never exceeds the navigation budget.
+        self.reservations = {}
+        self.reserved_bytes = 0
         self.decoded_pixels = 0
         self.display_pixels = 0
 
@@ -99,11 +103,16 @@ class ImageStore:
         return result
 
     def _fetch(self, key):
-        remaining = limits.IMAGE_TOTAL_PAYLOAD_BYTES - self.total_bytes
+        remaining = limits.IMAGE_TOTAL_PAYLOAD_BYTES - self.total_bytes - self.reserved_bytes
         if remaining <= 0:
             return _fail(f"image budget: payload over {limits.IMAGE_TOTAL_PAYLOAD_BYTES} bytes")
-        got = self.fetch(key, min(limits.IMAGE_PAYLOAD_BYTES, remaining))
+        limit = min(limits.IMAGE_PAYLOAD_BYTES, remaining)
+        got = self.fetch(key, limit)
         if got is PENDING:
+            # R9-18: reserve the request's limit now; complete() replaces the
+            # reservation with the bytes actually read.
+            self.reservations[key] = limit
+            self.reserved_bytes += limit
             return PENDING
         return self._accept(got)
 
@@ -112,6 +121,7 @@ class ImageStore:
         if key not in self.pending:
             return None
         self.pending.discard(key)
+        self.reserved_bytes -= self.reservations.pop(key, 0)
         self.sources[key] = self._accept(got)
         return self.sources[key]
 

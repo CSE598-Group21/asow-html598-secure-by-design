@@ -20,6 +20,8 @@ def component_problem(name):
         return None
     if not name:
         return "empty path segment"
+    if any(0xD800 <= ord(c) <= 0xDFFF for c in name):         # R9-18: lone surrogates
+        return f"{name!r} is not valid Unicode"
     if any(c in _FORBIDDEN or ord(c) < 0x20 or ord(c) == 0x7F for c in name):
         return f"{name!r} contains a character that is not allowed in file names"
     if name[-1] in ". ":

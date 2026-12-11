@@ -26,7 +26,7 @@ from . import limits
 USER_AGENT = "HTML598/1.0"
 _TOKEN = re.compile(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+")
 _STATUS = re.compile(r"HTTP/1\.[01] ([1-9][0-9]{2})(?: ([^\r\n]*))?")
-_DIGITS = re.compile(r"[0-9]+")
+_DIGITS = re.compile(r"[0-9]{1,18}")     # R9-18: below int()'s digit limit and 2**63
 _HEX = re.compile(r"[0-9A-Fa-f]+")
 
 
@@ -123,6 +123,8 @@ class _Reader:
                 raise HTTPError("E_HTTP_FRAMING", "connection closed mid-line", sent=True)
             self.buf += data
         line, _, self.buf = self.buf.partition(b"\r\n")
+        if len(line) > cap:                        # R9-18: a whole line read at once
+            raise HTTPError("E_HTTP_FRAMING", "line too long", sent=True)
         return line
 
     def exact(self, n):

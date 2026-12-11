@@ -521,6 +521,36 @@ class HitRegions(unittest.TestCase):
         self.assertEqual(p.positions["c"], by_text(p, "in").y)
         self.assertEqual(set(p.positions), {"a", "b", "c", "d"})
 
+    # Review finding 4 (R9-18), Q125/Q127: an empty inline element with an ID
+    # (a converted <a name="..."></a>) still gets a scroll position: the top
+    # of the line it sits on. Nothing is drawn for it.
+    def test_empty_inline_element_position(self):
+        body = ("<p>top</p>" + "<p>filler</p>" * 30 +
+                '<p>before {} after</p><p><span id="solo"></span></p><p>end</p>')
+        with_ids = layout_page(parse(doc(body.format('<span id="t"></span>'))))
+        without = layout_page(parse(doc(body.format("<span></span>"))))   # same markup, no ID
+        self.assertEqual(with_ids.positions["t"], by_text(with_ids, "before").y)
+        self.assertEqual(with_ids.positions["t"], by_text(with_ids, "after").y)
+        self.assertGreater(with_ids.positions["solo"], by_text(with_ids, "after").y)
+        self.assertLess(with_ids.positions["solo"], by_text(with_ids, "end").y)
+        self.assertEqual([c.to_json() for c in with_ids.commands],
+                         [c.to_json() for c in without.commands])
+        self.assertEqual(with_ids.links, without.links)
+
+    # R9-18: an empty ID element on a trailing line (after a final <br />)
+    # still gets a position: the bottom of the paragraph's text.
+    def test_empty_inline_element_after_final_break(self):
+        p = page('<p>text<br /><span id="t"></span></p><p>next</p>')
+        text = by_text(p, "text")
+        self.assertGreater(p.positions["t"], text.y)
+        self.assertLess(p.positions["t"], by_text(p, "next").y)
+
+    # R9-18: an empty link keeps its target position but no click region.
+    def test_empty_link_position_without_hit_region(self):
+        p = layout_page(parse(doc('<p>x <a id="e" href="#e"></a> y</p>')))
+        self.assertEqual(p.positions["e"], by_text(p, "x").y)
+        self.assertEqual(p.links, [])
+
 
 class DemoPage(unittest.TestCase):
     # §11 renderer features together; tests/pages/stage3_demo.h598 is the

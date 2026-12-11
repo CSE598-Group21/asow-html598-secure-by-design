@@ -12,7 +12,7 @@ optional trailing ";", no duplicates, hex in either case.
 import re
 
 _COLOR = re.compile(r"#[0-9A-Fa-f]{6}")
-_PX = re.compile(r"(0|[1-9][0-9]*)px")
+_PX = re.compile(r"(0|[1-9][0-9]{0,3})px")      # R9-18: at most 4 digits before int()
 _DECL = re.compile(r"([a-z-]+):[ \t]*(\S+)")
 
 

@@ -1,5 +1,5 @@
 HTML 5.98 final test run
-Date (UTC): 2026-12-11 01:43:12
+Date (UTC): 2026-12-11 06:18:10
 Command: .venv/bin/python -m unittest discover -v
 Python: 3.12.13
 Tk: 9.0 9.0.3
@@ -101,6 +101,7 @@ test_named_anchor_becomes_id (tests.test_converter.AttributesAndIds.test_named_a
 test_references (tests.test_converter.AttributesAndIds.test_references) ... ok
 test_collisions (tests.test_converter.Cli.test_collisions) ... ok
 test_explicit_html5lib_missing (tests.test_converter.Cli.test_explicit_html5lib_missing) ... ok
+test_hard_link_collisions (tests.test_converter.Cli.test_hard_link_collisions) ... ok
 test_operational_failures (tests.test_converter.Cli.test_operational_failures) ... ok
 test_oversize_input_prefix_and_truncation_report (tests.test_converter.Cli.test_oversize_input_prefix_and_truncation_report) ... ok
 test_writes_page_and_report (tests.test_converter.Cli.test_writes_page_and_report) ... ok
@@ -131,6 +132,7 @@ test_input_limit (tests.test_converter.Limits.test_input_limit) ... ok
 test_large_title_truncated (tests.test_converter.Limits.test_large_title_truncated) ... ok
 test_node_limit_truncation (tests.test_converter.Limits.test_node_limit_truncation) ... ok
 test_default_bundle_root_is_output_folder (tests.test_converter.Links.test_default_bundle_root_is_output_folder) ... ok
+test_empty_named_anchor_is_a_scroll_target (tests.test_converter.Links.test_empty_named_anchor_is_a_scroll_target) ... ok
 test_http_references_no_request (tests.test_converter.Links.test_http_references_no_request) ... ok
 test_https_kept_canonical (tests.test_converter.Links.test_https_kept_canonical) ... ok
 test_local_references (tests.test_converter.Links.test_local_references) ... ok
@@ -316,7 +318,7 @@ test_interim_headers_not_acted_on (tests.test_http.InterimResponses.test_interim
 test_interim_responses_then_200 (tests.test_http.InterimResponses.test_interim_responses_then_200) ... ok
 test_malformed_interim_rejected (tests.test_http.InterimResponses.test_malformed_interim_rejected) ... ok
 test_one_deadline_across_interim_responses (tests.test_http.InterimResponses.test_one_deadline_across_interim_responses) ... ok
-test_101_closes_connection (tests.test_http.LiveTransportChecks.test_101_closes_connection) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/traceback.py:241: ResourceWarning: unclosed <ssl.SSLSocket fd=6, family=2, type=1, proto=0, laddr=('127.0.0.1', 51972), raddr=('127.0.0.1', 51971)>
+test_101_closes_connection (tests.test_http.LiveTransportChecks.test_101_closes_connection) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/traceback.py:241: ResourceWarning: unclosed <ssl.SSLSocket fd=6, family=2, type=1, proto=0, laddr=('127.0.0.1', 55820), raddr=('127.0.0.1', 55819)>
   tb.tb_frame.clear()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -327,34 +329,38 @@ test_non_public_address_denied (tests.test_http.LiveTransportChecks.test_non_pub
 test_outstanding_dns_is_bounded (tests.test_http.LiveTransportChecks.test_outstanding_dns_is_bounded) ... ok
 test_slow_dns_times_out_and_is_discarded (tests.test_http.LiveTransportChecks.test_slow_dns_times_out_and_is_discarded) ... ok
 test_slow_drip_hits_overall_deadline (tests.test_http.LiveTransportChecks.test_slow_drip_hits_overall_deadline) ... ok
-test_tls_request_with_hostname_verification (tests.test_http.LiveTransportChecks.test_tls_request_with_hostname_verification) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_http.py:276: ResourceWarning: unclosed <ssl.SSLSocket fd=9, family=2, type=1, proto=0, laddr=('127.0.0.1', 51981), raddr=('127.0.0.1', 51980)>
+test_tls_request_with_hostname_verification (tests.test_http.LiveTransportChecks.test_tls_request_with_hostname_verification) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_http.py:299: ResourceWarning: unclosed <ssl.SSLSocket fd=9, family=2, type=1, proto=0, laddr=('127.0.0.1', 55829), raddr=('127.0.0.1', 55828)>
   r = self.transport().send(Request("GET", f"https://test.example:{s.port}/p", [], b"",
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
-test_transport_reasons_are_browser_owned (tests.test_http.LiveTransportChecks.test_transport_reasons_are_browser_owned) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_http.py:369: ResourceWarning: unclosed <ssl.SSLSocket fd=9, family=2, type=1, proto=0, laddr=('127.0.0.1', 51985), raddr=('127.0.0.1', 51984)>
+test_transport_reasons_are_browser_owned (tests.test_http.LiveTransportChecks.test_transport_reasons_are_browser_owned) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/tests/test_http.py:392: ResourceWarning: unclosed <ssl.SSLSocket fd=9, family=2, type=1, proto=0, laddr=('127.0.0.1', 55833), raddr=('127.0.0.1', 55832)>
   with self.assertRaises(HTTPError) as ctx:
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
 test_public_check (tests.test_http.PublicAddresses.test_public_check) ... ok
 test_request_bytes (tests.test_http.RequestFormat.test_request_bytes) ... ok
 test_body_limit (tests.test_http.ResponseFraming.test_body_limit) ... ok
+test_chunk_line_cap_applies_to_complete_lines (tests.test_http.ResponseFraming.test_chunk_line_cap_applies_to_complete_lines) ... ok
 test_chunked (tests.test_http.ResponseFraming.test_chunked) ... ok
 test_content_encoding (tests.test_http.ResponseFraming.test_content_encoding) ... ok
 test_content_length (tests.test_http.ResponseFraming.test_content_length) ... ok
 test_header_cap (tests.test_http.ResponseFraming.test_header_cap) ... ok
 test_headers_only (tests.test_http.ResponseFraming.test_headers_only) ... ok
 test_malformed_framing (tests.test_http.ResponseFraming.test_malformed_framing) ... ok
+test_overlong_content_length (tests.test_http.ResponseFraming.test_overlong_content_length) ... ok
 test_read_until_close (tests.test_http.ResponseFraming.test_read_until_close) ... ok
 test_fetch_limit (tests.test_images.BrokerInterface.test_fetch_limit) ... ok
 test_fetch_result_bytes_read (tests.test_images.BrokerInterface.test_fetch_result_bytes_read) ... ok
 test_key_failure_counts_as_attempt (tests.test_images.BrokerInterface.test_key_failure_counts_as_attempt) ... ok
 test_key_for (tests.test_images.BrokerInterface.test_key_for) ... ok
 test_pending_then_complete (tests.test_images.BrokerInterface.test_pending_then_complete) ... ok
+test_queued_requests_reserve_budget (tests.test_images.BrokerInterface.test_queued_requests_reserve_budget) ... ok
 test_remaining_budget_bounds_limit (tests.test_images.BrokerInterface.test_remaining_budget_bounds_limit) ... ok
-test_decoded_pixel_budget (tests.test_images.Budget.test_decoded_pixel_budget) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py:2217: ResourceWarning: unclosed <ssl.SSLSocket fd=6, family=2, type=1, proto=0, laddr=('127.0.0.1', 51976), raddr=('127.0.0.1', 51975)>
+test_reservation_reconciled_on_failure (tests.test_images.BrokerInterface.test_reservation_reconciled_on_failure) ... ok
+test_decoded_pixel_budget (tests.test_images.Budget.test_decoded_pixel_budget) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py:2217: ResourceWarning: unclosed <ssl.SSLSocket fd=6, family=2, type=1, proto=0, laddr=('127.0.0.1', 55824), raddr=('127.0.0.1', 55823)>
   def __init__(self, name, parent):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py:2217: ResourceWarning: unclosed <ssl.SSLSocket fd=7, family=2, type=1, proto=0, laddr=('127.0.0.1', 51979), raddr=('127.0.0.1', 51978)>
+/Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/mock.py:2217: ResourceWarning: unclosed <ssl.SSLSocket fd=7, family=2, type=1, proto=0, laddr=('127.0.0.1', 55827), raddr=('127.0.0.1', 55826)>
   def __init__(self, name, parent):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -366,14 +372,14 @@ test_repeat_source_counts_once (tests.test_images.Budget.test_repeat_source_coun
 test_unread_rejection_uses_no_bytes (tests.test_images.Budget.test_unread_rejection_uses_no_bytes) ... ok
 test_animated_gif_first_frame (tests.test_images.Decoder.test_animated_gif_first_frame) ... ok
 test_decompression_bomb_warning_is_an_error (tests.test_images.Decoder.test_decompression_bomb_warning_is_an_error) ... ok
-test_formats (tests.test_images.Decoder.test_formats) ... ok
-test_header_checked_before_pixels_load (tests.test_images.Decoder.test_header_checked_before_pixels_load) ... ok
-test_missing_source (tests.test_images.Decoder.test_missing_source) ... ok
-test_payload_at_and_over_limit (tests.test_images.Decoder.test_payload_at_and_over_limit) ... ok
-test_pixel_limit (tests.test_images.Decoder.test_pixel_limit) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/threading.py:1012: ResourceWarning: unclosed <ssl.SSLSocket fd=8, family=2, type=1, proto=0, laddr=('127.0.0.1', 51978)>
+test_formats (tests.test_images.Decoder.test_formats) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/threading.py:1012: ResourceWarning: unclosed <ssl.SSLSocket fd=8, family=2, type=1, proto=0, laddr=('127.0.0.1', 55826)>
   self._target(*self._args, **self._kwargs)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
+test_header_checked_before_pixels_load (tests.test_images.Decoder.test_header_checked_before_pixels_load) ... ok
+test_missing_source (tests.test_images.Decoder.test_missing_source) ... ok
+test_payload_at_and_over_limit (tests.test_images.Decoder.test_payload_at_and_over_limit) ... ok
+test_pixel_limit (tests.test_images.Decoder.test_pixel_limit) ... ok
 test_side_limit (tests.test_images.Decoder.test_side_limit) ... ok
 test_display_pixel_cap (tests.test_images.DisplayBitmaps.test_display_pixel_cap) ... ok
 test_failed_source_has_no_bitmap (tests.test_images.DisplayBitmaps.test_failed_source_has_no_bitmap) ... ok
@@ -528,6 +534,7 @@ test_each_property_accepted (tests.test_parser.Styles.test_each_property_accepte
 test_keyword_values (tests.test_parser.Styles.test_keyword_values) ... ok
 test_lengths (tests.test_parser.Styles.test_lengths) ... ok
 test_malformed_declarations_rejected (tests.test_parser.Styles.test_malformed_declarations_rejected) ... ok
+test_overlong_px_value_is_style_error (tests.test_parser.Styles.test_overlong_px_value_is_style_error) ... ok
 test_spacing_and_empty_style (tests.test_parser.Styles.test_spacing_and_empty_style) ... ok
 test_trailing_semicolon_optional (tests.test_parser.Styles.test_trailing_semicolon_optional) ... ok
 test_unknown_properties_rejected (tests.test_parser.Styles.test_unknown_properties_rejected) ... ok
@@ -537,6 +544,7 @@ test_asset_relative_to_document_folder (tests.test_policy.BundlePaths.test_asset
 test_bundle_document_normalized (tests.test_policy.BundlePaths.test_bundle_document_normalized) ... ok
 test_bundle_document_path_rules (tests.test_policy.BundlePaths.test_bundle_document_path_rules) ... ok
 test_bundle_root (tests.test_policy.BundlePaths.test_bundle_root) ... ok
+test_lone_surrogate_paths_rejected (tests.test_policy.BundlePaths.test_lone_surrogate_paths_rejected) ... ok
 test_missing_files_inside_bundle_allowed (tests.test_policy.BundlePaths.test_missing_files_inside_bundle_allowed) ... ok
 test_symlink_inside_bundle_allowed (tests.test_policy.BundlePaths.test_symlink_inside_bundle_allowed) ... ok
 test_symlink_resolving_to_non_h598_rejected (tests.test_policy.BundlePaths.test_symlink_resolving_to_non_h598_rejected) ... ok
@@ -606,6 +614,9 @@ test_textarea (tests.test_render.Controls.test_textarea) ... ok
 test_demo_page_lays_out (tests.test_render.DemoPage.test_demo_page_lays_out) ... ok
 test_dump_kinds (tests.test_render.Dump.test_dump_kinds) ... ok
 test_heading_sizes_and_weight (tests.test_render.Headings.test_heading_sizes_and_weight) ... ok
+test_empty_inline_element_after_final_break (tests.test_render.HitRegions.test_empty_inline_element_after_final_break) ... ok
+test_empty_inline_element_position (tests.test_render.HitRegions.test_empty_inline_element_position) ... ok
+test_empty_link_position_without_hit_region (tests.test_render.HitRegions.test_empty_link_position_without_hit_region) ... ok
 test_label_hits (tests.test_render.HitRegions.test_label_hits) ... ok
 test_link_hits (tests.test_render.HitRegions.test_link_hits) ... ok
 test_link_hits_per_line_and_images (tests.test_render.HitRegions.test_link_hits_per_line_and_images) ... ok
@@ -724,21 +735,22 @@ test_enter_key (tests.test_tk_broker.FormsInWindow.test_enter_key) ... ok
 test_label_focuses_control (tests.test_tk_broker.FormsInWindow.test_label_focuses_control) ... ok
 test_type_button_does_not_submit (tests.test_tk_broker.FormsInWindow.test_type_button_does_not_submit) ... ok
 test_network_image_arrives_later (tests.test_tk_broker.ImagesInWindow.test_network_image_arrives_later) ... ok
-test_click_link_navigates (tests.test_tk_broker.LinksInWindow.test_click_link_navigates) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/layout.py:376: ResourceWarning: unclosed file <_io.FileIO name='/dev/null' mode='wb' closefd=True>
-  right = max((x + it.width for x, it in line.items), default=self.x0)
+test_click_link_navigates (tests.test_tk_broker.LinksInWindow.test_click_link_navigates) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/layout.py:347: ResourceWarning: unclosed file <_io.FileIO name='/dev/null' mode='wb' closefd=True>
+  def _text_item(self, text, style):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
 test_error_page_shown_with_status (tests.test_tk_broker.LinksInWindow.test_error_page_shown_with_status) ... ok
 test_fragment_link_scrolls (tests.test_tk_broker.LinksInWindow.test_fragment_link_scrolls) ... ok
-test_controls (tests.test_tk_render.TkPainter.test_controls) ... <string>:2: ResourceWarning: unclosed file <_io.TextIOWrapper name='/dev/null' mode='w' encoding='utf-8'>
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-<string>:2: ResourceWarning: unclosed file <_io.FileIO name='/dev/null' mode='wb' closefd=True>
+test_controls (tests.test_tk_render.TkPainter.test_controls) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/layout.py:690: ResourceWarning: unclosed file <_io.FileIO name='/dev/null' mode='wb' closefd=True>
+  def control(self, node, style, flow):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
 test_image_painted_with_photoimage (tests.test_tk_render.TkPainter.test_image_painted_with_photoimage) ... ok
 test_input_survives_redraw (tests.test_tk_render.TkPainter.test_input_survives_redraw) ... ok
 test_mouse_wheel (tests.test_tk_render.TkPainter.test_mouse_wheel) ... ok
-test_one_canvas_item_per_command (tests.test_tk_render.TkPainter.test_one_canvas_item_per_command) ... ok
+test_one_canvas_item_per_command (tests.test_tk_render.TkPainter.test_one_canvas_item_per_command) ... <frozen posixpath>:560: ResourceWarning: unclosed file <_io.TextIOWrapper name='/dev/null' mode='w' encoding='utf-8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
 test_painted_positions_follow_scroll (tests.test_tk_render.TkPainter.test_painted_positions_follow_scroll) ... ok
 test_password_placeholder_is_not_masked (tests.test_tk_render.TkPainter.test_password_placeholder_is_not_masked) ... ok
 test_placeholders_display_only (tests.test_tk_render.TkPainter.test_placeholders_display_only) ... ok
@@ -754,13 +766,14 @@ test_key_without_change_fires_nothing (tests.test_tk_script.InputEvents.test_key
 test_keyboard_edit (tests.test_tk_script.InputEvents.test_keyboard_edit) ... ok
 test_mouse_paste_entry_and_textarea (tests.test_tk_script.InputEvents.test_mouse_paste_entry_and_textarea) ... ok
 test_callback_error_in_status_bar (tests.test_tk_script.Repaint.test_callback_error_in_status_bar) ... ok
-test_input_event (tests.test_tk_script.Repaint.test_input_event) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/layout.py:235: ResourceWarning: unclosed file <_io.FileIO name='/dev/null' mode='wb' closefd=True>
-  def _is_block(node):
+test_input_event (tests.test_tk_script.Repaint.test_input_event) ... /Users/vveeram6/Movies/ASOW-CSE598/HTML598/html598/layout.py:456: ResourceWarning: unclosed file <_io.FileIO name='/dev/null' mode='wb' closefd=True>
+  def block_children(self, node, style, x, y, width, list_depth):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
 test_single_redraw_per_event (tests.test_tk_script.Repaint.test_single_redraw_per_event) ... ok
 test_cli_dump_matches_window_for_counter (tests.test_tk_script.SettledParity.test_cli_dump_matches_window_for_counter) ... ok
-test_network_image_settled_parity (tests.test_tk_script.SettledParity.test_network_image_settled_parity) ... <frozen abc>:117: ResourceWarning: unclosed file <_io.FileIO name='/dev/null' mode='wb' closefd=True>
+test_network_image_settled_parity (tests.test_tk_script.SettledParity.test_network_image_settled_parity) ... /Users/vveeram6/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/re/__init__.py:224: ResourceWarning: unclosed file <_io.FileIO name='/dev/null' mode='wb' closefd=True>
+  return _compile(pattern, flags).finditer(string)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
 test_default_port_omitted (tests.test_url.Accepts.test_default_port_omitted) ... ok
@@ -797,6 +810,6 @@ test_relative_without_base_rejected (tests.test_url.Resolution.test_relative_wit
 test_resolved_url_validated (tests.test_url.Resolution.test_resolved_url_validated) ... ok
 
 ----------------------------------------------------------------------
-Ran 614 tests in 16.515s
+Ran 625 tests in 16.218s
 
 OK (skipped=6)

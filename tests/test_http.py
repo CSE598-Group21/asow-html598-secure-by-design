@@ -100,6 +100,29 @@ class ResponseFraming(unittest.TestCase):
             with self.subTest(raw=raw):
                 err(self, raw, "E_HTTP_FRAMING")
 
+    # Review finding 5 (R9-18), Q161: a chunk-size or trailer line longer
+    # than 4,096 bytes is rejected even when its CRLF arrives in the same read.
+    def test_chunk_line_cap_applies_to_complete_lines(self):
+        head = b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n"
+        cap = limits.CHUNK_LINE_BYTES
+        at = b"1;" + b"x" * (cap - 2)
+        self.assertEqual(len(at), cap)
+        self.assertEqual(parse(head + at + b"\r\na\r\n0\r\n\r\n").body, b"a")
+        for chunk in (None, 7):
+            with self.subTest(chunk=chunk):
+                err(self, head + at + b"x\r\na\r\n0\r\n\r\n", "E_HTTP_FRAMING", chunk=chunk)
+                err(self, head + b"0\r\nT: " + b"t" * cap + b"\r\n\r\n", "E_HTTP_FRAMING",
+                    chunk=chunk)
+
+    # R9-18: a Content-Length with more digits than int() accepts is a
+    # framing error, not an uncaught ValueError.
+    def test_overlong_content_length(self):
+        err(self, b"HTTP/1.1 200 OK\r\nContent-Length: " + b"1" * 5000 + b"\r\n\r\n",
+            "E_HTTP_FRAMING")
+        err(self, b"HTTP/1.1 200 OK\r\nContent-Length: " + b"1" * 20 + b"\r\n\r\nx",
+            "E_HTTP_FRAMING")
+        self.assertEqual(parse(http_response(200, "OK", [], b"ok")).body, b"ok")
+
     # Q111 changed: reject other content encodings before reading a body.
     def test_content_encoding(self):
         parse(http_response(200, "OK", [("Content-Encoding", "identity")], b"x"))

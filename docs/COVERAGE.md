@@ -18,7 +18,7 @@ python -m coverage combine
 python -m coverage report -m
 ```
 
-On the latest run `combine` printed `Combined 48 files, skipped 17`. The skipped files are
+On the latest run `combine` printed `Combined 51 files, skipped 17`. The skipped files are
 byte-identical duplicates of files already combined (R9-2), so no
 measurement is lost.
 
@@ -30,6 +30,7 @@ measurement is lost.
 | After Q173 removals and Q174 tests | 571 OK | 3,779 / 3,908 = 96.70% | 1,416 / 1,508 = 93.90% (74 partial) | 95.92% |
 | Final (after Q177, traceability checklist and benchmark tools) | 584 OK | 3,788 / 3,915 = 96.76% | 1,420 / 1,510 = 94.04% (72 partial) | 96.00% |
 | After Q178-Q182 (Windows support), macOS run | 614 OK (6 Windows-only skips) | 3,894 / 4,143 = 93.99% | 1,456 / 1,574 = 92.50% (78 partial) | 93.58% |
+| After the R9-18 review fixes, macOS run | 625 OK (6 Windows-only skips) | 3,926 / 4,173 = 94.08% | 1,472 / 1,588 = 92.70% (76 partial) | 93.70% |
 
 Changes between the runs:
 
@@ -55,6 +56,8 @@ Changes between the runs:
 - Q178: `html598/winfs.py` and the Windows branches of `html598/bundle.py` run only on
   Windows, so the macOS totals fell; those lines are ENV below. `Bundle.close()`
   called twice is now covered (`test_close_releases_folder`).
+- R9-18: the review-fix tests also cover a late image result for a key that is not
+  pending and the trimming of trailing empty lines in layout.
 
 ## `coverage report -m` (final, macOS)
 
@@ -62,7 +65,7 @@ Changes between the runs:
 Name                     Stmts   Miss Branch BrPart  Cover   Missing
 --------------------------------------------------------------------
 converter/__init__.py      139      2     50      4    97%   86->76, 99->101, 119, 131
-converter/__main__.py       56      0     12      1    99%   78->77
+converter/__main__.py       63      0     14      1    99%   86->85
 converter/css.py            61      3     32      2    95%   102, 106-108
 converter/legacy.py        121      6     44      1    95%   80, 134-136, 159-160
 converter/mapper.py        327     14    186     11    95%   103, 107, 125, 155-157, 171-172, 207->209, 223, 257-258, 314, 342, 387->390, 392
@@ -76,14 +79,14 @@ html598/bundle.py           95     19     32      4    80%   40-44, 55-57, 78, 9
 html598/controls.py         61      0     26      0   100%
 html598/cookies.py         121      1     62      1    99%   66
 html598/diagnostics.py      24      0      6      0   100%
-html598/http.py            290     18     90      2    94%   112-113, 123, 276-281, 335, 344-347, 364, 366, 369-370
+html598/http.py            292     18     92      2    94%   112-113, 123, 278-283, 337, 346-349, 366, 368, 371-372
 html598/ids.py               4      0      0      0   100%
-html598/images.py          122      2     40      2    98%   88, 113
-html598/layout.py          601     18    202      9    96%   371, 514, 539, 548, 553-554, 556, 564-573, 623->617, 741
+html598/images.py          128      1     40      1    99%   92
+html598/layout.py          614     20    210     10    96%   380, 404-405, 528, 553, 562, 567-568, 570, 578-587, 640->634, 758
 html598/limits.py           30      0      0      0   100%
 html598/painter.py          15      0     12      0   100%
 html598/parser.py          240      0    134      0   100%
-html598/paths.py            27      3     14      1    90%   22, 47-48
+html598/paths.py            29      3     16      1    91%   22, 49-50
 html598/policy.py          222      5     68      1    98%   81, 85-86, 92-93
 html598/refs.py             34      0     20      0   100%
 html598/schema.py           16      0      2      0   100%
@@ -96,7 +99,7 @@ html598/viewport.py          5      0      0      0   100%
 html598/wbe.py              16      1      4      1    90%   19
 html598/winfs.py           137    100     20      0    24%   42-43, 55-102, 127, 131-136, 140-146, 151-167, 171-173, 179-186, 190, 196-228
 --------------------------------------------------------------------
-TOTAL                     4143    249   1574     78    94%
+TOTAL                     4173    250   1588     78    94%
 ```
 
 ## Gap table
@@ -167,24 +170,22 @@ one row. Statuses:
 | html598/browser.py | 236, 238 | | Trackpad handler | ENV | Needs real trackpad events; the trackpad check stays NOT VERIFIED. |
 | html598/browser.py | 242 | | `handle_key` stub (address bar deferred, Q5) | UNTESTED | |
 | html598/cookies.py | 66 | 65->66 | Two-digit years 00-69 become 20xx | UNTESTED | |
-| html598/http.py | 112-113 | | `recv` raising `OSError`/`SSLError` | UNTESTED | Tests use in-memory sockets that do not raise. |
+| html598/http.py | 112-113 |  | `recv` raising `OSError`/`SSLError` | UNTESTED | Tests use in-memory sockets that do not raise. |
 | html598/http.py | 123 | 122->123 | Connection closed in the middle of a chunk line | UNTESTED | |
-| html598/http.py | 276-281 | 278->279, 278->281, 279->278, 279->280 | System DNS resolver | ENV | Tests inject a resolver; the README live GET ran outside coverage. |
-| html598/http.py | 335 | | Connect timeout | UNTESTED | Real-socket path. |
-| html598/http.py | 344-347 | | Send timeout and send `OSError` | UNTESTED | Real-socket path. |
-| html598/http.py | 364, 366 | 365->366 | TLS handshake wants write; handshake deadline passes | UNTESTED | Real-socket path. |
-| html598/http.py | 369-370 | | TLS handshake `SSLError`/`OSError` other than certificate failure | UNTESTED | Real-socket path. |
-| html598/images.py | 88 | 87->88 | Same image requested again while it is loading | UNTESTED | |
-| html598/images.py | 113 | 112->113 | Late result for a key that is not pending | UNTESTED | |
-| html598/layout.py | 371 | 370->371 | Trailing empty lines trimmed | UNTESTED | |
-| html598/layout.py | 514 | 513->514 | Table with no cells | UNTESTED | |
-| html598/layout.py | 539 | 538->539 | Row `background-color` | UNTESTED | |
-| html598/layout.py | 548 | 547->548 | `fixed_width` of a text node | DEFENSIVE (unproven) | Every caller passes an `Element` (cells from `element_children()`, children filtered by `isinstance`). |
-| html598/layout.py | 553-554 | 552->553 | Fixed width of `img[width]` in a table cell | UNTESTED | |
-| html598/layout.py | 556 | 555->556 | Fixed width of a `button` in a table cell | UNTESTED | |
-| html598/layout.py | 564-573 | 563->564, 567->568, 567->573, 569->567, 569->570 | Fixed width of a nested table | UNTESTED | |
-| html598/layout.py | | 623->617 | Empty segment between newlines in `pre` | UNTESTED | |
-| html598/layout.py | 741 | 740->741 | Shifting a `line` command | UNTESTED | |
+| html598/http.py | 278-283 | 280->281, 280->283, 281->280, 281->282 | System DNS resolver | ENV | Tests inject a resolver; the README live GET ran outside coverage. |
+| html598/http.py | 337 |  | Connect timeout | UNTESTED | Real-socket path. |
+| html598/http.py | 346-349 |  | Send timeout and send `OSError` | UNTESTED | Real-socket path. |
+| html598/http.py | 366, 368 | 367->368 | TLS handshake wants write; handshake deadline passes | UNTESTED | Real-socket path. |
+| html598/http.py | 371-372 |  | TLS handshake `SSLError`/`OSError` other than certificate failure | UNTESTED | Real-socket path. |
+| html598/images.py | 92 | 91->92 | Same image requested again while it is loading | UNTESTED | |
+| html598/layout.py | 528 | 527->528 | Table with no cells | UNTESTED | |
+| html598/layout.py | 553 | 552->553 | Row `background-color` | UNTESTED | |
+| html598/layout.py | 562 | 561->562 | `fixed_width` of a text node | DEFENSIVE (unproven) | Every caller passes an `Element` (cells from `element_children()`, children filtered by `isinstance`). |
+| html598/layout.py | 567-568 | 566->567 | Fixed width of `img[width]` in a table cell | UNTESTED | |
+| html598/layout.py | 570 | 569->570 | Fixed width of a `button` in a table cell | UNTESTED | |
+| html598/layout.py | 578-587 | 577->578, 581->582, 581->587, 583->581, 583->584 | Fixed width of a nested table | UNTESTED | |
+| html598/layout.py |  | 640->634 | Empty segment between newlines in `pre` | UNTESTED | |
+| html598/layout.py | 758 | 757->758 | Shifting a `line` command | UNTESTED | |
 | html598/policy.py | 81 | 80->81 | `select_bundle` without a bundle root | UNTESTED | |
 | html598/policy.py | 85-86 |  | `select_bundle` with an invalid path | UNTESTED | |
 | html598/policy.py | 92-93 |  | `select_url` with an invalid URL | UNTESTED | |
@@ -207,13 +208,13 @@ one row. Statuses:
 | html598/url.py | 151 | 150->151 | Non-string reference | UNTESTED | |
 | html598/url.py | 181 | 180->181 | Leading `/` added to a normalized path | DEFENSIVE (unproven) | Paths with an authority are empty or start with `/`, and `_merge` with an empty base adds one. |
 | html598/\_\_main\_\_.py | | 81->80 | Output stream without `reconfigure` | DEFENSIVE (unproven) | `python -m html598` always has text streams that support `reconfigure` (R9-9). |
-| converter/\_\_main\_\_.py | | 78->77 | Output stream without `reconfigure` | DEFENSIVE (unproven) | Same as above for `python -m converter`. |
+| converter/\_\_main\_\_.py |  | 86->85 | Output stream without `reconfigure` | DEFENSIVE (unproven) | Same as above for `python -m converter`. |
 | html598/bundle.py | 40-44 | 39->40 | Windows root handle opened for the session (Q178, R9-13) | ENV | Runs only on Windows; covered by the Windows CI job. |
 | html598/bundle.py | 55-57 | 54->55 | Windows root handle released by `close()` | ENV | Runs only on Windows. |
 | html598/bundle.py | 78 | 77->78 | A reference that resolves (through an in-bundle link) to a non-portable name | UNTESTED | |
 | html598/bundle.py | 97 | 96->97 | Windows read path (Q178) | ENV | Runs only on Windows. |
 | html598/bundle.py | 129-135, 137-138 | 133->134, 133->135 | Windows read and error mapping (Q178) | ENV | Runs only on Windows. |
 | html598/paths.py | 22 | 21->22 | Empty path component | DEFENSIVE (unproven) | Every caller rejects empty segments (`//`, leading `/`, empty reference) before calling it. |
-| html598/paths.py | 47-48 | | Paths on different drives | ENV | `os.path.commonpath` raises `ValueError` only on Windows. |
+| html598/paths.py | 49-50 |  | Paths on different drives | ENV | `os.path.commonpath` raises `ValueError` only on Windows. |
 | html598/winfs.py | 42-43, 55-58, 60-61, 64-65, 70-71, 73-74, 76-79, 83-84, 86-89, 91-92, 94-102, 127, 131-132, 135-136, 140, 143-146, 151-156, 158-160, 162, 165-167, 171-173, 179-186, 190, 196-208, 210-223, 225, 227-228 | 55->56, 55->57, 132->135, 132->136, 143->144, 143->146, 153->154, 153->155, 165->166, 165->167, 172->exit, 172->173, 201->202, 201->205, 208->210, 208->211, 217->218, 217->223, 219->220, 219->221 | Windows system calls (Q178) | ENV | The module imports on every OS; its system calls run only on Windows and are exercised by the Windows CI job. Its status mapping (`status_kind`) is tested on every OS. |
 | html598/wbe.py | 19 | 18->19 | WBE checkout without `lab8.py` | UNTESTED | |

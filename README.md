@@ -211,7 +211,8 @@ Expected: exit 1, stderr `E_MEDIA_TYPE` with "Convert it with: python -m convert
 | Linux | Verified: fresh copy in an Ubuntu 24.04 container (ARM64), and the `ubuntu-latest` CI job (Ubuntu 26.04.1, x86-64, Tk 9.0.4) passed on `5f41159`. |
 | Windows | Verified: the `windows-latest` CI job (Windows Server 2025, x86-64, Tk 8.6.12) passed on `5f41159`: full suite, the local counter page with its approved script, and the Tk counter 0 → 1. Local files are opened by `html598/winfs.py` (Decision Q178). |
 
-Run: [48694770595](https://github.com/CSE598-Group21/asow-html598-secure-by-design/actions/runs/48694770595). Each OS ran 614 tests with 0 failures or errors. The only
+Run: [48694770595](https://github.com/CSE598-Group21/asow-html598-secure-by-design/actions/runs/48694770595) on `5f41159`. Each OS ran 614 tests with 0 failures or errors. The later
+review fixes (Decision R9-18) remain NOT VERIFIED on Windows until their CI run passes. The only
 skips are the documented platform-specific ones: the 6 Windows-only
 `tests.test_bundle.WindowsLinks` tests on macOS and Linux, and
 `tests.test_bundle.Open.test_fifo_rejected` on Windows (Windows has no FIFOs).
@@ -229,8 +230,10 @@ uploads its test log.
 python -m unittest discover -v
 ```
 
-The suite uses Python's `unittest`; with `requirements-dev.txt` installed it
-runs with no skips. Some tests open real Tk windows briefly. Broker tests use
+The suite uses Python's `unittest`; with `requirements-dev.txt` installed the
+only skips are the documented platform-specific ones (6 Windows-only tests on
+macOS and Linux, 1 FIFO test on Windows; see `docs/PLATFORMS.md`). Some tests
+open real Tk windows briefly. Broker tests use
 a recording transport that returns simulated HTTPS responses without opening
 sockets; the TLS tests use a local server and the test-only certificate in
 `tests/certs/` (its private key protects nothing).

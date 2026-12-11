@@ -23,7 +23,7 @@ import converter
 from converter import convert, convert_document
 from html598.layout import layout_page
 from html598.parser import parse
-from tests.helpers import symlink
+from tests.helpers import new_session, symlink
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEGACY = os.path.join(ROOT, "tests", "legacy")
@@ -642,6 +642,27 @@ class Links(unittest.TestCase):
                                    "not an .h598 document", "outside the bundle",
                                    "outside the bundle", "query string"])
 
+    # Review finding 4 (R9-18): a legacy empty named anchor stays a link
+    # target after conversion. A "#target" link scrolls to the line that
+    # holds it, in both parsers.
+    def test_empty_named_anchor_is_a_scroll_target(self):
+        from html598.session import Session
+        body = ('<p><a href="#target">go</a></p>' + "<p>filler</p>" * 40 +
+                '<p><a name="target"></a>here</p>')
+        for p in PARSERS:
+            with self.subTest(parser=p):
+                root, _, text = run(doc(body), p)
+                self.assertIn('<span id="target"></span>here', text)
+                page = layout_page(root)
+                here = [c for c in page.commands if c.kind == "text" and c.text == "here"][0]
+                self.assertEqual(page.positions["target"], here.y)
+                out = os.path.join(self.tmp, f"page-{p}.h598")
+                with open(out, "wb") as f:
+                    f.write(text.encode("utf-8"))
+                s = new_session(self, bundle_root=self.tmp)
+                s.open(out)
+                self.assertEqual(s.follow("#target").scroll_to, here.y)
+
     # Q178 step 5: local references with Windows-unsafe names are removed on
     # every OS (the same output everywhere).
     def test_windows_unsafe_local_names_removed(self):
@@ -803,6 +824,35 @@ class Cli(unittest.TestCase):
                 self.assertIn("collision", r.stderr.lower())
                 self.assertEqual(read(self.src), before)
                 self.assertFalse(os.path.exists(out))
+
+    # Review finding 2 (R9-18), Q44: a hard link is the same file under
+    # another name. Output or report hard-linked to the input, or to each
+    # other, is a collision; nothing is written and the input is unchanged.
+    def test_hard_link_collisions(self):
+        before = read(self.src)
+        out = os.path.join(self.tmp, "o.h598")
+        hard_out = os.path.join(self.tmp, "hard.h598")
+        hard_rep = os.path.join(self.tmp, "hard.json")
+        os.link(self.src, hard_out)
+        os.link(self.src, hard_rep)
+        cases = [(self.src, "-o", hard_out),
+                 (self.src, "-o", out, "--report", hard_rep)]
+        for args in cases:
+            with self.subTest(args=args):
+                r = self.cli(*args)
+                self.assertEqual(r.returncode, 2, r.stderr)
+                self.assertIn("collision", r.stderr.lower())
+                self.assertEqual(read(self.src), before)
+                self.assertFalse(os.path.exists(out))
+        other = os.path.join(self.tmp, "other.h598")
+        with open(other, "wb") as f:
+            f.write(b"existing")
+        linked_report = os.path.join(self.tmp, "other.json")
+        os.link(other, linked_report)
+        r = self.cli(self.src, "-o", other, "--report", linked_report)
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertIn("collision", r.stderr.lower())
+        self.assertEqual(read(other), b"existing")
 
     def test_operational_failures(self):  # §13 "Read and write errors remain operational failures."
         r = self.cli(os.path.join(self.tmp, "missing.html"), "-o", os.path.join(self.tmp, "x.h598"))

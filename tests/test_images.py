@@ -252,6 +252,49 @@ class BrokerInterface(unittest.TestCase):
         self.assertEqual((r.width, r.height), (3, 2))
         self.assertEqual(s.total_bytes, len(png(3, 2)))
 
+    # Review finding 3 (R9-18), §10 "16 MiB of image payload ... per
+    # navigation": a queued background request reserves its byte limit when
+    # it is queued, so queued requests can never together exceed the budget;
+    # the reservation is replaced by the bytes actually read when the result
+    # arrives.
+    def test_queued_requests_reserve_budget(self):
+        limits_seen = []
+
+        def fetch(key, limit):
+            limits_seen.append((key, limit))
+            return PENDING
+        s = ImageStore(fetch)
+        for n in range(8):                                   # 8 x 2 MiB = 16 MiB reserved
+            self.assertTrue(s.source(f"https://i.example/{n}.png").pending)
+        self.assertEqual([lim for _, lim in limits_seen], [2 * MIB] * 8)
+        self.assertEqual(s.reserved_bytes, 16 * MIB)
+        r = s.source("https://i.example/8.png")              # nothing left to reserve
+        self.assertFalse(r.ok)
+        self.assertFalse(r.pending)
+        self.assertIn("image budget", r.reason)
+        self.assertEqual(len(limits_seen), 8)                # not queued
+        data = png(3, 2)
+        s.complete("https://i.example/0.png", FetchResult(data, len(data)))
+        self.assertEqual((s.total_bytes, s.reserved_bytes), (len(data), 14 * MIB))
+        self.assertTrue(s.source("https://i.example/9.png").pending)
+        self.assertEqual(limits_seen[-1], ("https://i.example/9.png", 2 * MIB - len(data)))
+        self.assertEqual(s.reserved_bytes, 16 * MIB - len(data))
+        self.assertLessEqual(s.total_bytes + s.reserved_bytes, 16 * MIB)
+
+    # R9-18: a failed or rejected background result releases its reservation
+    # and only the bytes it read count; a stale result changes nothing.
+    def test_reservation_reconciled_on_failure(self):
+        s = ImageStore(lambda key, limit: PENDING)
+        s.source("https://i.example/a.png")
+        s.source("https://i.example/b.png")
+        self.assertEqual(s.reserved_bytes, 4 * MIB)
+        s.complete("https://i.example/a.png", FetchResult(None, 123, "E_HTTP_STATUS"))
+        self.assertEqual((s.total_bytes, s.reserved_bytes), (123, 2 * MIB))
+        self.assertIsNone(s.complete("https://i.example/zzz.png", FetchResult(b"x", 1)))
+        self.assertEqual((s.total_bytes, s.reserved_bytes), (123, 2 * MIB))
+        s.complete("https://i.example/b.png", FetchResult(b"x" * 10, 10))
+        self.assertEqual((s.total_bytes, s.reserved_bytes), (133, 0))
+
 
 class DisplayBitmaps(unittest.TestCase):
     # Q79: final bitmap dimensions checked before resizing or creating a Tk

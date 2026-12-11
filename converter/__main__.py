@@ -35,8 +35,16 @@ def main(argv=None):
     report_path = args.report or args.output + ".report.json"
     paths = {"input": args.input, "output": args.output, "report": report_path}
     real = {k: os.path.realpath(v) for k, v in paths.items()}
-    for a, b in (("input", "output"), ("input", "report"), ("output", "report")):
+
+    def same_file(a, b):
         if real[a] == real[b]:
+            return True
+        try:                                       # R9-18: hard links are the same file
+            return os.path.samefile(paths[a], paths[b])
+        except OSError:                            # a path that does not exist yet
+            return False
+    for a, b in (("input", "output"), ("input", "report"), ("output", "report")):
+        if same_file(a, b):
             print(f"converter: path collision: {a} and {b} are the same file ({paths[a]})",
                   file=sys.stderr)
             return EXIT_USAGE
