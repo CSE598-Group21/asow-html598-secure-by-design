@@ -13,7 +13,7 @@ is recorded separately.
 |----|----------------|-------------|-------|-------|-------------------------------------------|--------|
 | macOS | macOS 26.7.1 (25G241), arm64 | CPython 3.12.13 / Tk 9.0.3 | 614, OK | 6 (Windows-only tests) | PASS: `counter.h598` read from the bundle; count 0 → 1 | Verified (fresh copy) |
 | Linux | Ubuntu 24.04.5 LTS in Docker (kernel 6.12.54-linuxkit, aarch64), `xvfb-run` display | CPython 3.12.13 / Tk 9.0.4 | 614, OK | 6 (Windows-only tests) | PASS: `counter.h598` read from the bundle; count 0 → 1 | Verified (fresh copy, container); x86-64 verified in CI (`ab001ad`) |
-| Windows | — | — | — | — | — | NOT VERIFIED until the `windows-latest` job of `.github/workflows/ci.yml` passes |
+| Windows | not run locally (no Windows machine here) | — | — | — | — | Verified in CI only (run 48694770595, below) |
 
 ## GitHub Actions
 
@@ -22,9 +22,14 @@ is recorded separately.
 | [48690711323](https://github.com/CSE598-Group21/asow-html598-secure-by-design/actions/runs/48690711323) | `ab001ad` | ubuntu-latest | Ubuntu 26.04.1 LTS, x86-64 | 3.12.13 / 9.0.4 | PASS: 610 tests, 6 Windows-only skips; `script allowed OK`; Tk smoke test 0 → 1 |
 | same | `ab001ad` | macos-latest | macOS 26.7.3, arm64 | 3.12.13 / 9.0.4 | PASS: 610 tests, 6 Windows-only skips; `script allowed OK`; Tk smoke test 0 → 1 |
 | same | `ab001ad` | windows-latest | Windows Server 2025 (10.0.26100.33828), x86-64 | 3.12.13 | FAIL: 12 test cleanup errors (R9-17); all bundle tests passed, including the six `WindowsLinks` tests; the approved-script and Tk checks did not run |
+| [48694770595](https://github.com/CSE598-Group21/asow-html598-secure-by-design/actions/runs/48694770595) | `5f41159` | windows-latest | Windows Server 2025 (10.0.26100.33828), x86-64 | 3.12.13 / 8.6.12 | PASS: 614 tests, 0 failures or errors, 1 skip (`test_fifo_rejected`); all six `WindowsLinks` tests passed; `[broker] script allowed OK` for the local `examples/counter.h598`; Tk smoke test read `counter.h598` from the bundle with DukPy, count 0 → 1 |
+| same | `5f41159` | ubuntu-latest | Ubuntu 26.04.1 LTS, x86-64 | 3.12.13 / 9.0.4 | PASS: 614 tests, 0 failures or errors, 6 skips (`WindowsLinks`); `[broker] script allowed OK`; Tk smoke test 0 → 1 |
+| same | `5f41159` | macos-latest | macOS 26.7.2, arm64 | 3.12.13 / 9.0.4 | PASS: 614 tests, 0 failures or errors, 6 skips (`WindowsLinks`); `[broker] script allowed OK`; Tk smoke test 0 → 1 |
 
-Linux x86-64 is verified by the `ab001ad` run. Windows stays NOT VERIFIED until
-a run passes its suite, the approved-script check and the Tk smoke test.
+Windows, Linux x86-64 and macOS are verified by run 48694770595 on commit
+`5f41159`. On Windows, uv's Python 3.12.13 ships Tk 8.6.12 (Tk 9.0.4 on the
+other two); Tk 8.6 has no `<TouchpadScroll>` event, so the browser skips that
+binding there and scrolls with the mouse-wheel events.
 
 Platform-specific skips (the only skips the acceptance checklist accepts,
 R9-15):

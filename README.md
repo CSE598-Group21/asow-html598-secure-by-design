@@ -207,9 +207,17 @@ Expected: exit 1, stderr `E_MEDIA_TYPE` with "Convert it with: python -m convert
 
 | OS | Status |
 |---|---|
-| macOS | Verified on a fresh copy: full suite and `tools/tk_smoke.py` (see `docs/PLATFORMS.md`). |
-| Linux | Verified: fresh copy in an Ubuntu 24.04 container (ARM64), and the `ubuntu-latest` CI job (Ubuntu 26.04, x86-64) passed on `ab001ad`. |
-| Windows | NOT VERIFIED until the `windows-latest` CI job passes. Local files are opened by `html598/winfs.py` (Decision Q178). |
+| macOS | Verified: fresh copy on macOS 26.7.1 (ARM64), and the `macos-latest` CI job (macOS 26.7.2, ARM64, Tk 9.0.4) passed on `5f41159`. |
+| Linux | Verified: fresh copy in an Ubuntu 24.04 container (ARM64), and the `ubuntu-latest` CI job (Ubuntu 26.04.1, x86-64, Tk 9.0.4) passed on `5f41159`. |
+| Windows | Verified: the `windows-latest` CI job (Windows Server 2025, x86-64, Tk 8.6.12) passed on `5f41159`: full suite, the local counter page with its approved script, and the Tk counter 0 → 1. Local files are opened by `html598/winfs.py` (Decision Q178). |
+
+Run: [48694770595](https://github.com/CSE598-Group21/asow-html598-secure-by-design/actions/runs/48694770595). Each OS ran 614 tests with 0 failures or errors. The only
+skips are the documented platform-specific ones: the 6 Windows-only
+`tests.test_bundle.WindowsLinks` tests on macOS and Linux, and
+`tests.test_bundle.Open.test_fifo_rejected` on Windows (Windows has no FIFOs).
+On Windows, uv's Python 3.12.13 ships Tk 8.6.12, which has no `<TouchpadScroll>`
+event; trackpad scrolling there uses the mouse-wheel events (trackpad behaviour
+is a manual check and is NOT VERIFIED on any OS).
 
 `.github/workflows/ci.yml` runs the setup steps above, the full suite and
 `tools/tk_smoke.py` on Windows, Linux and macOS for every push. Each run
