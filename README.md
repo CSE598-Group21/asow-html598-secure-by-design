@@ -208,7 +208,7 @@ Expected: exit 1, stderr `E_MEDIA_TYPE` with "Convert it with: python -m convert
 | OS | Status |
 |---|---|
 | macOS | Verified on a fresh copy: full suite and `tools/tk_smoke.py` (see `docs/PLATFORMS.md`). |
-| Linux | Verified on a fresh copy in an Ubuntu 24.04 container (aarch64); x86_64 NOT VERIFIED until the `ubuntu-latest` CI job passes. |
+| Linux | Verified: fresh copy in an Ubuntu 24.04 container (ARM64), and the `ubuntu-latest` CI job (Ubuntu 26.04, x86-64) passed on `ab001ad`. |
 | Windows | NOT VERIFIED until the `windows-latest` CI job passes. Local files are opened by `html598/winfs.py` (Decision Q178). |
 
 `.github/workflows/ci.yml` runs the setup steps above, the full suite and

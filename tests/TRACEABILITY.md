@@ -1,7 +1,7 @@
 # Traceability matrix
 
 Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
-(`.venv/bin/python -m unittest discover -v`, Stage 9: 610 tests, OK).
+(`.venv/bin/python -m unittest discover -v`, Stage 9: 614 tests, OK).
 
 | Spec § | Requirement (quoted) | Test | Status |
 |--------|----------------------|------|--------|
@@ -660,6 +660,10 @@ Spec = HTML 5.98 Design Document v9.0. Status is from the last full run
 | Q181 | Q181, owner requirement (same behaviour on every OS): the CLIs write UTF-8 even when the platform's stream encoding is a legacy code page, as for a redirected stream on Windows. PYTHONIOENCODING=cp1252 simulates that. | test_portability.CliOutput.test_browser_error_message_is_utf8 | PASS |
 | Q181 | Q181, owner requirement (same behaviour on every OS): the CLIs write UTF-8 even when the platform's stream encoding is a legacy code page, as for a redirected stream on Windows. PYTHONIOENCODING=cp1252 simulates that. | test_portability.CliOutput.test_converter_error_message_is_utf8 | PASS |
 | Q180 | Q180: the README security demos are prepared by one Python command on every OS (no rm/cp/printf/shasum). | test_portability.DemoSetup.test_demo_setup | PASS |
+| Q181 | Q181: temporary Git repositories are removed on every OS. Git marks its object files read-only, which Windows refuses to delete; the cleanup makes only those files writable and retries. Any other cleanup error is raised. | test_portability.GitRepoCleanup.test_read_only_git_object_retried | PASS |
+| Q181 | Q181: temporary Git repositories are removed on every OS. Git marks its object files read-only, which Windows refuses to delete; the cleanup makes only those files writable and retries. Any other cleanup error is raised. | test_portability.GitRepoCleanup.test_other_read_only_file_raises | PASS |
+| Q181 | Q181: temporary Git repositories are removed on every OS. Git marks its object files read-only, which Windows refuses to delete; the cleanup makes only those files writable and retries. Any other cleanup error is raised. | test_portability.GitRepoCleanup.test_other_errors_raise | PASS |
+| Q181 | Q181: temporary Git repositories are removed on every OS. Git marks its object files read-only, which Windows refuses to delete; the cleanup makes only those files writable and retries. Any other cleanup error is raised. | test_portability.GitRepoCleanup.test_whole_repository_removed | PASS |
 | Q182 | Q182: tools/tk_smoke.py opens the counter page in the real Tk window, clicks "Add one" and sees the count change, on every OS. | test_portability.TkSmoke.test_tk_smoke_tool | PASS |
 
 ## Stage 7: real-world corpus (Q159)

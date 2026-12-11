@@ -55,7 +55,11 @@ jobs:
           cat dump-err.txt | tee -a test-log.txt; grep -q "script allowed OK" dump-err.txt
           $X python tools/tk_smoke.py | tee -a test-log.txt
 
-      - name: README setup, tests and Tk smoke test (Windows)
+      # Windows runs in separate steps so the approved-script and Tk checks run
+      # whenever setup succeeded, even if the suite fails. Any failing step
+      # still fails the job.
+      - name: README setup (Windows)
+        id: win_setup
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
@@ -68,11 +72,36 @@ jobs:
           python tools\fetch_wbe.py
           python -c "import platform; print('OS:', platform.platform())"
           cmd /c ver
+
+      - name: Test suite (Windows)
+        if: runner.os == 'Windows' && steps.win_setup.outcome == 'success'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          .venv\Scripts\Activate.ps1
           python -m unittest discover -v 2>&1 | Tee-Object -FilePath test-log.txt
+
+      - name: Local page with its approved script (Windows)
+        if: always() && runner.os == 'Windows' && steps.win_setup.outcome == 'success'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          .venv\Scripts\Activate.ps1
           # A local .h598 page read through the Windows bundle code, with the approved script.
           python -m html598 --dump --policy examples/policy.json examples/counter.h598 > dump.json 2> dump-err.txt
+          $code = $LASTEXITCODE
           Get-Content dump-err.txt | Tee-Object -FilePath test-log.txt -Append
+          if ($code -ne 0) { throw "python -m html598 exited with $code" }
           if (-not (Select-String -Path dump-err.txt -Pattern 'script allowed OK' -Quiet)) { throw 'counter page did not load with its approved script' }
+
+      - name: Tk smoke test (Windows)
+        if: always() && runner.os == 'Windows' && steps.win_setup.outcome == 'success'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          .venv\Scripts\Activate.ps1
           python tools\tk_smoke.py | Tee-Object -FilePath test-log.txt -Append
 
       - name: Skipped tests

@@ -27,7 +27,7 @@ class TkPainter(unittest.TestCase):
 
     def tearDown(self):
         for b in getattr(self, "browsers", []):
-            b.window.destroy()
+            b.close()                       # Q178: closes the window and releases the bundle folder
         self.tmp.cleanup()
 
     def open(self, body, title=None, images=None, name="page.h598"):

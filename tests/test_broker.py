@@ -333,7 +333,7 @@ class SessionClose(Base):
     # bundle folder is released when the session or test ends.
     def test_close_releases_bundle(self):
         tmp = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, tmp, True)
+        self.addCleanup(lambda: os.path.exists(tmp) and shutil.rmtree(tmp))   # the test removes it
         with open(os.path.join(tmp, "p.h598"), "wb") as f:
             f.write(b'<h598 version="5.98"><p>x</p></h598>')
         s = Session(bundle_root=tmp, transport=self.transport, stderr=self.stderr)
@@ -348,7 +348,7 @@ class SessionClose(Base):
 
     def test_context_manager_closes(self):
         tmp = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, tmp, True)
+        self.addCleanup(shutil.rmtree, tmp)
         with open(os.path.join(tmp, "p.h598"), "wb") as f:
             f.write(b'<h598 version="5.98"><p>x</p></h598>')
         with Session(bundle_root=tmp, transport=self.transport, stderr=self.stderr) as s:

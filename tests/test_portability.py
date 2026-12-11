@@ -107,7 +107,8 @@ class LineEndings(unittest.TestCase):
 
     def attrs(self, path):
         tmp = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, tmp)
+        from tests.helpers import rmtree_git_repo
+        self.addCleanup(rmtree_git_repo, tmp)              # a throwaway repository
         subprocess.run(["git", "init", "-q"], cwd=tmp, check=True)
         shutil.copy(os.path.join(ROOT, ".gitattributes"), tmp)
         out = subprocess.run(["git", "check-attr", "text", "eol", "binary", "--", path], cwd=tmp,
@@ -195,6 +196,63 @@ class DemoSetup(unittest.TestCase):
         with open(os.path.join(out, "bad-policy.json"), encoding="utf-8") as f:
             self.assertEqual(json.load(f), {"version": 2, "documents": []})
         self.assertIn(hashlib.sha256(original).hexdigest(), r.stdout)
+
+
+class GitRepoCleanup(unittest.TestCase):
+    """Q181: temporary Git repositories are removed on every OS. Git marks
+    its object files read-only, which Windows refuses to delete; the cleanup
+    makes only those files writable and retries. Any other cleanup error is
+    raised."""
+
+    def setUp(self):
+        from tests.helpers import _git_repo_onexc
+        self.onexc = _git_repo_onexc
+        self.tmp = tempfile.mkdtemp()
+        from tests.helpers import rmtree_git_repo
+        self.addCleanup(rmtree_git_repo, self.tmp)
+
+    def readonly(self, *parts):
+        import stat
+        path = os.path.join(self.tmp, *parts)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as f:
+            f.write(b"x")
+        os.chmod(path, stat.S_IREAD)
+        return path
+
+    def test_read_only_git_object_retried(self):
+        path = self.readonly("repo", ".git", "objects", "5d", "0cfc")
+        self.onexc(os.unlink, path, PermissionError(13, "Access is denied", path))
+        self.assertFalse(os.path.exists(path))
+
+    def test_other_read_only_file_raises(self):
+        path = self.readonly("repo", "notes.txt")
+        with self.assertRaises(PermissionError):
+            self.onexc(os.unlink, path, PermissionError(13, "Access is denied", path))
+        self.assertTrue(os.path.exists(path))
+        import stat
+        os.chmod(path, stat.S_IREAD | stat.S_IWRITE)      # so this test's cleanup can run
+
+    def test_other_errors_raise(self):
+        path = os.path.join(self.tmp, "repo", ".git", "objects")
+        os.makedirs(path)
+        with self.assertRaises(OSError):
+            self.onexc(os.rmdir, path, OSError(32, "in use", path))     # not read-only
+        with self.assertRaises(FileNotFoundError):
+            self.onexc(os.unlink, path + "/gone", FileNotFoundError(2, "missing"))
+
+    def test_whole_repository_removed(self):
+        from tests.helpers import rmtree_git_repo
+        repo = os.path.join(self.tmp, "repo")
+        os.makedirs(repo)
+        subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+        with open(os.path.join(repo, "f.txt"), "wb") as f:
+            f.write(b"x")
+        subprocess.run(["git", "add", "f.txt"], cwd=repo, check=True)
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                        "commit", "-qm", "x"], cwd=repo, check=True)
+        rmtree_git_repo(repo)
+        self.assertFalse(os.path.exists(repo))
 
 
 class TkSmoke(unittest.TestCase):

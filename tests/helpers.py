@@ -18,6 +18,28 @@ def new_session(test, **kw):
     return session
 
 
+def _git_repo_onexc(func, path, exc):
+    """shutil.rmtree error handler for temporary Git repositories (Q181).
+    Git stores object files read-only; Windows refuses to delete them. Only
+    that case is retried: a PermissionError while deleting a read-only file
+    inside a .git directory. Every other error is raised."""
+    import stat
+    parts = os.path.normpath(path).split(os.sep)
+    if (isinstance(exc, PermissionError) and func in (os.unlink, os.remove)
+            and ".git" in parts[:-1] and os.path.isfile(path)
+            and not os.stat(path).st_mode & stat.S_IWRITE):
+        os.chmod(path, stat.S_IREAD | stat.S_IWRITE)
+        func(path)
+        return
+    raise exc
+
+
+def rmtree_git_repo(path):
+    """Remove a temporary folder that holds a Git repository (Q181)."""
+    import shutil
+    shutil.rmtree(path, onexc=_git_repo_onexc)
+
+
 def symlink(test, target, link):
     """os.symlink for tests (Q181). On Windows a directory link needs
     target_is_directory, and creating any symlink needs Developer Mode or

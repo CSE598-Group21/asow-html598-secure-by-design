@@ -29,7 +29,7 @@ measurement is lost.
 | Baseline (before Q173/Q174) | 562 OK | 3,750 / 3,919 = 95.69% | 1,396 / 1,510 = 92.45% (84 partial) | 94.79% |
 | After Q173 removals and Q174 tests | 571 OK | 3,779 / 3,908 = 96.70% | 1,416 / 1,508 = 93.90% (74 partial) | 95.92% |
 | Final (after Q177, traceability checklist and benchmark tools) | 584 OK | 3,788 / 3,915 = 96.76% | 1,420 / 1,510 = 94.04% (72 partial) | 96.00% |
-| After Q178-Q182 (Windows support), macOS run | 610 OK (6 Windows-only skips) | 3,894 / 4,143 = 93.99% | 1,456 / 1,574 = 92.50% (78 partial) | 93.58% |
+| After Q178-Q182 (Windows support), macOS run | 614 OK (6 Windows-only skips) | 3,894 / 4,143 = 93.99% | 1,456 / 1,574 = 92.50% (78 partial) | 93.58% |
 
 Changes between the runs:
 

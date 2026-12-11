@@ -8,6 +8,8 @@ import sys
 import tempfile
 import unittest
 
+from tests.helpers import rmtree_git_repo
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PIN = "6935c28b488e861292a2d48d0047b20e4df59b6a"
 SCRIPT = os.path.join(ROOT, "tools", "fetch_wbe.py")
@@ -24,7 +26,7 @@ class FetchWbe(unittest.TestCase):
 
     def project(self):
         tmp = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, tmp)
+        self.addCleanup(rmtree_git_repo, tmp)              # holds vendor/wbe repositories
         os.makedirs(os.path.join(tmp, "tools"))
         os.makedirs(os.path.join(tmp, "vendor"))
         shutil.copy(SCRIPT, os.path.join(tmp, "tools", "fetch_wbe.py"))
@@ -86,7 +88,7 @@ class FetchWbe(unittest.TestCase):
     # so the test works in any copy of the project (a clone or not).
     def test_ignore_rules(self):
         tmp = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, tmp)
+        self.addCleanup(rmtree_git_repo, tmp)              # a throwaway repository
         git(tmp, "init", "-q")
         shutil.copy(os.path.join(ROOT, ".gitignore"), tmp)
         for path, ignored in (("vendor/wbe/", True), ("vendor/WBE_PIN", False),
