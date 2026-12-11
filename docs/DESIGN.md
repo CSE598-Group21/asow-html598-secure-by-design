@@ -324,4 +324,4 @@ This appendix records the observed results of the final implementation run.
 - Done: native Windows, verified by the GitHub Actions run of commit `5f41159` on Windows Server 2025 x86-64 with Tk 8.6.12, together with Linux x86-64 and macOS, and the review fixes by run 48729489078 on commit `4be38b3` (`docs/PLATFORMS.md`).
 - NOT VERIFIED: the Mac visual check of the Stage 3 demo, trackpad scrolling, the counter judged by eye, live HTTPS form POSTs, live image loading, corpus pages viewed in the Tk window, and the README steps on a true clean clone of an approved commit.
 
-Background image loading, directory conversion, and the Page Permissions panel remain optional extensions.
+Background image loading is implemented: network images load on a worker thread and are applied on the Tk thread (Decision Q124). Directory conversion and the Page Permissions panel remain optional extensions.
