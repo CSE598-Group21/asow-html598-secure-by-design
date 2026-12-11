@@ -28,14 +28,17 @@ is recorded separately.
 | [48729489078](https://github.com/CSE598-Group21/asow-html598-secure-by-design/actions/runs/48729489078) | `4be38b3` | windows-latest | Windows Server 2025 (10.0.26100.33828), x86-64 | 3.12.13 / 8.6.12 | PASS: 625 tests, 0 failures or errors, 1 skip (`test_fifo_rejected`); the R9-18 regression tests passed; `[broker] script allowed OK`; Tk smoke test 0 → 1 |
 | same | `4be38b3` | ubuntu-latest | Ubuntu 26.04.1 LTS, x86-64 | 3.12.13 / 9.0.4 | PASS: 625 tests, 0 failures or errors, 6 skips (`WindowsLinks`); `[broker] script allowed OK`; Tk smoke test 0 → 1 |
 | same | `4be38b3` | macos-latest | macOS 26.7.2, arm64 | 3.12.13 / 9.0.4 | PASS: 625 tests, 0 failures or errors, 6 skips (`WindowsLinks`); `[broker] script allowed OK`; Tk smoke test 0 → 1 |
+| [48752904089](https://github.com/CSE598-Group21/asow-html598-secure-by-design/actions/runs/48752904089) | `83901c0` | windows-latest | Windows Server 2025 (10.0.26100.33828), x86-64 | 3.12.13 / 8.6.12 | PASS: 634 tests, 0 failures or errors, 1 skip (`test_fifo_rejected`); the R9-20 and Q183 tests passed; `[broker] script allowed OK`; Tk smoke test 0 → 1 |
+| same | `83901c0` | ubuntu-latest | Ubuntu 26.04.1 LTS, x86-64 | 3.12.13 / 9.0.4 | PASS: 634 tests, 0 failures or errors, 6 skips (`WindowsLinks`); `[broker] script allowed OK`; Tk smoke test 0 → 1 |
+| same | `83901c0` | macos-latest | macOS 26.7.3, arm64 | 3.12.13 / 9.0.4 | PASS: 634 tests, 0 failures or errors, 6 skips (`WindowsLinks`); `[broker] script allowed OK`; Tk smoke test 0 → 1 |
 
 Windows, Linux x86-64 and macOS are verified by run 48694770595 on commit
 `5f41159`. The review fixes made after that commit (R9-18) are verified by run
 48729489078 on commit `4be38b3` on all three systems, and locally on macOS and
 Ubuntu ARM64 (625 tests). The R9-20 fixes (cookie Max-Age cap, README
-converter example) and Q183 (label click on a button) are verified locally on
-macOS and Ubuntu ARM64 (634 tests) and remain NOT VERIFIED on Windows until
-their CI run passes. On Windows, uv's Python 3.12.13 ships Tk 8.6.12 (Tk 9.0.4 on the
+converter example) and Q183 (label click on a button) are verified by run
+48752904089 on commit `83901c0` on Windows, Linux and macOS (634 tests each),
+and locally on macOS and Ubuntu ARM64. On Windows, uv's Python 3.12.13 ships Tk 8.6.12 (Tk 9.0.4 on the
 other two); Tk 8.6 has no `<TouchpadScroll>` event, so the browser skips that
 binding there and scrolls with the mouse-wheel events.
 
