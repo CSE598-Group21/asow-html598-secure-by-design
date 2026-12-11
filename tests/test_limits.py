@@ -32,7 +32,7 @@ from html598.images import ImageStore
 from html598.parser import ParseError, parse
 from html598.policy import PolicyError, load_policy, parse_policy
 from html598.session import Session
-from tests.helpers import png
+from tests.helpers import png, new_session
 from tests.net_helpers import FakeClock, FakeSocket, http_response
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -52,7 +52,7 @@ def doc_of_size(n):
 def script_bundle(test, sources, body='<p id="v">x</p>', during_open=None):
     root = tempfile.mkdtemp()
     test.addCleanup(shutil.rmtree, root)
-    with open(os.path.join(root, "p.h598"), "w") as f:
+    with open(os.path.join(root, "p.h598"), "w", encoding="utf-8", newline="") as f:
         f.write(f'<h598 version="5.98">{body}</h598>')
     entries = []
     for i, src in enumerate(sources):
@@ -61,9 +61,9 @@ def script_bundle(test, sources, body='<p id="v">x</p>', during_open=None):
             f.write(src)
         entries.append({"asset": name, "sha256": hashlib.sha256(src).hexdigest()})
     pol = os.path.join(root, "policy.json")
-    with open(pol, "w") as f:
+    with open(pol, "w", encoding="utf-8", newline="") as f:
         json.dump({"version": 1, "documents": [{"bundleDocument": "p.h598", "scripts": entries}]}, f)
-    s = Session(policy=load_policy(pol, root), bundle_root=root, transport=RecordingTransport(),
+    s = new_session(test, policy=load_policy(pol, root), bundle_root=root, transport=RecordingTransport(),
                 stderr=io.StringIO())
     if during_open is not None:
         with during_open:
@@ -109,7 +109,7 @@ class Values(unittest.TestCase):
                    "converter/__main__.py", "converter/serialize.py", "converter/repair.py"]
         for path in modules:
             with self.subTest(path=path):
-                tree = ast.parse(open(os.path.join(ROOT, path)).read())
+                tree = ast.parse(open(os.path.join(ROOT, path), encoding="utf-8").read())
                 imports = [n for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)
                            and any(a.name == "limits" for a in n.names)]
                 self.assertTrue(imports, f"{path} does not import limits")
@@ -147,14 +147,14 @@ class SharedSource(unittest.TestCase):
         orig = Bundle.read
         with mock.patch.object(Bundle, "read", lambda b, i, lim: reads.append(lim) or orig(b, i, lim)):
             with patched("NATIVE_DOCUMENT_BYTES", 150):
-                s = Session(bundle_root=root, transport=RecordingTransport(), stderr=io.StringIO())
+                s = new_session(self, bundle_root=root, transport=RecordingTransport(), stderr=io.StringIO())
                 s.open(os.path.join(root, "p.h598"))
         self.assertEqual(reads, [150])
         self.assertIn("E_LIMIT", s.current.status)
         t = RecordingTransport({("GET", "https://x.example/p.h598"): http_response(
             200, "OK", H598, doc_of_size(200))})
         with patched("NATIVE_DOCUMENT_BYTES", 150):
-            s = Session(transport=t, network=True, stderr=io.StringIO())
+            s = new_session(self, transport=t, network=True, stderr=io.StringIO())
             s.open("https://x.example/p.h598")
         self.assertEqual(t.requests[0].body_limit, 150)
         self.assertIn("E_LIMIT", s.current.status)
@@ -279,7 +279,7 @@ class Boundaries(unittest.TestCase):
             with self.subTest(size=size):
                 t = RecordingTransport({("GET", "https://x.example/p.h598"): http_response(
                     200, "OK", H598, doc_of_size(size))})
-                s = Session(transport=t, network=True, stderr=io.StringIO())
+                s = new_session(self, transport=t, network=True, stderr=io.StringIO())
                 s.open("https://x.example/p.h598")
                 self.assertEqual(s.current.kind == "network", ok, s.current.status)
                 if not ok:
@@ -292,7 +292,7 @@ class Boundaries(unittest.TestCase):
             with self.subTest(size=size):
                 with open(os.path.join(root, "p.h598"), "wb") as f:
                     f.write(doc_of_size(size))
-                s = Session(bundle_root=root, transport=RecordingTransport(), stderr=io.StringIO())
+                s = new_session(self, bundle_root=root, transport=RecordingTransport(), stderr=io.StringIO())
                 s.open(os.path.join(root, "p.h598"))
                 self.assertEqual(s.current.kind == "bundle", ok, s.current.status)
                 if not ok:
@@ -421,7 +421,7 @@ class EarlyChecks(unittest.TestCase):
             got.append(len(data))
             return data
         with mock.patch.object(Bundle, "read", spy):
-            Session(bundle_root=root, transport=RecordingTransport(),
+            new_session(self, bundle_root=root, transport=RecordingTransport(),
                     stderr=io.StringIO()).open(os.path.join(root, "p.h598"))
         self.assertEqual(got, [limits.NATIVE_DOCUMENT_BYTES + 1])
 

@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def run(*args):
     return subprocess.run([sys.executable, "-m", "html598", *args], cwd=ROOT,
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, encoding="utf-8")
 
 
 class Cli(unittest.TestCase):
@@ -30,7 +30,7 @@ class Cli(unittest.TestCase):
         with open(os.path.join(self.bundle, "img", "a.png"), "wb") as f:
             f.write(png(9, 4))
         self.page = os.path.join(self.bundle, "page.h598")
-        with open(self.page, "w") as f:
+        with open(self.page, "w", encoding="utf-8", newline="") as f:
             f.write('<h598 version="5.98"><p><img src="img/a.png" />'
                     '<img src="https://cdn.example/x.png" alt="net" /></p></h598>')
 
@@ -61,7 +61,7 @@ class Cli(unittest.TestCase):
     # R4-4: parse failures exit 1; §10 error with a source location and reason.
     def test_parse_failure_exit_code(self):
         bad = os.path.join(self.bundle, "bad.h598")
-        with open(bad, "w") as f:
+        with open(bad, "w", encoding="utf-8", newline="") as f:
             f.write('<h598 version="5.98"><script>x</script></h598>')
         out = run("--dump", bad)
         self.assertEqual(out.returncode, 1)
@@ -74,7 +74,7 @@ class Cli(unittest.TestCase):
         examples = os.path.join(ROOT, "examples")
         work = os.path.join(self.tmp, "ex")
         shutil.copytree(examples, work)
-        with open(os.path.join(work, "counter.js"), "a") as f:
+        with open(os.path.join(work, "counter.js"), "a", encoding="utf-8", newline="") as f:
             f.write('ui.setText("value", "42");\n')
         policy = os.path.join(examples, "policy.json")
         for engine in ("dukpy", "mock"):

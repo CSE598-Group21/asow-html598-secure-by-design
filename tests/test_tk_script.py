@@ -19,7 +19,7 @@ from html598.broker import ImageWorker, RecordingTransport
 from html598.cookies import CookieJar
 from html598.policy import load_policy
 from html598.session import Session
-from tests.helpers import png
+from tests.helpers import png, new_session
 from tests.net_helpers import http_response
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -58,19 +58,19 @@ class Base(unittest.TestCase):
     def bundle(self, page, scripts, engine="dukpy"):
         root = os.path.join(self.tmp, "b")
         os.makedirs(root, exist_ok=True)
-        with open(os.path.join(root, "page.h598"), "w") as f:
+        with open(os.path.join(root, "page.h598"), "w", encoding="utf-8", newline="") as f:
             f.write(page)
         entries = []
         for name, src in scripts:
-            with open(os.path.join(root, name), "w") as f:
+            with open(os.path.join(root, name), "w", encoding="utf-8", newline="") as f:
                 f.write(src)
             entries.append({"asset": name, "sha256": hashlib.sha256(src.encode()).hexdigest()})
         pol = os.path.join(self.tmp, "p.json")
-        with open(pol, "w") as f:
+        with open(pol, "w", encoding="utf-8", newline="") as f:
             json.dump({"version": 1, "documents": [{"bundleDocument": "page.h598",
                                                     "scripts": entries}]}, f)
-        s = Session(policy=load_policy(pol, root), bundle_root=root, js_engine=engine,
-                    transport=RecordingTransport(), stderr=open(os.devnull, "w"))
+        s = new_session(self, policy=load_policy(pol, root), bundle_root=root, js_engine=engine,
+                    transport=RecordingTransport(), stderr=open(os.devnull, "w", encoding="utf-8", newline=""))
         return self.open(os.path.join(root, "page.h598"), s)
 
     def click(self, b, element_id):
@@ -88,9 +88,9 @@ class CounterWindow(Base):
                 os.makedirs(root)
                 for name in ("counter.h598", "counter.js"):
                     shutil.copy(os.path.join(EXAMPLES, name), root)
-                s = Session(policy=load_policy(os.path.join(EXAMPLES, "policy.json"), root),
+                s = new_session(self, policy=load_policy(os.path.join(EXAMPLES, "policy.json"), root),
                             bundle_root=root, js_engine=engine, transport=RecordingTransport(),
-                            stderr=open(os.devnull, "w"))
+                            stderr=open(os.devnull, "w", encoding="utf-8", newline=""))
                 b = self.open(os.path.join(root, "counter.h598"), s)
                 self.assertIn("0", canvas_texts(b))
                 self.click(b, "add")
@@ -104,12 +104,12 @@ class CounterWindow(Base):
         root = os.path.join(self.tmp, "t")
         os.makedirs(root)
         shutil.copy(os.path.join(EXAMPLES, "counter.h598"), root)
-        with open(os.path.join(EXAMPLES, "counter.js")) as f:
+        with open(os.path.join(EXAMPLES, "counter.js"), encoding="utf-8") as f:
             src = f.read()
-        with open(os.path.join(root, "counter.js"), "w") as f:
+        with open(os.path.join(root, "counter.js"), "w", encoding="utf-8", newline="") as f:
             f.write(src.replace("+= 1", "+= 5"))
-        s = Session(policy=load_policy(os.path.join(EXAMPLES, "policy.json"), root),
-                    bundle_root=root, transport=RecordingTransport(), stderr=open(os.devnull, "w"))
+        s = new_session(self, policy=load_policy(os.path.join(EXAMPLES, "policy.json"), root),
+                    bundle_root=root, transport=RecordingTransport(), stderr=open(os.devnull, "w", encoding="utf-8", newline=""))
         b = self.open(os.path.join(root, "counter.h598"), s)
         self.assertIn("E_INTEGRITY", b.status_bar.cget("text"))
         self.click(b, "add")
@@ -237,12 +237,12 @@ class SettledParity(Base):
 
     # Q143/R5-4: settled --dump and Tk commands equal with identical inputs and recorded responses.
     def test_network_image_settled_parity(self):
-        dump_session = Session(transport=RecordingTransport(self.responses()), network=True,
-                               jar=CookieJar(), stderr=open(os.devnull, "w"))
+        dump_session = new_session(self, transport=RecordingTransport(self.responses()), network=True,
+                               jar=CookieJar(), stderr=open(os.devnull, "w", encoding="utf-8", newline=""))
         dump_session.open("https://comments.example/img.h598")
         expected = [c.to_json() for c in dump_session.current.page.commands]
-        s = Session(transport=RecordingTransport(self.responses()), network=True, jar=CookieJar(),
-                    stderr=open(os.devnull, "w"))
+        s = new_session(self, transport=RecordingTransport(self.responses()), network=True, jar=CookieJar(),
+                    stderr=open(os.devnull, "w", encoding="utf-8", newline=""))
         s.image_worker = ImageWorker(s.broker)
         b = self.open("https://comments.example/img.h598", s)
         deadline = time.monotonic() + 5
@@ -259,10 +259,10 @@ class SettledParity(Base):
         out = subprocess.run([sys.executable, "-m", "html598", "--dump", "--policy",
                               os.path.join(EXAMPLES, "policy.json"),
                               os.path.join(EXAMPLES, "counter.h598")],
-                             cwd=ROOT, capture_output=True, text=True, check=True)
-        s = Session(policy=load_policy(os.path.join(EXAMPLES, "policy.json"), EXAMPLES),
+                             cwd=ROOT, capture_output=True, text=True, check=True, encoding="utf-8")
+        s = new_session(self, policy=load_policy(os.path.join(EXAMPLES, "policy.json"), EXAMPLES),
                     bundle_root=EXAMPLES, transport=RecordingTransport(),
-                    stderr=open(os.devnull, "w"))
+                    stderr=open(os.devnull, "w", encoding="utf-8", newline=""))
         b = self.open(os.path.join(EXAMPLES, "counter.h598"), s)
         self.assertEqual(json.loads(out.stdout), [c.to_json() for c in b.page.commands])
 

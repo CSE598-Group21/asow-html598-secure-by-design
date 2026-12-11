@@ -17,6 +17,7 @@ import unittest
 from html598 import limits
 
 from html598 import broker as B
+from html598.bundle import WINDOWS as B_WINDOWS
 from html598.broker import Activation, Broker, RecordingTransport
 from html598.cookies import CookieJar
 from html598.http import HTTPError
@@ -24,7 +25,7 @@ from html598.layout import layout_page
 from html598.parser import parse
 from html598.policy import DocumentPolicy, Grant, load_policy
 from html598.session import Session
-from tests.helpers import png
+from tests.helpers import png, new_session
 from tests.net_helpers import http_response
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -59,7 +60,7 @@ class Base(unittest.TestCase):
         self.policy = load_policy(os.path.join(PAGES, "request_forms_policy.json"))
 
     def session(self, network=True, policy="default", **kw):
-        return Session(policy=self.policy if policy == "default" else policy,
+        return new_session(self, policy=self.policy if policy == "default" else policy,
                        transport=self.transport, network=network, jar=self.jar,
                        stderr=self.stderr, **kw)
 
@@ -223,7 +224,7 @@ class FormBinding(Base):
         tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp)
         shutil.copy(os.path.join(PAGES, "hidden_input.h598"), tmp)
-        s = Session(policy=None, bundle_root=tmp, transport=self.transport, network=True,
+        s = new_session(self, policy=None, bundle_root=tmp, transport=self.transport, network=True,
                     jar=self.jar, stderr=self.stderr)
         s.open(os.path.join(tmp, "hidden_input.h598"))
         self.assertEqual(s.current.kind, "error")
@@ -325,6 +326,35 @@ class FormResponses(Base):
         self.assertNotIn("SECRETCOOKIE", text)
         self.assertIn("form denied DENY_FIELDS", text)
         self.assertIn("form allowed OK", text)
+
+
+class SessionClose(Base):
+    # Q178 (R9-13 revised): a session closes its bundle explicitly, so the
+    # bundle folder is released when the session or test ends.
+    def test_close_releases_bundle(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, True)
+        with open(os.path.join(tmp, "p.h598"), "wb") as f:
+            f.write(b'<h598 version="5.98"><p>x</p></h598>')
+        s = Session(bundle_root=tmp, transport=self.transport, stderr=self.stderr)
+        s.open(os.path.join(tmp, "p.h598"))
+        self.assertEqual(s.current.kind, "bundle", s.current.status)
+        bundle = s.bundle
+        s.close()
+        s.close()                                            # idempotent
+        self.assertIsNone(bundle.fd if not B_WINDOWS else bundle.handle)
+        shutil.rmtree(tmp)
+        self.assertFalse(os.path.exists(tmp))
+
+    def test_context_manager_closes(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, True)
+        with open(os.path.join(tmp, "p.h598"), "wb") as f:
+            f.write(b'<h598 version="5.98"><p>x</p></h598>')
+        with Session(bundle_root=tmp, transport=self.transport, stderr=self.stderr) as s:
+            s.open(os.path.join(tmp, "p.h598"))
+            bundle = s.bundle
+        self.assertIsNone(bundle.fd if not B_WINDOWS else bundle.handle)
 
 
 class FormActivation(Base):
@@ -459,7 +489,7 @@ class Images(Base):
         with open(os.path.join(tmp, "p.h598"), "wb") as f:
             f.write(b'<h598 version="5.98"><p><img src="https://cdn.example/a.png" alt="a" />'
                     b'</p></h598>')
-        s = Session(policy=None, bundle_root=tmp, transport=self.transport, network=False,
+        s = new_session(self, policy=None, bundle_root=tmp, transport=self.transport, network=False,
                     jar=self.jar, stderr=self.stderr)
         s.open(os.path.join(tmp, "p.h598"))
         self.assertEqual(self.transport.requests, [])
@@ -489,11 +519,11 @@ class BundleDocuments(Base):
             f.write(png(6, 3))
 
     def write(self, rel, text):
-        with open(os.path.join(self.root, rel), "w") as f:
+        with open(os.path.join(self.root, rel), "w", encoding="utf-8", newline="") as f:
             f.write(text)
 
     def start(self, network=True):
-        s = Session(policy=None, bundle_root=self.root, transport=self.transport,
+        s = new_session(self, policy=None, bundle_root=self.root, transport=self.transport,
                     network=network, jar=self.jar, stderr=self.stderr)
         s.open(os.path.join(self.root, "index.h598"))
         self.assertEqual(s.current.kind, "bundle", s.current.status)
@@ -549,18 +579,18 @@ class BundleDocuments(Base):
         self.write("form.h598", '<h598 version="5.98"><form id="f" cap="g"><input name="a" />'
                    '<button id="go" type="submit">Go</button></form></h598>')
         pol_path = os.path.join(self.tmp, "p.json")
-        with open(pol_path, "w") as f:
+        with open(pol_path, "w", encoding="utf-8", newline="") as f:
             f.write('{"version": 1, "documents": [{"bundleDocument": "form.h598", "formGrants": '
                     '[{"id": "g", "form": "f", "method": "POST", "fields": ["a"], '
                     '"url": "https://comments.example/comments", "credentials": "omit"}]}]}')
-        s = Session(policy=load_policy(pol_path, self.root), bundle_root=self.root,
+        s = new_session(self, policy=load_policy(pol_path, self.root), bundle_root=self.root,
                     transport=self.transport, network=True, jar=self.jar, stderr=self.stderr)
         s.open(os.path.join(self.root, "form.h598"))
         self.assertTrue(s.submit_button("go", {}, Activation()).ok)
         self.assertEqual(header(self.posts()[0], "Origin"), ["null"])
 
     def test_start_outside_bundle(self):  # Q129
-        s = Session(policy=None, bundle_root=os.path.join(self.root, "dir"),
+        s = new_session(self, policy=None, bundle_root=os.path.join(self.root, "dir"),
                     transport=self.transport, network=False, jar=self.jar, stderr=self.stderr)
         s.open(os.path.join(self.root, "index.h598"))
         self.assertEqual(s.current.kind, "error")

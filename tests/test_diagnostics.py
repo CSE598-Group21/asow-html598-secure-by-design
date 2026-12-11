@@ -23,6 +23,7 @@ from html598.cookies import CookieJar
 from html598.http import HTTPError
 from html598.policy import DocumentPolicy, Grant, load_policy
 from html598.session import Session
+from tests.helpers import new_session
 from tests.net_helpers import http_response
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -39,7 +40,7 @@ def source_codes():
         for dirpath, _, files in os.walk(os.path.join(ROOT, d)):
             for f in files:
                 if f.endswith(".py") and f != "diagnostics.py":
-                    for c in CODE.findall(open(os.path.join(dirpath, f)).read()):
+                    for c in CODE.findall(open(os.path.join(dirpath, f), encoding="utf-8").read()):
                         found.setdefault(c, set()).add(f)
     return found
 
@@ -113,7 +114,7 @@ class Base(unittest.TestCase):
         kw.setdefault("transport", RecordingTransport())
         kw.setdefault("stderr", self.stderr)
         kw.setdefault("jar", CookieJar())
-        return Session(**kw)
+        return new_session(self, **kw)
 
     def assertLog(self, code):
         self.assertRegex(self.stderr.getvalue(), r"\[broker\] \w+ \w+ " + code)
@@ -154,7 +155,7 @@ class Exposures(Base):
                 self.assertEqual(s.current.kind, "error")
                 self.assertTrue(s.current.status.startswith(code + ":"), s.current.status)
                 out = subprocess.run([sys.executable, "-m", "html598", "--dump", path], cwd=ROOT,
-                                     capture_output=True, text=True)
+                                     capture_output=True, text=True, encoding="utf-8")
                 self.assertEqual(out.returncode, 1)
                 self.assertIn(f": {code}:", out.stderr)
 
@@ -165,7 +166,7 @@ class Exposures(Base):
         s.open(path)
         self.assertIn("E_LIMIT", s.current.status)
         out = subprocess.run([sys.executable, "-m", "html598", "--dump", path], cwd=ROOT,
-                             capture_output=True, text=True)
+                             capture_output=True, text=True, encoding="utf-8")
         self.assertIn("E_LIMIT", out.stderr)
         t = RecordingTransport({("GET", "https://x.example/big.h598"): http_response(
             200, "OK", H598, b"x" * (1024 * 1024 + 1))})
@@ -195,10 +196,10 @@ class Exposures(Base):
         for code, text in self.POLICY_SAMPLES.items():
             with self.subTest(code=code):
                 pol = os.path.join(self.tmp, "policy.json")
-                with open(pol, "w") as f:
+                with open(pol, "w", encoding="utf-8", newline="") as f:
                     f.write(text)
                 out = subprocess.run([sys.executable, "-m", "html598", "--dump", "--policy", pol,
-                                      page], cwd=ROOT, capture_output=True, text=True)
+                                      page], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
                 self.assertEqual(out.returncode, 2)
                 self.assertIn(code, out.stderr)
                 self.assertEqual(out.stdout, "")
@@ -308,9 +309,9 @@ class FormExposures(Base):
 class NavigationExposures(Base):
     def site(self):
         os.makedirs(os.path.join(self.tmp, "site", "dir"))
-        with open(os.path.join(self.tmp, "site", "index.h598"), "w") as f:
+        with open(os.path.join(self.tmp, "site", "index.h598"), "w", encoding="utf-8", newline="") as f:
             f.write('<h598 version="5.98"><p>x</p></h598>')
-        with open(os.path.join(self.tmp, "site", "dir", "pic.png"), "w") as f:
+        with open(os.path.join(self.tmp, "site", "dir", "pic.png"), "w", encoding="utf-8", newline="") as f:
             f.write("x")
         s = self.session(bundle_root=os.path.join(self.tmp, "site"))
         s.open(os.path.join(self.tmp, "site", "index.h598"))
@@ -325,7 +326,7 @@ class NavigationExposures(Base):
         os.makedirs(other)
         out = subprocess.run([sys.executable, "-m", "html598", "--dump", "--bundle-root", other,
                               os.path.join(self.tmp, "site", "index.h598")], cwd=ROOT,
-                             capture_output=True, text=True)
+                             capture_output=True, text=True, encoding="utf-8")
         self.assertIn("DENY_PATH", out.stderr)
 
     @checks("DENY_EXTENSION", "ui")
@@ -352,7 +353,7 @@ class NavigationExposures(Base):
     @checks("DENY_NETWORK_DISABLED", "cli")
     def test_network_disabled_cli(self):
         out = subprocess.run([sys.executable, "-m", "html598", "--dump", "https://x.example/"],
-                             cwd=ROOT, capture_output=True, text=True)
+                             cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
         self.assertIn("DENY_NETWORK_DISABLED", out.stderr)
 
     @checks("E_URL", "ui", "cli")
@@ -361,7 +362,7 @@ class NavigationExposures(Base):
         s.open("https://localhost/")
         self.assertTrue(s.current.status.startswith("E_URL:"))
         out = subprocess.run([sys.executable, "-m", "html598", "--dump", "--network",
-                              "https://localhost/"], cwd=ROOT, capture_output=True, text=True)
+                              "https://localhost/"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
         self.assertIn("E_URL", out.stderr)
 
 
@@ -378,16 +379,16 @@ class ScriptPage:
                 'ui.setText("v", out);\n')
         root = tempfile.mkdtemp()
         self.test.addCleanup(shutil.rmtree, root)
-        with open(os.path.join(root, "p.h598"), "w") as f:
+        with open(os.path.join(root, "p.h598"), "w", encoding="utf-8", newline="") as f:
             f.write(f'<h598 version="5.98">{body}</h598>')
-        with open(os.path.join(root, "a.js"), "w") as f:
+        with open(os.path.join(root, "a.js"), "w", encoding="utf-8", newline="") as f:
             f.write(code)
         pol = os.path.join(root, "policy.json")
-        with open(pol, "w") as f:
+        with open(pol, "w", encoding="utf-8", newline="") as f:
             json.dump({"version": 1, "documents": [{"bundleDocument": "p.h598", "scripts": [
                 {"asset": "a.js", "sha256": hashlib.sha256(code.encode()).hexdigest()}]}]}, f)
-        s = Session(policy=load_policy(pol, root), bundle_root=root, transport=RecordingTransport(),
-                    stderr=io.StringIO())
+        s = new_session(self.test, policy=load_policy(pol, root), bundle_root=root,
+                        transport=RecordingTransport(), stderr=io.StringIO())
         s.open(os.path.join(root, "p.h598"))
         return s.current.root.ids["v"].text_content()
 
@@ -397,7 +398,7 @@ class ScriptExposures(Base):
         import hashlib
         root = os.path.join(self.tmp, "b")
         os.makedirs(root, exist_ok=True)
-        with open(os.path.join(root, "p.h598"), "w") as f:
+        with open(os.path.join(root, "p.h598"), "w", encoding="utf-8", newline="") as f:
             f.write('<h598 version="5.98"><p id="v">x</p><button id="go" type="button">Go</button>'
                     '</h598>')
         entries = []
@@ -406,7 +407,7 @@ class ScriptExposures(Base):
                 f.write(src)
             entries.append({"asset": name, "sha256": digest or hashlib.sha256(src).hexdigest()})
         pol = os.path.join(self.tmp, "p.json")
-        with open(pol, "w") as f:
+        with open(pol, "w", encoding="utf-8", newline="") as f:
             json.dump({"version": 1, "documents": [{"bundleDocument": "p.h598", "scripts": entries}]}, f)
         s = self.session(policy=load_policy(pol, root), bundle_root=root, js_engine=engine)
         s.open(os.path.join(root, "p.h598"))
@@ -421,12 +422,12 @@ class ScriptExposures(Base):
         self.expect(self.script_session([("a.js", b"var a;\n")], digest="0" * 64), "E_INTEGRITY")
         work = os.path.join(self.tmp, "ex")
         shutil.copytree(os.path.join(ROOT, "examples"), work)
-        with open(os.path.join(work, "counter.js"), "a") as f:
+        with open(os.path.join(work, "counter.js"), "a", encoding="utf-8", newline="") as f:
             f.write("// changed\n")
         out = subprocess.run([sys.executable, "-m", "html598", "--dump", "--policy",
                               os.path.join(ROOT, "examples", "policy.json"),
                               os.path.join(work, "counter.h598")], cwd=ROOT,
-                             capture_output=True, text=True)
+                             capture_output=True, text=True, encoding="utf-8")
         self.assertIn("E_INTEGRITY", out.stderr)
 
     @checks("E_SCRIPT", "ui", "log")

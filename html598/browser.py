@@ -248,6 +248,7 @@ def _make_class(base):
             if self.session.image_worker is not None:
                 self.session.image_worker.stop()
             self.window.destroy()
+            self.session.close()                     # Q178: release the bundle folder
 
     return H598Browser
 

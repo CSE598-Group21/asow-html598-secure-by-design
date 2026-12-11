@@ -21,6 +21,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Optional
 
+from .paths import inside, path_problem
 from .ids import valid_id
 from . import limits
 from .url import URLError, canonicalize, origin
@@ -139,6 +140,9 @@ def _local_path_rules(value, path, require_h598, allow_dotdot):
         raise PolicyError("E_POLICY_PATH", "must be a relative path without a leading /, "
                           "backslashes, empty segments, queries, or fragments"
                           + ("" if allow_dotdot else ", or .."), path)
+    problem = path_problem(value)                 # Q178: same names on every OS
+    if problem:
+        raise PolicyError("E_POLICY_PATH", f"not a portable bundle path: {problem}", path)
     if require_h598 and not value.endswith(".h598"):
         raise PolicyError("E_POLICY_PATH", "a bundle document must end in .h598", path)
 
@@ -148,7 +152,7 @@ def resolve_bundle_path(root, relative, base_dir="", require_h598=False, path=No
     existing ancestors even when the final file is missing (Q104). Returns
     (identity, absolute path)."""
     target = os.path.realpath(os.path.join(root, base_dir, relative))
-    if os.path.commonpath([root, target]) != root or target == root:
+    if not inside(root, target) or target == root:
         raise PolicyError("E_POLICY_PATH", f"{relative!r} resolves outside the bundle", path)
     identity = os.path.relpath(target, root).replace(os.sep, "/")
     if require_h598 and not identity.endswith(".h598"):

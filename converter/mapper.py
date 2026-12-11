@@ -10,6 +10,7 @@ import os
 import re
 from urllib.parse import urljoin
 
+from html598.paths import inside, path_problem
 from html598 import schema
 from html598.ids import valid_id
 from html598.refs import RefError, classify
@@ -127,9 +128,11 @@ def resolve_url(value, kind, ctx):
         return None, "query string"
     if path.startswith("/"):
         return None, "absolute path"
+    if path_problem(path):                        # Q178: same names on every OS
+        return None, "not a portable file name"
     target = os.path.realpath(os.path.join(ctx.input_dir, path))
     root = ctx.bundle_root
-    if target == root or os.path.commonpath([root, target]) != root:
+    if target == root or not inside(root, target):
         return None, "outside the bundle"
     if kind == "href":
         lower = target.lower()
@@ -138,8 +141,7 @@ def resolve_url(value, kind, ctx):
             if ctx.input_path and target == ctx.input_path and ctx.output_path:
                 counterpart = ctx.output_path
             real = os.path.realpath(counterpart)
-            inside = os.path.commonpath([root, real]) == root
-            if inside and (os.path.isfile(real) or real == ctx.output_path):
+            if inside(root, real) and (os.path.isfile(real) or real == ctx.output_path):
                 target = real
             else:
                 return None, "no converted .h598 counterpart"

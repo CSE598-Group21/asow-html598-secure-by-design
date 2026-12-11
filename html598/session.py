@@ -13,6 +13,7 @@ import os
 from dataclasses import dataclass, field
 from typing import Optional
 
+from .paths import inside
 from .broker import Broker
 from . import limits
 from .bundle import Bundle, BundleError
@@ -72,6 +73,19 @@ class Session:
         self.current = None
 
     # -- loading ---------------------------------------------------------
+    def close(self):
+        """Release the bundle folder (Q178: on Windows the session holds it
+        open). Called when the window, the CLI run or a test ends."""
+        if self.bundle is not None:
+            self.bundle.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+        return False
+
     def _bundle(self, default_root):
         if self.bundle is None:     # Q106: fixed once
             self.bundle = Bundle(self.bundle_root or default_root)
@@ -86,7 +100,7 @@ class Session:
                 return self._error("E_URL", str(e))
         bundle = self._bundle(os.path.dirname(os.path.abspath(target)))
         real = os.path.realpath(target)
-        if os.path.commonpath([bundle.root, real]) != bundle.root or real == bundle.root:
+        if not inside(bundle.root, real) or real == bundle.root:
             return self._error("DENY_PATH", f"{target!r} is outside the bundle root")
         rel = os.path.relpath(real, bundle.root).replace(os.sep, "/")
         return self._load_bundle(rel, "")

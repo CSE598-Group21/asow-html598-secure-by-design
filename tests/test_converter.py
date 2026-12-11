@@ -23,6 +23,7 @@ import converter
 from converter import convert, convert_document
 from html598.layout import layout_page
 from html598.parser import parse
+from tests.helpers import symlink
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEGACY = os.path.join(ROOT, "tests", "legacy")
@@ -641,6 +642,18 @@ class Links(unittest.TestCase):
                                    "not an .h598 document", "outside the bundle",
                                    "outside the bundle", "query string"])
 
+    # Q178 step 5: local references with Windows-unsafe names are removed on
+    # every OS (the same output everywhere).
+    def test_windows_unsafe_local_names_removed(self):
+        self.write("site/pics/nul.png")
+        src = self.write("site/page.html", doc(
+            '<img src="pics/nul.png" alt="device"> <img src="pics/a.png:s" alt="stream">'))
+        _, report, text = run(read(src), input_path=src,
+                              output_path=os.path.join(self.tmp, "site", "page.h598"))
+        self.assertNotIn("nul.png", text)
+        self.assertEqual([c["reason"] for c in codes(report, "C_URL_REMOVED")],
+                         ["not a portable file name", "not a portable file name"])
+
     def test_default_bundle_root_is_output_folder(self):
         self.write("out/pics/a.png")
         src = self.write("in/page.html", doc('<img src="../out/pics/a.png" alt="a">'))
@@ -651,7 +664,7 @@ class Links(unittest.TestCase):
     def test_symlink_escape(self):
         outside = self.write("elsewhere/secret.png")
         os.makedirs(os.path.join(self.tmp, "site"))
-        os.symlink(os.path.dirname(outside), os.path.join(self.tmp, "site", "link"))
+        symlink(self, os.path.dirname(outside), os.path.join(self.tmp, "site", "link"))
         src = self.write("site/page.html", doc('<img src="link/secret.png" alt="s">'))
         _, report, text = run(read(src), input_path=src,
                               output_path=os.path.join(self.tmp, "site", "page.h598"))
@@ -760,7 +773,7 @@ class Cli(unittest.TestCase):
 
     def cli(self, *args):
         return subprocess.run([sys.executable, "-m", "converter", *args], cwd=ROOT,
-                              capture_output=True, text=True)
+                              capture_output=True, text=True, encoding="utf-8")
 
     # Q44 changed: exit 0 once the validated page and report are written.
     def test_writes_page_and_report(self):
@@ -768,7 +781,7 @@ class Cli(unittest.TestCase):
         r = self.cli(self.src, "-o", out)
         self.assertEqual(r.returncode, 0, r.stderr)
         parse(read(out))
-        with open(out + ".report.json") as f:
+        with open(out + ".report.json", encoding="utf-8") as f:
             report = json.load(f)
         self.assertEqual(report["output"], out)
         self.assertIn("changes", report)
@@ -779,7 +792,7 @@ class Cli(unittest.TestCase):
     def test_collisions(self):
         before = read(self.src)
         link = os.path.join(self.tmp, "link.html")
-        os.symlink(self.src, link)
+        symlink(self, self.src, link)
         out = os.path.join(self.tmp, "o.h598")
         for args in ((self.src, "-o", self.src), (self.src, "-o", link),
                      (self.src, "-o", out, "--report", out),
@@ -801,7 +814,7 @@ class Cli(unittest.TestCase):
         code = ("import sys; sys.modules['html5lib'] = None; from converter.__main__ import main; "
                 f"sys.exit(main([{self.src!r}, '-o', {os.path.join(self.tmp, 'y.h598')!r}, "
                 "'--parser', 'html5lib']))")
-        r = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True)
+        r = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("html5lib", r.stderr)
         self.assertFalse(os.path.exists(os.path.join(self.tmp, "y.h598")))

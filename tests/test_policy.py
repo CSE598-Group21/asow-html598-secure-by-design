@@ -24,6 +24,7 @@ from unittest import mock
 
 from html598 import policy as P
 from html598.policy import PolicyError, load_policy, parse_policy
+from tests.helpers import symlink
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIGEST = "1505df2ecd07edc42d437d1df0b49de8f3c5d63f2436e8da832bdbd236ba4244"
@@ -249,8 +250,8 @@ class Duplicates(Base):
 
     # Q106: the resolved bundle-relative identity detects aliases.
     def test_symlink_alias_is_duplicate(self):
-        open(os.path.join(self.bundle, "counter.h598"), "w").close()
-        os.symlink("counter.h598", os.path.join(self.bundle, "alias.h598"))
+        open(os.path.join(self.bundle, "counter.h598"), "w", encoding="utf-8", newline="").close()
+        symlink(self, "counter.h598", os.path.join(self.bundle, "alias.h598"))
         self.err(self.doc(bundle_doc(), bundle_doc(bundleDocument="alias.h598", scripts=[])),
                  "E_POLICY_DUPLICATE", "$.documents[1].bundleDocument")
 
@@ -297,7 +298,8 @@ class BundlePaths(Base):
     # Q103: bundleDocument path rules.
     def test_bundle_document_path_rules(self):
         for path in ("/abs.h598", "../x.h598", "a/../x.h598", "a\\b.h598", "a//b.h598",
-                     "x.h598?q", "x.h598#f", "x.html", "", "dir/", "x.H598", 7):
+                     "x.h598?q", "x.h598#f", "x.html", "", "dir/", "x.H598", 7,
+                     "CON.h598", "a:b.h598", "x.h598.", "dir /x.h598", "a|b.h598"):  # Q178
             with self.subTest(path=path):
                 code = "E_POLICY_VALUE" if not isinstance(path, str) else "E_POLICY_PATH"
                 self.err(self.doc(bundle_doc(bundleDocument=path, scripts=[])), code,
@@ -310,7 +312,8 @@ class BundlePaths(Base):
     # Q26/Q103: asset rules; relative to the document's folder; ".." only
     # when the target stays inside the bundle.
     def test_asset_path_rules(self):
-        for asset in ("/abs.js", "a\\b.js", "x.js#f", "x.js?q", "a//b.js", "", "../x.js"):
+        for asset in ("/abs.js", "a\\b.js", "x.js#f", "x.js?q", "a//b.js", "", "../x.js",
+                      "aux.js", "x.js:s", "x.js "):                          # Q178
             with self.subTest(asset=asset):
                 self.err(self.doc(bundle_doc(scripts=[{"asset": asset, "sha256": DIGEST}])),
                          "E_POLICY_PATH", "$.documents[0].scripts[0].asset")
@@ -329,10 +332,10 @@ class BundlePaths(Base):
     def test_symlinks_escaping_root(self):
         outside = os.path.join(self.tmp.name, "outside")
         os.makedirs(outside)
-        open(os.path.join(outside, "evil.h598"), "w").close()
-        open(os.path.join(outside, "evil.js"), "w").close()
-        os.symlink(outside, os.path.join(self.bundle, "linkdir"))
-        os.symlink(os.path.join(outside, "evil.h598"), os.path.join(self.bundle, "file.h598"))
+        open(os.path.join(outside, "evil.h598"), "w", encoding="utf-8", newline="").close()
+        open(os.path.join(outside, "evil.js"), "w", encoding="utf-8", newline="").close()
+        symlink(self, outside, os.path.join(self.bundle, "linkdir"))
+        symlink(self, os.path.join(outside, "evil.h598"), os.path.join(self.bundle, "file.h598"))
         for path in ("linkdir/evil.h598", "file.h598", "linkdir/missing.h598"):
             with self.subTest(path=path):
                 self.err(self.doc(bundle_doc(bundleDocument=path, scripts=[])),
@@ -343,15 +346,15 @@ class BundlePaths(Base):
                          "E_POLICY_PATH", "$.documents[0].scripts[0].asset")
 
     def test_symlink_resolving_to_non_h598_rejected(self):
-        open(os.path.join(self.bundle, "real.txt"), "w").close()
-        os.symlink("real.txt", os.path.join(self.bundle, "page.h598"))
+        open(os.path.join(self.bundle, "real.txt"), "w", encoding="utf-8", newline="").close()
+        symlink(self, "real.txt", os.path.join(self.bundle, "page.h598"))
         self.err(self.doc(bundle_doc(bundleDocument="page.h598", scripts=[])),
                  "E_POLICY_PATH", "$.documents[0].bundleDocument")
 
     def test_symlink_inside_bundle_allowed(self):
         os.makedirs(os.path.join(self.bundle, "real"))
-        open(os.path.join(self.bundle, "real", "p.h598"), "w").close()
-        os.symlink("real", os.path.join(self.bundle, "alias"))
+        open(os.path.join(self.bundle, "real", "p.h598"), "w", encoding="utf-8", newline="").close()
+        symlink(self, "real", os.path.join(self.bundle, "alias"))
         pol = self.load(self.doc(bundle_doc(bundleDocument="alias/p.h598", scripts=[])))
         self.assertIsNotNone(pol.select_bundle("real/p.h598"))
 
@@ -360,7 +363,7 @@ class BundlePaths(Base):
 
     # Q106: bundle root fixed (resolved) at startup; required for bundle docs.
     def test_bundle_root(self):
-        os.symlink(self.bundle, os.path.join(self.tmp.name, "rootlink"))
+        symlink(self, self.bundle, os.path.join(self.tmp.name, "rootlink"))
         pol = parse_policy(json.dumps(self.doc(bundle_doc())).encode(),
                            os.path.join(self.tmp.name, "rootlink"))
         self.assertEqual(pol.bundle_root, os.path.realpath(self.bundle))
@@ -409,7 +412,7 @@ class Reporting(Base):
 
     def test_load_policy_from_file(self):
         path = os.path.join(self.tmp.name, "policy.json")
-        with open(path, "w") as f:
+        with open(path, "w", encoding="utf-8", newline="") as f:
             json.dump(self.doc(bundle_doc()), f)
         self.assertIsNotNone(load_policy(path, self.bundle).select_bundle("counter.h598"))
 
@@ -419,11 +422,11 @@ class Cli(Base):
     # Q107: exit non-zero before opening any page.
     def run_cli(self, *args):
         return subprocess.run([sys.executable, "-m", "html598", *args], cwd=ROOT,
-                              capture_output=True, text=True)
+                              capture_output=True, text=True, encoding="utf-8")
 
     def write(self, name, obj):
         path = os.path.join(self.tmp.name, name)
-        with open(path, "w") as f:
+        with open(path, "w", encoding="utf-8", newline="") as f:
             f.write(obj if isinstance(obj, str) else json.dumps(obj))
         return path
 
@@ -431,7 +434,7 @@ class Cli(Base):
     # (default bundle root), Q107 (code, location, reason; non-zero exit).
     def test_invalid_policy_stops_before_page(self):
         page = os.path.join(self.bundle, "page.h598")
-        with open(page, "w") as f:
+        with open(page, "w", encoding="utf-8", newline="") as f:
             f.write('<h598 version="5.98"><p>x</p></h598>')
         bad = self.write("bad.json", self.doc(net_doc(formGrants=[grant(method="GET")])))
         out = self.run_cli("--dump", "--policy", bad, page)
@@ -449,7 +452,7 @@ class Cli(Base):
     # (default bundle root), Q107 (code, location, reason; non-zero exit).
     def test_valid_policy_and_default_bundle_root(self):
         page = os.path.join(self.bundle, "counter.h598")
-        with open(page, "w") as f:
+        with open(page, "w", encoding="utf-8", newline="") as f:
             f.write('<h598 version="5.98"><p>x</p></h598>')
         good = self.write("good.json", self.doc(bundle_doc()))
         out = self.run_cli("--dump", "--policy", good, page)        # root = page folder

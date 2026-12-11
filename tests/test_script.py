@@ -24,6 +24,7 @@ from html598 import script as S
 from html598.broker import RecordingTransport
 from html598.policy import load_policy
 from html598.session import Session
+from tests.helpers import new_session
 from html598.tree import Element
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -72,14 +73,14 @@ class Bundle(unittest.TestCase):
                                                      else (src or "").encode("utf-8"))
             entries.append({"asset": rel, "sha256": digest})
         policy_path = os.path.join(self.tmp, "policy.json")
-        with open(policy_path, "w") as f:
+        with open(policy_path, "w", encoding="utf-8", newline="") as f:
             json.dump({"version": 1, "documents": [
                 {"bundleDocument": name, "scripts": entries}]}, f)
         return self.open(policy_path, engine, name)
 
     def open(self, policy_path, engine="dukpy", name="page.h598", root=None):
         root = root or self.root
-        s = Session(policy=load_policy(policy_path, root), bundle_root=root,
+        s = new_session(self, policy=load_policy(policy_path, root), bundle_root=root,
                     transport=RecordingTransport(), network=False, stderr=self.stderr,
                     js_engine=engine)
         s.open(os.path.join(root, name))
@@ -98,7 +99,7 @@ class Examples(unittest.TestCase):
         self.assertTrue(data.endswith(b"\n") and not data.endswith(b"\n\n"))
         self.assertNotIn(b"\r", data)
         data.decode("utf-8")
-        with open(os.path.join(EXAMPLES, "policy.json")) as f:
+        with open(os.path.join(EXAMPLES, "policy.json"), encoding="utf-8") as f:
             policy = json.load(f)
         counter = next(d for d in policy["documents"] if d.get("bundleDocument") == "counter.h598")
         self.assertEqual(counter["scripts"], [{"asset": "counter.js", "sha256": sha(data)}])
@@ -232,7 +233,7 @@ class Integrity(Bundle):
         self.write("page.h598", '<h598 version="5.98"><p id="t">x</p></h598>')
         self.write("a.js", good)
         policy_path = os.path.join(self.tmp, "p.json")
-        with open(policy_path, "w") as f:
+        with open(policy_path, "w", encoding="utf-8", newline="") as f:
             json.dump({"version": 1, "documents": [{"bundleDocument": "page.h598",
                        "scripts": [{"asset": "a.js", "sha256": sha(good.encode())}]}]}, f)
         reads = []
@@ -250,7 +251,7 @@ class Integrity(Bundle):
 
     def test_policy_free_page_runs_nothing(self):  # §5
         self.write("page.h598", '<h598 version="5.98"><p id="t">x</p></h598>')
-        s = Session(bundle_root=self.root, transport=RecordingTransport(), stderr=self.stderr)
+        s = new_session(self, bundle_root=self.root, transport=RecordingTransport(), stderr=self.stderr)
         s.open(os.path.join(self.root, "page.h598"))
         self.assertIsNone(s.current.runtime.engine)
         self.assertEqual(s.current.status, "")
@@ -333,7 +334,7 @@ class HostApi(Bundle):
         src = ('var out; try { ui.setText("empty", "x"); out = "ok"; } catch (e) { out = e.message; }'
                ' ui.setText("value", out);\n')
         self.write("a.js", src)
-        with open(policy, "w") as f:
+        with open(policy, "w", encoding="utf-8", newline="") as f:
             json.dump({"version": 1, "documents": [{"bundleDocument": "page.h598", "scripts": [
                 {"asset": "a.js", "sha256": sha(src.encode())}]}]}, f)
         s = self.open(policy)
@@ -615,7 +616,7 @@ class EngineSelection(Bundle):
 
     def test_unknown_engine_rejected(self):
         with self.assertRaises(ValueError):
-            Session(js_engine="v8")
+            new_session(self, js_engine="v8")
 
 
 if __name__ == "__main__":

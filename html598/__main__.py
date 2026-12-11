@@ -53,27 +53,31 @@ def main(argv=None):
         from .broker import ImageWorker
         image_worker = ImageWorker(session.broker)      # Q124
         session.image_worker = image_worker
-    if args.dump:
-        session.open(args.target)
-        doc = session.current
-        if doc.kind == "error":
-            print(f"{args.target}: {doc.status}", file=sys.stderr)
-            return EXIT_PAGE
-        if doc.status:
-            print(f"{args.target}: {doc.status}", file=sys.stderr)   # page stays visible
-        json.dump([c.to_json() for c in doc.page.commands], sys.stdout, indent=1)
-        print()
-        return 0
-    from .browser import open_browser
-    import tkinter
-    browser = open_browser(args.target, args.wbe_source, session=session)
-    if session.current.kind == "error":
-        print(f"{args.target}: {session.current.status}", file=sys.stderr)
-    tkinter.mainloop()
-    if image_worker is not None:
-        image_worker.stop()
-    return 0 if browser else EXIT_PAGE
+    with session:                                   # Q178: the bundle is released at the end
+        if args.dump:
+            session.open(args.target)
+            doc = session.current
+            if doc.kind == "error":
+                print(f"{args.target}: {doc.status}", file=sys.stderr)
+                return EXIT_PAGE
+            if doc.status:
+                print(f"{args.target}: {doc.status}", file=sys.stderr)   # page stays visible
+            json.dump([c.to_json() for c in doc.page.commands], sys.stdout, indent=1)
+            print()
+            return 0
+        from .browser import open_browser
+        import tkinter
+        browser = open_browser(args.target, args.wbe_source, session=session)
+        if session.current.kind == "error":
+            print(f"{args.target}: {session.current.status}", file=sys.stderr)
+        tkinter.mainloop()
+        if image_worker is not None:
+            image_worker.stop()
+        return 0 if browser else EXIT_PAGE
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):          # same bytes on every OS
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     sys.exit(main())

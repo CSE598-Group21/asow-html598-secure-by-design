@@ -17,7 +17,7 @@ from html598.broker import ImageWorker, RecordingTransport
 from html598.cookies import CookieJar
 from html598.policy import load_policy
 from html598.session import Session
-from tests.helpers import png
+from tests.helpers import png, new_session
 from tests.net_helpers import http_response
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -50,8 +50,8 @@ class Base(unittest.TestCase):
             b.close()
 
     def session(self, policy=None, worker=None, root=None):
-        return Session(policy=policy, transport=self.transport, network=True,
-                       jar=CookieJar(), stderr=open(os.devnull, "w"), bundle_root=root,
+        return new_session(self, policy=policy, transport=self.transport, network=True,
+                       jar=CookieJar(), stderr=open(os.devnull, "w", encoding="utf-8", newline=""), bundle_root=root,
                        image_worker=worker)
 
     def open(self, target, session):
@@ -135,11 +135,11 @@ class LinksInWindow(Base):
     def bundle_page(self):
         root = os.path.join(self.tmp, "b")
         os.makedirs(root)
-        with open(os.path.join(root, "a.h598"), "w") as f:
+        with open(os.path.join(root, "a.h598"), "w", encoding="utf-8", newline="") as f:
             f.write('<h598 version="5.98" title="A"><p><a href="b.h598">to b</a> '
                     '<a href="#end">to end</a></p>' + "<p>x</p>" * 60 +
                     '<p id="end">end</p><p><a href="missing.h598">missing</a></p></h598>')
-        with open(os.path.join(root, "b.h598"), "w") as f:
+        with open(os.path.join(root, "b.h598"), "w", encoding="utf-8", newline="") as f:
             f.write('<h598 version="5.98" title="B"><p>page b</p></h598>')
         return self.open(os.path.join(root, "a.h598"), self.session(root=root))
 

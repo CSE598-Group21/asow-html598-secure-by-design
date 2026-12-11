@@ -1,7 +1,39 @@
 """Shared test helpers: in-memory images (Decision Q83) and page builders."""
 import io
+import os
+import sys
+import unittest
 
 from PIL import Image
+
+WINDOWS = sys.platform == "win32"
+
+
+def new_session(test, **kw):
+    """A Session that is closed when the test ends (Q178: on Windows the
+    session holds the bundle folder open until it is closed)."""
+    from html598.session import Session
+    session = Session(**kw)
+    test.addCleanup(session.close)
+    return session
+
+
+def symlink(test, target, link):
+    """os.symlink for tests (Q181). On Windows a directory link needs
+    target_is_directory, and creating any symlink needs Developer Mode or
+    administrator rights; when Windows refuses, the test is skipped with that
+    reason (reported in the run). On other systems errors are not hidden."""
+    base = os.path.dirname(link) if not os.path.isabs(target) else ""
+    if WINDOWS:
+        target = target.replace("/", "\\")
+    is_dir = os.path.isdir(os.path.join(base, target))
+    try:
+        os.symlink(target, link, target_is_directory=is_dir)
+    except OSError as e:
+        if WINDOWS and getattr(e, "winerror", None) == 1314:   # ERROR_PRIVILEGE_NOT_HELD
+            raise unittest.SkipTest("Windows refused to create a symlink (needs Developer "
+                                    "Mode or administrator rights)") from None
+        raise
 
 
 def png(width, height, color=(255, 0, 0), pad_to=None):
