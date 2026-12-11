@@ -81,8 +81,8 @@ html598/cookies.py         121      1     62      1    99%   66
 html598/diagnostics.py      24      0      6      0   100%
 html598/http.py            292     18     92      2    94%   112-113, 123, 278-283, 337, 346-349, 366, 368, 371-372
 html598/ids.py               4      0      0      0   100%
-html598/images.py          128      1     40      1    99%   92
-html598/layout.py          614     20    210     10    96%   380, 404-405, 528, 553, 562, 567-568, 570, 578-587, 640->634, 758
+html598/images.py          128      1     40      1    99%   95
+html598/layout.py          614     17    210      8    96%   528, 553, 562, 567-568, 570, 578-587, 640->634, 758
 html598/limits.py           30      0      0      0   100%
 html598/painter.py          15      0     12      0   100%
 html598/parser.py          240      0    134      0   100%
@@ -99,7 +99,7 @@ html598/viewport.py          5      0      0      0   100%
 html598/wbe.py              16      1      4      1    90%   19
 html598/winfs.py           137    100     20      0    24%   42-43, 55-102, 127, 131-136, 140-146, 151-167, 171-173, 179-186, 190, 196-228
 --------------------------------------------------------------------
-TOTAL                     4173    250   1588     78    94%
+TOTAL                     4173    247   1588     76    94%
 ```
 
 ## Gap table
@@ -177,7 +177,7 @@ one row. Statuses:
 | html598/http.py | 346-349 |  | Send timeout and send `OSError` | UNTESTED | Real-socket path. |
 | html598/http.py | 366, 368 | 367->368 | TLS handshake wants write; handshake deadline passes | UNTESTED | Real-socket path. |
 | html598/http.py | 371-372 |  | TLS handshake `SSLError`/`OSError` other than certificate failure | UNTESTED | Real-socket path. |
-| html598/images.py | 92 | 91->92 | Same image requested again while it is loading | UNTESTED | |
+| html598/images.py | 95 | 94->95 | Same image requested again while it is loading | UNTESTED | |
 | html598/layout.py | 528 | 527->528 | Table with no cells | UNTESTED | |
 | html598/layout.py | 553 | 552->553 | Row `background-color` | UNTESTED | |
 | html598/layout.py | 562 | 561->562 | `fixed_width` of a text node | DEFENSIVE (unproven) | Every caller passes an `Element` (cells from `element_children()`, children filtered by `isinstance`). |

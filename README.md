@@ -211,8 +211,10 @@ Expected: exit 1, stderr `E_MEDIA_TYPE` with "Convert it with: python -m convert
 | Linux | Verified: fresh copy in an Ubuntu 24.04 container (ARM64), and the `ubuntu-latest` CI job (Ubuntu 26.04.1, x86-64, Tk 9.0.4) passed on `5f41159`. |
 | Windows | Verified: the `windows-latest` CI job (Windows Server 2025, x86-64, Tk 8.6.12) passed on `5f41159`: full suite, the local counter page with its approved script, and the Tk counter 0 → 1. Local files are opened by `html598/winfs.py` (Decision Q178). |
 
-Run: [48694770595](https://github.com/CSE598-Group21/asow-html598-secure-by-design/actions/runs/48694770595) on `5f41159`. Each OS ran 614 tests with 0 failures or errors. The later
-review fixes (Decision R9-18) remain NOT VERIFIED on Windows until their CI run passes. The only
+Run: [48694770595](https://github.com/CSE598-Group21/asow-html598-secure-by-design/actions/runs/48694770595) on `5f41159`. Each OS ran 614 tests with 0 failures or errors. The review
+fixes (Decision R9-18) in `4be38b3` then passed run [48729489078](https://github.com/CSE598-Group21/asow-html598-secure-by-design/actions/runs/48729489078) on all
+three: 625 tests each, with the same documented skips, the approved script loaded,
+and the Tk counter 0 → 1. The only
 skips are the documented platform-specific ones: the 6 Windows-only
 `tests.test_bundle.WindowsLinks` tests on macOS and Linux, and
 `tests.test_bundle.Open.test_fifo_rejected` on Windows (Windows has no FIFOs).

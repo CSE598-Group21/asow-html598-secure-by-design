@@ -13,7 +13,10 @@ Decisions Q79, Q81, Q82, Q83 (docs/DECISIONS.md). Fetching (bundle reads and
 network requests) is supplied by the caller (the broker, Stage 5): fetch(key,
 limit) returns bytes, None, a FetchResult, or PENDING. Decision Q32 (changed):
 limit is min(per-image limit, remaining navigation budget); bytes actually
-read count (R2). Decision Q124 (changed): network images load in the
+read count (R2). A reader reads at most limit + 1 bytes, the extra byte only
+to detect an oversized body, which is then rejected; so the bytes read can
+exceed a request's limit, and the 16 MiB budget, by at most one byte per
+oversized response (R9-19). Decision Q124 (changed): network images load in the
 background; complete() applies the result. key_for maps a src to the cache key
 (canonical URL or resolved bundle path, §11).
 """
